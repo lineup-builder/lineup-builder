@@ -14,6 +14,8 @@ const PRACTICE_TYPES = new Set(["practice", "intrasquad"]);
 export type EventStats = EventMetrics & {
   routines: number;
   best: number;
+  /** Sample standard deviation of final scores (0 with fewer than 2 routines). */
+  sd: number;
 };
 
 function weightedMean(values: { value: number; weight: number }[]): number | null {
@@ -59,6 +61,12 @@ export function computeAthleteEventStats(
         .map(({ r, weight }) => ({ value: r.d_score as number, weight }))
     );
     const plainAvg = list.reduce((s, r) => s + r.final_score, 0) / list.length;
+    const sd =
+      list.length > 1
+        ? Math.sqrt(
+            list.reduce((s, r) => s + (r.final_score - plainAvg) ** 2, 0) / (list.length - 1)
+          )
+        : 0;
     const hits = list.filter((r) =>
       r.fell === null ? r.final_score >= plainAvg - MISS_THRESHOLD : !r.fell
     ).length;
@@ -70,6 +78,7 @@ export function computeAthleteEventStats(
       consistency: Math.round((hits / list.length) * 100),
       routines: list.length,
       best: Math.max(...list.map((r) => r.final_score)),
+      sd: Number(sd.toFixed(3)),
     };
     result.set(athleteId, perAthlete);
   }

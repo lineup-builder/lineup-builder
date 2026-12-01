@@ -1,102 +1,98 @@
-import { useState, useEffect, useCallback } from "react";
-import { getUserTeams, createTeam, type TeamWithRole } from "@/lib/api/teams";
+import { useEffect } from "react";
+import { create } from "zustand";
+import {
+  createTeam,
+  getUserTeams,
+  isPlatformAdmin,
+  type TeamRole,
+  type TeamWithRole,
+} from "@/lib/api/teams";
 import type { Tables, TablesInsert } from "@/lib/supabase/types";
 
 type Team = Tables<"teams">;
 type TeamInsert = TablesInsert<"teams">;
 
-interface UseTeamReturn {
-  teams: TeamWithRole[];
-  currentTeam: TeamWithRole | null;
-  loading: boolean;
-  error: Error | null;
-  selectTeam: (teamId: string) => void;
-  createNewTeam: (teamData: Omit<TeamInsert, "id" | "created_at" | "updated_at">) => Promise<Team>;
-  refreshTeams: () => Promise<void>;
-}
-
 const CURRENT_TEAM_KEY = "lineup-builder:current-team-id";
 
-export function useTeam(): UseTeamReturn {
-  const [teams, setTeams] = useState<TeamWithRole[]>([]);
-  const [currentTeamId, setCurrentTeamId] = useState<string | null>(() => {
-    // Load from localStorage on mount
+function readStoredTeam(): string | null {
+  try {
     return localStorage.getItem(CURRENT_TEAM_KEY);
-  });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<Error | null>(null);
+  } catch {
+    return null;
+  }
+}
 
-  // Load teams from Supabase
-  const loadTeams = useCallback(async () => {
+type TeamsState = {
+  teams: TeamWithRole[];
+  currentTeamId: string | null;
+  isAdmin: boolean;
+  loading: boolean;
+  loaded: boolean;
+  error: Error | null;
+  refreshTeams: () => Promise<void>;
+  selectTeam: (teamId: string) => void;
+  createNewTeam: (team: TeamInsert) => Promise<Team>;
+};
+
+/** Shared across the app so the switcher and data loaders agree on the team. */
+const useTeamsStore = create<TeamsState>()((set, get) => ({
+  teams: [],
+  currentTeamId: readStoredTeam(),
+  isAdmin: false,
+  loading: false,
+  loaded: false,
+  error: null,
+
+  refreshTeams: async () => {
+    set({ loading: true, error: null });
     try {
-      setLoading(true);
-      setError(null);
-      const fetchedTeams = await getUserTeams();
-      setTeams(fetchedTeams);
-
-      // If no current team selected, select the first one
-      if (!currentTeamId && fetchedTeams.length > 0) {
-        const firstTeamId = fetchedTeams[0].id;
-        setCurrentTeamId(firstTeamId);
-        localStorage.setItem(CURRENT_TEAM_KEY, firstTeamId);
-      }
-      // If current team is no longer available, clear it
-      else if (currentTeamId && !fetchedTeams.find((t) => t.id === currentTeamId)) {
-        setCurrentTeamId(null);
-        localStorage.removeItem(CURRENT_TEAM_KEY);
-      }
+      const [teams, isAdmin] = await Promise.all([getUserTeams(), isPlatformAdmin()]);
+      const current = get().currentTeamId;
+      const currentTeamId = teams.some((t) => t.id === current) ? current : (teams[0]?.id ?? null);
+      set({ teams, isAdmin, currentTeamId, loading: false, loaded: true });
     } catch (err) {
-      setError(err instanceof Error ? err : new Error("Failed to load teams"));
-      console.error("Error loading teams:", err);
-    } finally {
-      setLoading(false);
+      set({ loading: false, loaded: true, error: err instanceof Error ? err : new Error(String(err)) });
     }
-  }, [currentTeamId]);
+  },
 
-  // Load teams on mount
+  selectTeam: (teamId) => {
+    try {
+      localStorage.setItem(CURRENT_TEAM_KEY, teamId);
+    } catch {
+      // ignore storage failures
+    }
+    set({ currentTeamId: teamId });
+  },
+
+  createNewTeam: async (team) => {
+    const created = await createTeam(team);
+    await get().refreshTeams();
+    get().selectTeam(created.id);
+    return created;
+  },
+}));
+
+export function useTeam() {
+  const state = useTeamsStore();
+  const { loaded, loading, refreshTeams } = state;
   useEffect(() => {
-    loadTeams();
-  }, [loadTeams]);
+    if (!loaded && !loading) void refreshTeams();
+  }, [loaded, loading, refreshTeams]);
 
-  // Select a team
-  const selectTeam = useCallback((teamId: string) => {
-    setCurrentTeamId(teamId);
-    localStorage.setItem(CURRENT_TEAM_KEY, teamId);
-  }, []);
-
-  // Create a new team
-  const createNewTeam = useCallback(
-    async (teamData: Omit<TeamInsert, "id" | "created_at" | "updated_at">) => {
-      try {
-        setError(null);
-        const newTeam = await createTeam(teamData);
-
-        // Refresh teams list to include the new team with role info
-        await loadTeams();
-
-        // Auto-select the newly created team
-        selectTeam(newTeam.id);
-
-        return newTeam;
-      } catch (err) {
-        const error = err instanceof Error ? err : new Error("Failed to create team");
-        setError(error);
-        throw error;
-      }
-    },
-    [loadTeams, selectTeam]
-  );
-
-  // Get current team object
-  const currentTeam = currentTeamId ? teams.find((t) => t.id === currentTeamId) || null : null;
+  const currentTeam = state.teams.find((t) => t.id === state.currentTeamId) ?? null;
+  /** Platform admins act as owners on every team. */
+  const role: TeamRole | null = state.isAdmin ? "owner" : (currentTeam?.team_members[0]?.role ?? null);
 
   return {
-    teams,
+    teams: state.teams,
     currentTeam,
-    loading,
-    error,
-    selectTeam,
-    createNewTeam,
-    refreshTeams: loadTeams,
+    role,
+    isAdmin: state.isAdmin,
+    canEdit: role === "owner" || role === "coach",
+    loading: state.loading || !loaded,
+    error: state.error,
+    selectTeam: state.selectTeam,
+    createNewTeam: state.createNewTeam,
+    refreshTeams,
   };
 }

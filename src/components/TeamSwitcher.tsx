@@ -13,12 +13,12 @@ import {
 import { CreateTeamDialog } from "@/components/dialogs/CreateTeamDialog";
 
 export function TeamSwitcher() {
-  const { teams, currentTeam, loading, selectTeam } = useTeam();
+  const { teams, currentTeam, loading, selectTeam, isAdmin } = useTeam();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 
   if (loading) {
     return (
-      <Button variant="outline" disabled className="w-[200px] justify-between">
+      <Button variant="outline" disabled className="w-40 justify-between sm:w-52">
         <span className="truncate">Loading teams...</span>
         <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
       </Button>
@@ -29,14 +29,14 @@ export function TeamSwitcher() {
     <>
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" className="w-[200px] justify-between">
+          <Button variant="outline" className="w-40 justify-between sm:w-52">
             <span className="truncate">
               {currentTeam ? currentTeam.name : "Select a team"}
             </span>
             <ChevronsUpDown className="ml-2 size-4 shrink-0 opacity-50" />
           </Button>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="start" className="w-[200px]">
+        <DropdownMenuContent align="start" className="w-52">
           <DropdownMenuLabel>Your Teams</DropdownMenuLabel>
           <DropdownMenuSeparator />
           {teams.length === 0 ? (
@@ -60,11 +60,15 @@ export function TeamSwitcher() {
               </DropdownMenuItem>
             ))
           )}
-          <DropdownMenuSeparator />
-          <DropdownMenuItem onClick={() => setIsCreateDialogOpen(true)}>
-            <Plus className="mr-2 size-4" />
-            Create Team
-          </DropdownMenuItem>
+          {isAdmin && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem onClick={() => setIsCreateDialogOpen(true)}>
+                <Plus className="mr-2 size-4" />
+                Create Team
+              </DropdownMenuItem>
+            </>
+          )}
         </DropdownMenuContent>
       </DropdownMenu>
 

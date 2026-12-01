@@ -14,6 +14,52 @@ export type Database = {
   }
   public: {
     Tables: {
+      athlete_projections: {
+        Row: {
+          athlete_id: string
+          event: Database["public"]["Enums"]["gym_event"]
+          note: string | null
+          projected_score: number
+          team_id: string
+          updated_at: string
+          updated_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          athlete_id: string
+          event: Database["public"]["Enums"]["gym_event"]
+          note?: string | null
+          projected_score: number
+          team_id: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          athlete_id?: string
+          event?: Database["public"]["Enums"]["gym_event"]
+          note?: string | null
+          projected_score?: number
+          team_id?: string
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "athlete_projections_athlete_id_team_id_fkey"
+            columns: ["athlete_id", "team_id"]
+            isOneToOne: false
+            referencedRelation: "athletes"
+            referencedColumns: ["id", "team_id"]
+          },
+          {
+            foreignKeyName: "athlete_projections_team_id_fkey"
+            columns: ["team_id"]
+            isOneToOne: false
+            referencedRelation: "teams"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       athletes: {
         Row: {
           created_at: string

@@ -4,7 +4,7 @@ import type { Database } from "@/lib/supabase/types";
 type Season = Database["public"]["Tables"]["seasons"]["Row"];
 type SeasonInsert = Database["public"]["Tables"]["seasons"]["Insert"];
 type SeasonUpdate = Database["public"]["Tables"]["seasons"]["Update"];
-type Competition = Database["public"]["Tables"]["competitions"]["Row"];
+export type Competition = Database["public"]["Tables"]["competitions"]["Row"];
 type CompetitionInsert = Database["public"]["Tables"]["competitions"]["Insert"];
 type CompetitionUpdate = Database["public"]["Tables"]["competitions"]["Update"];
 
@@ -110,4 +110,16 @@ export async function deleteCompetition(competitionId: string) {
     .eq("id", competitionId);
 
   if (error) throw error;
+}
+
+/** All competitions for a team, newest first. */
+export async function getTeamCompetitions(teamId: string) {
+  const { data, error } = await supabase
+    .from("competitions")
+    .select("*")
+    .eq("team_id", teamId)
+    .order("date", { ascending: false });
+
+  if (error) throw error;
+  return data as Competition[];
 }

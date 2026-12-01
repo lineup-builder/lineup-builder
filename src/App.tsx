@@ -1,64 +1,77 @@
-import { ConfirmationModal } from "./components/ConfirmationModal.tsx";
-import { EventsSection } from "./features/lineup/EventsSection.tsx";
-import { Header } from "./components/Header.tsx";
-import { AthletePool } from "./features/lineup/AthletePool.tsx";
-import { RosterManagement } from "./features/lineup/RosterManagement.tsx";
-import { AthleteProfile } from "./features/lineup/AthleteProfile.tsx";
-import { ThemeProvider } from "./components/ThemeProvider.tsx";
-import { ThemeToggle } from "./components/ThemeToggle.tsx";
 import { useAuthContext } from "./components/auth/AuthProvider.tsx";
 import { LoginPage } from "./components/auth/LoginPage.tsx";
 import { TeamProvider } from "./components/TeamProvider.tsx";
+import { ThemeProvider } from "./components/ThemeProvider.tsx";
 import { TooltipProvider } from "./components/ui/tooltip.tsx";
+import { AppShell } from "./components/layout/AppShell.tsx";
+import { useHashRoute } from "./hooks/useHashRoute.ts";
+import { useTeam } from "./hooks/useTeam.ts";
+import { useTeamStore } from "./store/useTeamStore.ts";
+import { LineupView } from "./features/lineup/LineupView.tsx";
+import { AthletesView } from "./features/athletes/AthletesView.tsx";
+import { MeetsView } from "./features/meets/MeetsView.tsx";
+
+function Spinner({ label }: { label: string }) {
+  return (
+    <div className="flex min-h-64 flex-col items-center justify-center gap-4 text-muted-foreground">
+      <div className="size-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent" />
+      {label}
+    </div>
+  );
+}
+
+function TeamContent() {
+  const route = useHashRoute();
+  const { currentTeam, loading: teamsLoading, error: teamsError } = useTeam();
+  const loading = useTeamStore((s) => s.loading);
+  const error = useTeamStore((s) => s.error);
+  const loadedTeam = useTeamStore((s) => s.teamId);
+
+  let content;
+  if (teamsLoading) content = <Spinner label="Loading teams…" />;
+  else if (teamsError) content = <p className="text-destructive">Could not load teams: {teamsError.message}</p>;
+  else if (!currentTeam)
+    content = (
+      <div className="mx-auto max-w-md space-y-2 py-16 text-center">
+        <h1 className="text-xl font-bold">You're not on a team yet</h1>
+        <p className="text-muted-foreground">
+          Ask your head coach to invite you, then sign in with the email the invite was sent to.
+        </p>
+      </div>
+    );
+  else if (loading || loadedTeam !== currentTeam.id) content = <Spinner label={`Loading ${currentTeam.name}…`} />;
+  else if (route.view === "athletes") content = <AthletesView athleteId={route.athleteId} />;
+  else if (route.view === "meets") content = <MeetsView competitionId={route.competitionId} />;
+  else content = <LineupView />;
+
+  return (
+    <AppShell route={route}>
+      {error && !loading && (
+        <p className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>
+      )}
+      {content}
+    </AppShell>
+  );
+}
 
 function App() {
   const { user, loading } = useAuthContext();
 
-  // Show loading state while checking authentication
-  if (loading) {
-    return (
-      <ThemeProvider defaultTheme="system" storageKey="lineup-theme">
-        <div className="min-h-screen flex items-center justify-center bg-background">
-          <div className="text-center">
-            <div className="inline-block size-8 animate-spin rounded-full border-4 border-solid border-primary border-r-transparent"></div>
-            <p className="mt-4 text-muted-foreground">Loading...</p>
-          </div>
-        </div>
-      </ThemeProvider>
-    );
-  }
-
-  // Show login page if not authenticated
-  if (!user) {
-    return (
-      <ThemeProvider defaultTheme="system" storageKey="lineup-theme">
-        <LoginPage />
-      </ThemeProvider>
-    );
-  }
-
-  // Show main app if authenticated
   return (
     <ThemeProvider defaultTheme="system" storageKey="lineup-theme">
-      <TooltipProvider>
-        <TeamProvider>
-          <div className="bg-background text-foreground min-h-screen">
-            <div className="container mx-auto p-4 md:p-8">
-              <div className="flex justify-end">
-                <ThemeToggle />
-              </div>
-              <Header />
-              <div className="flex flex-col md:flex-row gap-8">
-                <AthletePool />
-                <EventsSection />
-              </div>
-              <RosterManagement />
-              <AthleteProfile />
-              <ConfirmationModal />
-            </div>
-          </div>
-        </TeamProvider>
-      </TooltipProvider>
+      {loading ? (
+        <div className="min-h-screen bg-background">
+          <Spinner label="Loading…" />
+        </div>
+      ) : !user ? (
+        <LoginPage />
+      ) : (
+        <TooltipProvider>
+          <TeamProvider>
+            <TeamContent />
+          </TeamProvider>
+        </TooltipProvider>
+      )}
     </ThemeProvider>
   );
 }
