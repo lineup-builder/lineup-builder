@@ -3,6 +3,7 @@ import { useAppStore } from "@/store/useAppStore";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog.tsx";
@@ -148,6 +149,7 @@ export const RosterManagement = () => {
       <DialogContent className="max-w-3xl">
         <DialogHeader>
           <DialogTitle>Manage Roster</DialogTitle>
+          <DialogDescription>Add or edit athletes, or load a roster from CSV.</DialogDescription>
         </DialogHeader>
         <div className="flex justify-between items-center mb-2">
           <div className="flex gap-2 ml-auto">

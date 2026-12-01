@@ -3,6 +3,7 @@ import { useAppStore } from "@/store/useAppStore";
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog.tsx";
@@ -43,6 +44,7 @@ export const AthleteProfile = () => {
       <DialogContent className="sm:max-w-3xl md:max-w-4xl">
         <DialogHeader>
           <DialogTitle>Edit Athlete Profile</DialogTitle>
+          <DialogDescription>Edit the athlete's name and the events they compete.</DialogDescription>
         </DialogHeader>
         <div id="profile-editor" className="space-y-4">
           <div>
