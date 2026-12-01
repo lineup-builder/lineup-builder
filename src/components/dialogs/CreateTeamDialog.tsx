@@ -11,16 +11,6 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import type { Database } from "@/lib/supabase/types";
-
-type TeamType = Database["public"]["Enums"]["team_type"];
 
 interface CreateTeamDialogProps {
   open: boolean;
@@ -30,8 +20,7 @@ interface CreateTeamDialogProps {
 export function CreateTeamDialog({ open, onOpenChange }: CreateTeamDialogProps) {
   const { createNewTeam } = useTeam();
   const [name, setName] = useState("");
-  const [type, setType] = useState<TeamType>("custom");
-  const [ncaaTeamId, setNcaaTeamId] = useState("");
+  const [shortName, setShortName] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -48,14 +37,12 @@ export function CreateTeamDialog({ open, onOpenChange }: CreateTeamDialogProps) 
       setIsSubmitting(true);
       await createNewTeam({
         name: name.trim(),
-        type,
-        ncaa_team_id: type === "ncaa_official" && ncaaTeamId ? ncaaTeamId : null,
+        short_name: shortName.trim() || null,
       });
 
       // Reset form and close dialog
       setName("");
-      setType("custom");
-      setNcaaTeamId("");
+      setShortName("");
       onOpenChange(false);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create team");
@@ -70,8 +57,7 @@ export function CreateTeamDialog({ open, onOpenChange }: CreateTeamDialogProps) 
       if (!newOpen) {
         // Reset form when closing
         setName("");
-        setType("custom");
-        setNcaaTeamId("");
+        setShortName("");
         setError(null);
       }
     }
@@ -84,7 +70,8 @@ export function CreateTeamDialog({ open, onOpenChange }: CreateTeamDialogProps) 
           <DialogHeader>
             <DialogTitle>Create New Team</DialogTitle>
             <DialogDescription>
-              Create a new team to manage your athletes and lineups.
+              Only site admins can create teams. After creating a team,
+              invite its head coach as the owner.
             </DialogDescription>
           </DialogHeader>
 
@@ -108,42 +95,15 @@ export function CreateTeamDialog({ open, onOpenChange }: CreateTeamDialogProps) 
             </div>
 
             <div className="grid gap-2">
-              <Label htmlFor="type">Team Type</Label>
-              <Select
-                value={type}
-                onValueChange={(value) => setType(value as TeamType)}
+              <Label htmlFor="short-name">Short Name (Optional)</Label>
+              <Input
+                id="short-name"
+                placeholder="e.g., NAVY"
+                value={shortName}
+                onChange={(e) => setShortName(e.target.value)}
                 disabled={isSubmitting}
-              >
-                <SelectTrigger id="type">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="custom">Custom Team</SelectItem>
-                  <SelectItem value="ncaa_official">NCAA Official Team</SelectItem>
-                </SelectContent>
-              </Select>
-              <p className="text-xs text-muted-foreground">
-                {type === "custom"
-                  ? "A custom team for club, high school, or personal use"
-                  : "An official NCAA gymnastics team"}
-              </p>
+              />
             </div>
-
-            {type === "ncaa_official" && (
-              <div className="grid gap-2">
-                <Label htmlFor="ncaa-id">NCAA Team ID (Optional)</Label>
-                <Input
-                  id="ncaa-id"
-                  placeholder="e.g., navy, stanford"
-                  value={ncaaTeamId}
-                  onChange={(e) => setNcaaTeamId(e.target.value)}
-                  disabled={isSubmitting}
-                />
-                <p className="text-xs text-muted-foreground">
-                  A unique identifier for the NCAA team
-                </p>
-              </div>
-            )}
           </div>
 
           <DialogFooter>

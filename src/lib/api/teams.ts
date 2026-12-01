@@ -1,26 +1,39 @@
 import { supabase } from "@/lib/supabase/client";
-import type { Database } from "@/lib/supabase/types";
+import type { Tables, TablesInsert, TablesUpdate, Enums } from "@/lib/supabase/types";
 
-type Team = Database["public"]["Tables"]["teams"]["Row"];
-type TeamInsert = Database["public"]["Tables"]["teams"]["Insert"];
-type TeamUpdate = Database["public"]["Tables"]["teams"]["Update"];
-type TeamMember = Database["public"]["Tables"]["team_members"]["Row"];
+type Team = Tables<"teams">;
+type TeamMember = Tables<"team_members">;
+export type TeamRole = Enums<"team_role">;
 
-export type TeamWithRole = Team & { team_members: { role: string }[] };
+/** A team plus the current user's membership row (empty for platform admins
+ * viewing a team they are not a member of). */
+export type TeamWithRole = Team & { team_members: { role: TeamRole }[] };
 
-export async function getUserTeams() {
+export async function getUserTeams(): Promise<TeamWithRole[]> {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return [];
+
+  // RLS returns teams the user belongs to (or all teams for platform admins).
   const { data, error } = await supabase
     .from("teams")
-    .select(
-      `
-      *,
-      team_members!inner(role)
-    `
-    )
-    .order("created_at", { ascending: false });
+    .select("*, team_members(role, user_id)")
+    .order("name");
 
   if (error) throw error;
-  return data as TeamWithRole[];
+  return data.map(({ team_members, ...team }) => ({
+    ...team,
+    team_members: team_members
+      .filter((m) => m.user_id === user.id)
+      .map(({ role }) => ({ role })),
+  }));
+}
+
+export async function isPlatformAdmin(): Promise<boolean> {
+  const { data, error } = await supabase.from("platform_admins").select("user_id");
+  if (error) throw error;
+  return data.length > 0;
 }
 
 export async function getTeam(teamId: string) {
@@ -31,10 +44,11 @@ export async function getTeam(teamId: string) {
     .single();
 
   if (error) throw error;
-  return data as Team;
+  return data;
 }
 
-export async function createTeam(team: Omit<TeamInsert, "id" | "created_at" | "updated_at">) {
+/** Platform admins only (enforced by RLS). */
+export async function createTeam(team: TablesInsert<"teams">) {
   const { data, error } = await supabase
     .from("teams")
     .insert(team)
@@ -42,10 +56,10 @@ export async function createTeam(team: Omit<TeamInsert, "id" | "created_at" | "u
     .single();
 
   if (error) throw error;
-  return data as Team;
+  return data;
 }
 
-export async function updateTeam(teamId: string, updates: TeamUpdate) {
+export async function updateTeam(teamId: string, updates: TablesUpdate<"teams">) {
   const { data, error } = await supabase
     .from("teams")
     .update(updates)
@@ -54,42 +68,36 @@ export async function updateTeam(teamId: string, updates: TeamUpdate) {
     .single();
 
   if (error) throw error;
-  return data as Team;
+  return data;
 }
 
 export async function deleteTeam(teamId: string) {
   const { error } = await supabase.from("teams").delete().eq("id", teamId);
-
   if (error) throw error;
 }
 
-export async function getTeamMembers(teamId: string) {
+export async function getTeamMembers(teamId: string): Promise<TeamMember[]> {
   const { data, error } = await supabase
     .from("team_members")
     .select("*")
     .eq("team_id", teamId);
 
   if (error) throw error;
-  return data as TeamMember[];
+  return data;
 }
 
-export async function addTeamMember(
-  teamId: string,
-  userId: string,
-  role: "owner" | "coach" | "viewer"
-) {
-  const { data, error } = await supabase
+export async function updateMemberRole(teamId: string, userId: string, role: TeamRole) {
+  const { error } = await supabase
     .from("team_members")
-    .insert({ team_id: teamId, user_id: userId, role })
-    .select()
-    .single();
+    .update({ role })
+    .eq("team_id", teamId)
+    .eq("user_id", userId);
 
   if (error) throw error;
-  return data as TeamMember;
 }
 
 export async function removeTeamMember(teamId: string, userId: string) {
-  const { error} = await supabase
+  const { error } = await supabase
     .from("team_members")
     .delete()
     .eq("team_id", teamId)

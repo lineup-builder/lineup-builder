@@ -1,56 +1,23 @@
 import { supabase } from "@/lib/supabase/client";
-import type { Database } from "@/lib/supabase/types";
+import type { Enums, Tables, TablesInsert, TablesUpdate } from "@/lib/supabase/types";
 
-type Lineup = Database["public"]["Tables"]["lineups"]["Row"];
-type LineupInsert = Database["public"]["Tables"]["lineups"]["Insert"];
-type LineupUpdate = Database["public"]["Tables"]["lineups"]["Update"];
-type LineupSlot = Database["public"]["Tables"]["lineup_slots"]["Row"];
-type LineupSlotInsert = Database["public"]["Tables"]["lineup_slots"]["Insert"];
+export type DbLineup = Tables<"lineups">;
+export type DbLineupSlot = Tables<"lineup_slots">;
+export type GymEvent = Enums<"gym_event">;
+export type LineupWithSlots = DbLineup & { lineup_slots: DbLineupSlot[] };
 
-export type LineupWithSlots = Lineup & {
-  lineup_slots: LineupSlot[];
-};
-
-export async function getTeamLineups(teamId: string) {
+export async function getTeamLineups(teamId: string): Promise<LineupWithSlots[]> {
   const { data, error } = await supabase
     .from("lineups")
-    .select(
-      `
-      *,
-      lineup_slots(*),
-      seasons(name),
-      competitions(name)
-    `
-    )
+    .select("*, lineup_slots(*)")
     .eq("team_id", teamId)
     .order("updated_at", { ascending: false });
 
   if (error) throw error;
-  return data as (LineupWithSlots & {
-    seasons: { name: string } | null;
-    competitions: { name: string } | null;
-  })[];
+  return data;
 }
 
-export async function getLineup(lineupId: string) {
-  const { data, error } = await supabase
-    .from("lineups")
-    .select(
-      `
-      *,
-      lineup_slots(*)
-    `
-    )
-    .eq("id", lineupId)
-    .single();
-
-  if (error) throw error;
-  return data as LineupWithSlots;
-}
-
-export async function createLineup(
-  lineup: Omit<LineupInsert, "id" | "created_at" | "updated_at">
-) {
+export async function createLineup(lineup: TablesInsert<"lineups">) {
   const { data, error } = await supabase
     .from("lineups")
     .insert(lineup)
@@ -58,10 +25,10 @@ export async function createLineup(
     .single();
 
   if (error) throw error;
-  return data as Lineup;
+  return data;
 }
 
-export async function updateLineup(lineupId: string, updates: LineupUpdate) {
+export async function updateLineup(lineupId: string, updates: TablesUpdate<"lineups">) {
   const { data, error } = await supabase
     .from("lineups")
     .update(updates)
@@ -70,52 +37,32 @@ export async function updateLineup(lineupId: string, updates: LineupUpdate) {
     .single();
 
   if (error) throw error;
-  return data as Lineup;
+  return data;
 }
 
 export async function deleteLineup(lineupId: string) {
   const { error } = await supabase.from("lineups").delete().eq("id", lineupId);
-
   if (error) throw error;
 }
 
-export async function upsertLineupSlots(
+/** Replace all slots of a lineup. Empty slots are simply not stored. */
+export async function replaceLineupSlots(
   lineupId: string,
-  slots: Omit<LineupSlotInsert, "lineup_id" | "id">[]
+  teamId: string,
+  slots: { event: GymEvent; slot: number; athlete_id: string }[]
 ) {
-  // Delete existing slots for this lineup
-  await supabase.from("lineup_slots").delete().eq("lineup_id", lineupId);
+  const { error: deleteError } = await supabase
+    .from("lineup_slots")
+    .delete()
+    .eq("lineup_id", lineupId);
+  if (deleteError) throw deleteError;
 
-  // Insert new slots
+  if (slots.length === 0) return [];
   const { data, error } = await supabase
     .from("lineup_slots")
-    .insert(
-      slots.map((slot) => ({
-        lineup_id: lineupId,
-        ...slot,
-      }))
-    )
+    .insert(slots.map((s) => ({ ...s, lineup_id: lineupId, team_id: teamId })))
     .select();
 
   if (error) throw error;
-  return data as LineupSlot[];
-}
-
-export async function updateLineupSlot(
-  lineupId: string,
-  eventId: string,
-  slotIndex: number,
-  athleteId: string | null
-) {
-  const { data, error } = await supabase
-    .from("lineup_slots")
-    .update({ athlete_id: athleteId })
-    .eq("lineup_id", lineupId)
-    .eq("event_id", eventId)
-    .eq("slot_index", slotIndex)
-    .select()
-    .single();
-
-  if (error) throw error;
-  return data as LineupSlot;
+  return data;
 }

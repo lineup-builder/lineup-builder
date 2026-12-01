@@ -13,28 +13,24 @@ export async function getTeamSeasons(teamId: string) {
     .from("seasons")
     .select("*")
     .eq("team_id", teamId)
-    .order("created_at", { ascending: false });
+    .order("year", { ascending: false });
 
   if (error) throw error;
   return data as Season[];
 }
 
-export async function getActiveSeason(teamId: string) {
+/** The most recent season (highest competition year), if any. */
+export async function getLatestSeason(teamId: string) {
   const { data, error } = await supabase
     .from("seasons")
     .select("*")
     .eq("team_id", teamId)
-    .eq("is_active", true)
-    .single();
+    .order("year", { ascending: false })
+    .limit(1)
+    .maybeSingle();
 
-  if (error) {
-    if (error.code === "PGRST116") {
-      // No active season found
-      return null;
-    }
-    throw error;
-  }
-  return data as Season;
+  if (error) throw error;
+  return data as Season | null;
 }
 
 export async function createSeason(

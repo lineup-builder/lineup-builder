@@ -14,8 +14,10 @@ import {
   MAX_ATHLETES_IN_LINEUP,
 } from "@/lib/constants/index.ts";
 import { createEmptyLineup, getUniqueAthletesInEvents } from "@/lib/utils/lineup.ts";
-import { getTeamAthletes, type AthleteWithEvents } from "@/lib/api/athletes";
+import { getTeamAthletes } from "@/lib/api/athletes";
 import { getTeamLineups, type LineupWithSlots } from "@/lib/api/lineups";
+import { getTeamRoutines } from "@/lib/api/routines";
+import { computeAthleteEventStats } from "@/lib/utils/stats";
 // storage is handled by zustand persist middleware
 
 type EventMetricKey = keyof EventMetrics; // 'd_score' | 'consistency' | 'avg_score'
@@ -687,21 +689,24 @@ const initializer: StateCreator<AppContextValue, WithPersist> = (set, get) => {
     loadTeamAthletes: async (teamId: string) => {
       try {
         set({ isLoading: true, error: null });
-        const athletesData = await getTeamAthletes(teamId);
+        const [athletesData, routines] = await Promise.all([
+          getTeamAthletes(teamId, { activeOnly: true }),
+          getTeamRoutines(teamId),
+        ]);
+        const stats = computeAthleteEventStats(routines);
 
-        // Transform Supabase athletes to app format
-        const transformedAthletes: Athlete[] = athletesData.map((dbAthlete: AthleteWithEvents) => ({
-          id: dbAthlete.id,
-          name: dbAthlete.name,
-          events: dbAthlete.athlete_events.reduce((acc, athleteEvent) => {
-            acc[athleteEvent.event_abbr] = {
-              d_score: athleteEvent.d_score,
-              consistency: athleteEvent.consistency,
-              avg_score: athleteEvent.avg_score,
+        // Event metrics are derived from routine history, not hand-entered
+        const transformedAthletes: Athlete[] = athletesData.map((dbAthlete) => {
+          const events: Record<string, EventMetrics> = {};
+          for (const [event, s] of Object.entries(stats.get(dbAthlete.id) ?? {})) {
+            events[event] = {
+              d_score: s.d_score,
+              consistency: s.consistency,
+              avg_score: s.avg_score,
             };
-            return acc;
-          }, {} as Record<string, EventMetrics>),
-        }));
+          }
+          return { id: dbAthlete.id, name: dbAthlete.name, events };
+        });
 
         set((prev: AppContextValue) => {
           const base = {
@@ -732,14 +737,12 @@ const initializer: StateCreator<AppContextValue, WithPersist> = (set, get) => {
 
         // Transform Supabase lineups to app format
         const transformedLineups: SavedLineups = lineupsData.reduce((acc, dbLineup: LineupWithSlots) => {
-          const lineup: Lineup = {};
-
-          // Group slots by event
+          // DB slots are keyed by event abbreviation; the UI keys by event id
+          const lineup: Lineup = createEmptyLineup(get().events);
+          const eventIdByAbbr = new Map(get().events.map((e) => [e.abbr, e.id]));
           dbLineup.lineup_slots.forEach((slot) => {
-            if (!lineup[slot.event_id]) {
-              lineup[slot.event_id] = Array(6).fill(null);
-            }
-            lineup[slot.event_id][slot.slot_index] = slot.athlete_id;
+            const eventId = eventIdByAbbr.get(slot.event);
+            if (eventId) lineup[eventId][slot.slot] = slot.athlete_id;
           });
 
           acc[dbLineup.id] = {

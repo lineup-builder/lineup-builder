@@ -1,0 +1,1790 @@
+[
+  {
+    "name": "Saran Alexander",
+    "class_year": "Sophomore",
+    "hometown": "Tavares, Fla.",
+    "results": [
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "PH": 12.65,
+          "SR": 12.9
+        },
+        "places": {
+          "PH": "4th",
+          "SR": "t-4th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "SR": 12.6
+        },
+        "places": {
+          "SR": "23rd"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Sean Armstrong",
+    "class_year": "Freshman",
+    "hometown": "Coppell, Texas",
+    "results": [
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "HB": 12.2
+        },
+        "places": {
+          "HB": "t-8th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "HB": 13.65
+        },
+        "places": {
+          "HB": "2nd"
+        }
+      },
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "PB": 11.6,
+          "HB": 12.35
+        },
+        "places": {
+          "PB": "7th",
+          "HB": "6th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "HB": 12.5
+        },
+        "places": {
+          "HB": "t-15th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Nathan Bunten",
+    "class_year": "Freshman",
+    "hometown": "Burlington, Mass.",
+    "results": []
+  },
+  {
+    "name": "Julian Galvez",
+    "class_year": "Junior",
+    "hometown": "Burtonsville, Md.",
+    "results": [
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "SR": 12.6
+        },
+        "places": {
+          "SR": "8th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "SR": 12.8
+        },
+        "places": {
+          "SR": "1st"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "SR": 12.7
+        },
+        "places": {
+          "SR": "5th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "SR": 11.1
+        },
+        "places": {
+          "SR": "13th"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "SR": 13.0
+        },
+        "places": {
+          "SR": "2nd"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "SR": 12.05
+        },
+        "places": {
+          "SR": "29th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Payton Guillory",
+    "class_year": "Sophomore",
+    "hometown": "Tulsa, Okla.",
+    "results": []
+  },
+  {
+    "name": "Daniel Gurevich",
+    "class_year": "Junior",
+    "hometown": "Frisco, Texas",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "FX": 13.3,
+          "PH": 13.35,
+          "VT": 13.55
+        },
+        "places": {
+          "FX": "3rd",
+          "PH": "4th",
+          "VT": "6th"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "FX": 11.5,
+          "PH": 12.1,
+          "VT": 13.1
+        },
+        "places": {
+          "FX": "25th",
+          "PH": "t-23rd",
+          "VT": "t-21st"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "FX": 13.55,
+          "PH": 12.4,
+          "VT": 13.4,
+          "HB": 12.5
+        },
+        "places": {
+          "FX": "t-1st",
+          "PH": "6th",
+          "VT": "8th",
+          "HB": "7th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "FX": 13.55,
+          "PH": 13.05,
+          "VT": 13.2,
+          "HB": 12.4
+        },
+        "places": {
+          "FX": "3rd",
+          "PH": "5th",
+          "VT": "t-6th",
+          "HB": "4th"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "FX": 13.95,
+          "PH": 13.05,
+          "VT": 13.7,
+          "HB": 11.55
+        },
+        "places": {
+          "FX": "t-2nd",
+          "PH": "7th",
+          "VT": "t-3rd",
+          "HB": "10th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "FX": 13.4,
+          "PH": 13.2,
+          "VT": 13.05
+        },
+        "places": {
+          "FX": "7th",
+          "PH": "3rd",
+          "VT": "11th"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "FX": 13.75,
+          "PH": 13.3
+        },
+        "places": {
+          "FX": "3rd",
+          "PH": "2nd"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "FX": 13.5,
+          "PH": 13.15,
+          "VT": 13.55
+        },
+        "places": {
+          "FX": "3rd",
+          "PH": "t-12th",
+          "VT": "13th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Event Finals",
+        "scores": {
+          "FX": 13.75
+        },
+        "places": {
+          "FX": "t-2nd"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "FX": 13.35,
+          "PH": 13.3,
+          "VT": 13.25
+        },
+        "places": {
+          "FX": "t-12th",
+          "PH": "7th",
+          "VT": "19th"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "FX": 11.933,
+          "PH": 12.7,
+          "VT": 13.233
+        },
+        "places": {
+          "FX": "29th",
+          "PH": "21st",
+          "VT": "t-25th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Garrett Lawless",
+    "class_year": "Senior",
+    "hometown": "Grimesland, N.C.",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "SR": 12.7
+        },
+        "places": {
+          "SR": "3rd"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "SR": 12.15
+        },
+        "places": {
+          "SR": "14th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "SR": 12.7
+        },
+        "places": {
+          "SR": "t-2nd"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "SR": 12.9
+        },
+        "places": {
+          "SR": "t-2nd"
+        }
+      },
+      {
+        "meet": "at USAG Champs.",
+        "scores": {
+          "SR": 12.6
+        },
+        "places": {
+          "SR": "t-8th"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "SR": 12.466
+        },
+        "places": {
+          "SR": "19th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Justin Lozano",
+    "class_year": "Sophomore",
+    "hometown": "Cypress, Texas",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "PB": 12.1
+        },
+        "places": {
+          "PB": "2nd"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Tristan Mai",
+    "class_year": "Freshman",
+    "hometown": "Oak Ridge, N.C.",
+    "results": []
+  },
+  {
+    "name": "McKinley Michel",
+    "class_year": "Sophomore",
+    "hometown": "Columbia, Md.",
+    "results": [
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "FX": 12.8,
+          "HB": 12.1
+        },
+        "places": {
+          "FX": "t-6th",
+          "HB": "t-7th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Matthew Petros",
+    "class_year": "Senior",
+    "hometown": "Broadview Heights, Ohio",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "PH": 11.85,
+          "VT": 13.1,
+          "PB": 11.5,
+          "HB": 12.45
+        },
+        "places": {
+          "PH": "9th",
+          "VT": "9th",
+          "PB": "t-7th",
+          "HB": "t-5th"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "VT": 14.2,
+          "PB": 11.65,
+          "HB": 12.4
+        },
+        "places": {
+          "VT": "2nd",
+          "PB": "22nd",
+          "HB": "12th"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "VT": 14.35,
+          "PB": 12.0,
+          "HB": 13.55
+        },
+        "places": {
+          "VT": "1st",
+          "PB": "9th",
+          "HB": "1st"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "VT": 13.2,
+          "PB": 12.2,
+          "HB": 13.55
+        },
+        "places": {
+          "VT": "t-6th",
+          "PB": "6th",
+          "HB": "1st"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "VT": 13.85,
+          "PB": 13.05,
+          "HB": 12.35
+        },
+        "places": {
+          "VT": "t-1st",
+          "PB": "t-4th",
+          "HB": "5th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "VT": 13.9,
+          "PB": 12.65,
+          "HB": 13.75
+        },
+        "places": {
+          "VT": "5th",
+          "PB": "11th",
+          "HB": "1st"
+        }
+      },
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "PH": 13.3,
+          "VT": 12.85,
+          "PB": 13.45
+        },
+        "places": {
+          "PH": "2nd",
+          "VT": "7th",
+          "PB": "1st"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "VT": 13.9,
+          "PB": 13.4,
+          "HB": 12.95
+        },
+        "places": {
+          "VT": "t-2nd",
+          "PB": "1st",
+          "HB": "3rd"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "PH": 13.15,
+          "VT": 14.4,
+          "PB": 12.9,
+          "HB": 12.95
+        },
+        "places": {
+          "PH": "t-12th",
+          "VT": "1st",
+          "PB": "16th",
+          "HB": "4th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Event Finals",
+        "scores": {
+          "VT": 13.3,
+          "HB": 11.9
+        },
+        "places": {
+          "VT": "7th",
+          "HB": "8th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "VT": 12.55,
+          "PB": 11.2,
+          "HB": 13.4
+        },
+        "places": {
+          "VT": "t-23rd",
+          "PB": "22nd",
+          "HB": "1st"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "VT": 13.3,
+          "PB": 13.366,
+          "HB": 12.4
+        },
+        "places": {
+          "VT": "24th",
+          "PB": "t-8th",
+          "HB": "19th"
+        }
+      },
+      {
+        "meet": "at NCAA Champs Event Finals",
+        "scores": {
+          "VT": 13.233
+        },
+        "places": {
+          "VT": "21at"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Cody Phillips",
+    "class_year": "Freshman",
+    "hometown": "Coopersburg, Pa.",
+    "results": [
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "PB": 13.0
+        },
+        "places": {
+          "PB": "5th"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "PB": 11.9
+        },
+        "places": {
+          "PB": "t-6th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Colby Prince",
+    "class_year": "Senior",
+    "hometown": "Lithia, Fla.",
+    "results": [
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "FX": 13.1,
+          "PB": 12.7
+        },
+        "places": {
+          "FX": "t-8th",
+          "PB": "11th"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "FX": 12.95,
+          "PB": 12.55
+        },
+        "places": {
+          "FX": "6th",
+          "PB": "t-7th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "FX": 13.6,
+          "PB": 11.15
+        },
+        "places": {
+          "FX": "2nd",
+          "PB": "8th"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "FX": 13.95,
+          "PB": 10.95
+        },
+        "places": {
+          "FX": "t-2nd",
+          "PB": "12th"
+        }
+      },
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "FX": 12.8
+        },
+        "places": {
+          "FX": "t-6th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "FX": 13.65
+        },
+        "places": {
+          "FX": "t-5th"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "FX": 13.3
+        },
+        "places": {
+          "FX": "14th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Misha Romo",
+    "class_year": "Sophomore",
+    "hometown": "Los Alamitos, Calif.",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "HB": 12.45
+        },
+        "places": {
+          "HB": "t-5th"
+        }
+      },
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "SR": 12.9,
+          "HB": 13.05
+        },
+        "places": {
+          "SR": "t-4th",
+          "HB": "3rd"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "SR": 12.3,
+          "HB": 12.5
+        },
+        "places": {
+          "SR": "7th",
+          "HB": "6th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "HB": 12.3
+        },
+        "places": {
+          "HB": "18th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Zachary Silao",
+    "class_year": "Freshman",
+    "hometown": "Lutherville, Md.",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "SR": 12.5
+        },
+        "places": {
+          "SR": "t-4th"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "SR": 12.55
+        },
+        "places": {
+          "SR": "t-5th"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "SR": 12.55
+        },
+        "places": {
+          "SR": "t-9th"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "SR": 12.4
+        },
+        "places": {
+          "SR": "t-7th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "SR": 12.2
+        },
+        "places": {
+          "SR": "t-10th"
+        }
+      },
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "PH": 11.4,
+          "SR": 13.25
+        },
+        "places": {
+          "PH": "8th",
+          "SR": "2nd"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "SR": 12.9
+        },
+        "places": {
+          "SR": "t-16th"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "SR": 12.0
+        },
+        "places": {
+          "SR": "26th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Brian Solomon",
+    "class_year": "Junior",
+    "hometown": "Lynnfield, Mass.",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "FX": 13.4,
+          "PH": 13.25,
+          "SR": 13.0,
+          "VT": 13.65,
+          "PB": 12.7,
+          "HB": 13.05,
+          "AA": 79.05
+        },
+        "places": {
+          "FX": "2nd",
+          "PH": "6th",
+          "SR": "2nd",
+          "VT": "3rd",
+          "PB": "1st",
+          "HB": "2nd",
+          "AA": "1st"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "FX": 12.85,
+          "PH": 13.3,
+          "SR": 12.2,
+          "VT": 13.5,
+          "PB": 13.15,
+          "HB": 12.55,
+          "AA": 77.55
+        },
+        "places": {
+          "FX": "14th",
+          "PH": "7th",
+          "SR": "t-12th",
+          "VT": "t-12th",
+          "PB": "6th",
+          "HB": "11th",
+          "AA": "3rd"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "PH": 13.2,
+          "SR": 12.95,
+          "PB": 11.45
+        },
+        "places": {
+          "PH": "t-2nd",
+          "SR": "3rd",
+          "PB": "10th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "PH": 13.0,
+          "SR": 12.6,
+          "VT": 13.4,
+          "PB": 12.8
+        },
+        "places": {
+          "PH": "6th",
+          "SR": "4th",
+          "VT": "5th",
+          "PB": "3rd"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "PH": 12.45,
+          "SR": 12.15,
+          "VT": 13.55,
+          "PB": 12.75
+        },
+        "places": {
+          "PH": "11th",
+          "SR": "t-11th",
+          "VT": "6th",
+          "PB": "7th"
+        }
+      },
+      {
+        "meet": "at Winter Cup",
+        "scores": {
+          "FX": 13.5,
+          "PH": 12.35,
+          "SR": 11.35,
+          "VT": 13.25,
+          "PB": 12.85,
+          "HB": 10.55,
+          "AA": 73.85
+        },
+        "places": {
+          "FX": "9th",
+          "PH": "18th",
+          "SR": "29th",
+          "VT": "21st",
+          "PB": "19th",
+          "HB": "32nd",
+          "AA": "17th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "FX": 11.9,
+          "PH": 12.85,
+          "SR": 11.6,
+          "PB": 12.45
+        },
+        "places": {
+          "FX": "11th",
+          "PH": "8th",
+          "SR": "12th",
+          "PB": "12th"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "FX": 13.35,
+          "PH": 12.15,
+          "SR": 12.7,
+          "VT": 13.9,
+          "PB": 13.15
+        },
+        "places": {
+          "FX": "7th",
+          "PH": "7th",
+          "SR": "3rd",
+          "VT": "t-2nd",
+          "PB": "2nd"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "FX": 11.7,
+          "PH": 12.85,
+          "SR": 13.3,
+          "VT": 13.45,
+          "PB": 13.15,
+          "HB": 12.55,
+          "AA": 77.0
+        },
+        "places": {
+          "FX": "28th",
+          "PH": "t-17th",
+          "SR": "5th",
+          "VT": "t-16th",
+          "PB": "t-7th",
+          "HB": "13th",
+          "AA": "4th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Event Finals",
+        "scores": {
+          "SR": 13.2,
+          "PB": 13.3
+        },
+        "places": {
+          "SR": "4th",
+          "PB": "2nd"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "FX": 13.05,
+          "PH": 13.15,
+          "SR": 12.7,
+          "VT": 13.35,
+          "PB": 13.15,
+          "HB": 12.7,
+          "AA": 78.1
+        },
+        "places": {
+          "FX": "t-17th",
+          "PH": "8th",
+          "SR": "t-6th",
+          "VT": "t-15th",
+          "PB": "t-9th",
+          "HB": "10th",
+          "AA": "2nd"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "FX": 13.766,
+          "PH": 12.866,
+          "SR": 12.533,
+          "VT": 13.566,
+          "PB": 12.833,
+          "HB": 12.133,
+          "AA": 77.697
+        },
+        "places": {
+          "FX": "5th",
+          "PH": "19th",
+          "SR": "t-17th",
+          "VT": "t-16th",
+          "PB": "t-22nd",
+          "HB": "21st",
+          "AA": "1st"
+        }
+      },
+      {
+        "meet": "at NCAA Champs Event Finals",
+        "scores": {
+          "FX": 13.1,
+          "PH": 12.833,
+          "SR": 12.333,
+          "VT": 13.8,
+          "PB": 13.166,
+          "HB": 11.966,
+          "AA": 77.198
+        },
+        "places": {
+          "FX": "25th",
+          "PH": "t-26th",
+          "SR": "t-32nd",
+          "VT": "t-17th",
+          "PB": "t-23rd",
+          "HB": "t-31st",
+          "AA": "5th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Jonah Soltz",
+    "class_year": "Sophomore",
+    "hometown": "Tacoma, Wash.",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "FX": 12.8,
+          "PH": 13.6,
+          "PB": 11.5,
+          "HB": 12.5
+        },
+        "places": {
+          "FX": "7th",
+          "PH": "2nd",
+          "PB": "t-7th",
+          "HB": "4th"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "FX": 13.1,
+          "PH": 13.45,
+          "SR": 11.95,
+          "VT": 12.8,
+          "PB": 11.15,
+          "HB": 11.25,
+          "AA": 73.7
+        },
+        "places": {
+          "FX": "t-8th",
+          "PH": "t-5th",
+          "SR": "t-15th",
+          "VT": "26th",
+          "PB": "25th",
+          "HB": "23rd",
+          "AA": "6th"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "PH": 13.05,
+          "HB": 12.8
+        },
+        "places": {
+          "PH": "4th",
+          "HB": "4th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "PH": 12.3,
+          "VT": 13.75,
+          "HB": 12.9
+        },
+        "places": {
+          "PH": "8th",
+          "VT": "2nd",
+          "HB": "3rd"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "PH": 13.4,
+          "VT": 13.25,
+          "HB": 12.15
+        },
+        "places": {
+          "PH": "6th",
+          "VT": "10th",
+          "HB": "7th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "PH": 12.75,
+          "VT": 14.1,
+          "PB": 12.9,
+          "HB": 12.5
+        },
+        "places": {
+          "PH": "10th",
+          "VT": "2nd",
+          "PB": "8th",
+          "HB": "8th"
+        }
+      },
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "FX": 13.25,
+          "PH": 13.4,
+          "SR": 12.2,
+          "VT": 14.0,
+          "PB": 11.45,
+          "HB": 12.5,
+          "AA": 76.8
+        },
+        "places": {
+          "FX": "4th",
+          "PH": "1st",
+          "SR": "t-8th",
+          "VT": "1st",
+          "PB": "8th",
+          "HB": "5th",
+          "AA": "1st"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "PH": 12.75,
+          "VT": 13.8,
+          "PB": 13.1,
+          "HB": 12.8
+        },
+        "places": {
+          "PH": "6th",
+          "VT": "4th",
+          "PB": "3rd",
+          "HB": "4th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "FX": 12.8,
+          "PH": 13.25,
+          "SR": 12.95,
+          "VT": 13.8,
+          "PB": 13.05,
+          "HB": 12.7,
+          "AA": 78.55
+        },
+        "places": {
+          "FX": "20th",
+          "PH": "9th",
+          "SR": "t-14th",
+          "VT": "7th",
+          "PB": "10th",
+          "HB": "t-7th",
+          "AA": "1st"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Event Finals",
+        "scores": {
+          "PH": 12.85,
+          "VT": 13.5,
+          "HB": 12.4
+        },
+        "places": {
+          "PH": "5th",
+          "VT": "t-5th",
+          "HB": "7th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "FX": 12.85,
+          "PH": 12.95,
+          "SR": 12.45,
+          "VT": 13.3,
+          "PB": 13.45,
+          "HB": 12.15,
+          "AA": 77.15
+        },
+        "places": {
+          "FX": "t-21st",
+          "PH": "12th",
+          "SR": "t-10th",
+          "VT": "18th",
+          "PB": "t-2nd",
+          "HB": "t-17th",
+          "AA": "4th"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "PH": 12.733,
+          "VT": 13.366,
+          "PB": 11.833,
+          "HB": 12.433
+        },
+        "places": {
+          "PH": "20th",
+          "VT": "23rd",
+          "PB": "29th",
+          "HB": "18th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Aaron Stein",
+    "class_year": "Senior",
+    "hometown": "Houston, Texas",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "SR": 12.5,
+          "VT": 13.5
+        },
+        "places": {
+          "SR": "t-4th",
+          "VT": "7th"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "SR": 12.55
+        },
+        "places": {
+          "SR": "t-5th"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "SR": 12.75,
+          "VT": 13.6
+        },
+        "places": {
+          "SR": "6th",
+          "VT": "4th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "SR": 12.3
+        },
+        "places": {
+          "SR": "7th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "SR": 12.65,
+          "VT": 11.95
+        },
+        "places": {
+          "SR": "7th",
+          "VT": "13th"
+        }
+      },
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "SR": 13.3,
+          "VT": 12.6
+        },
+        "places": {
+          "SR": "1st",
+          "VT": "8th"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "SR": 12.35
+        },
+        "places": {
+          "SR": "t-5th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "SR": 12.95
+        },
+        "places": {
+          "SR": "t-3rd"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "SR": 12.433
+        },
+        "places": {
+          "SR": "t-20th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Benjamin Thurlow Lam",
+    "class_year": "Junior",
+    "hometown": "San Francisco, Calif.",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "FX": 13.0,
+          "VT": 13.6
+        },
+        "places": {
+          "FX": "5th",
+          "VT": "t-4th"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "FX": 12.15,
+          "VT": 13.25
+        },
+        "places": {
+          "FX": "21st",
+          "VT": "20th"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "FX": 13.2,
+          "VT": 13.55
+        },
+        "places": {
+          "FX": "t-3rd",
+          "VT": "t-5th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "FX": 13.75
+        },
+        "places": {
+          "FX": "1st"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "FX": 14.0
+        },
+        "places": {
+          "FX": "1st"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "FX": 14.1
+        },
+        "places": {
+          "FX": "2nd"
+        }
+      },
+      {
+        "meet": "at William & Mary",
+        "scores": {
+          "FX": 14.1,
+          "VT": 13.6
+        },
+        "places": {
+          "FX": "1st",
+          "VT": "t-3rd"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "FX": 14.0,
+          "VT": 13.45
+        },
+        "places": {
+          "FX": "t-1st",
+          "VT": "6th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "FX": 12.95
+        },
+        "places": {
+          "FX": "t-18th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "FX": 13.65
+        },
+        "places": {
+          "FX": "t-5th"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "FX": 13.533
+        },
+        "places": {
+          "FX": "8th"
+        }
+      },
+      {
+        "meet": "at NCAA Champs Event Finals",
+        "scores": {
+          "FX": 11.766
+        },
+        "places": {
+          "FX": "36th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Kody Tokunaga",
+    "class_year": "Freshman",
+    "hometown": "Palatine, Ill.",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "PH": 13.3
+        },
+        "places": {
+          "PH": "5th"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "PH": 12.65
+        },
+        "places": {
+          "PH": "t-16th"
+        }
+      },
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "PH": 13.2
+        },
+        "places": {
+          "PH": "t-2nd"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "PH": 13.35
+        },
+        "places": {
+          "PH": "3rd"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "PH": 12.6
+        },
+        "places": {
+          "PH": "10th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "PH": 13.4
+        },
+        "places": {
+          "PH": "2nd"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "PH": 13.1
+        },
+        "places": {
+          "PH": "4th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "PH": 11.4
+        },
+        "places": {
+          "PH": "28th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "PH": 12.8
+        },
+        "places": {
+          "PH": "t-15th"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "PH": 13.2
+        },
+        "places": {
+          "PH": "t-13th"
+        }
+      },
+      {
+        "meet": "at NCAA Champs Event Finals",
+        "scores": {
+          "PH": 13.233
+        },
+        "places": {
+          "PH": "19th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Benjamin Venters",
+    "class_year": "Senior",
+    "hometown": "Escondido, Calif.",
+    "results": []
+  },
+  {
+    "name": "Danilo Viciana",
+    "class_year": "Senior",
+    "hometown": "Marietta, Ga.",
+    "results": [
+      {
+        "meet": "Navy Open",
+        "scores": {
+          "FX": 12.35,
+          "PB": 12.6
+        },
+        "places": {
+          "FX": "9th",
+          "PB": "t-5th"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "FX": 13.35,
+          "PB": 12.85
+        },
+        "places": {
+          "FX": "4th",
+          "PB": "2nd"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "FX": 13.55,
+          "PB": 12.65
+        },
+        "places": {
+          "FX": "4th",
+          "PB": "t-8th"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "FX": 13.7,
+          "PB": 13.05
+        },
+        "places": {
+          "FX": "5th",
+          "PB": "5th"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "FX": 14.0
+        },
+        "places": {
+          "FX": "t-1st"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "FX": 13.65,
+          "PB": 12.8
+        },
+        "places": {
+          "FX": "1st",
+          "PB": "17th"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Event Finals",
+        "scores": {
+          "FX": 13.4
+        },
+        "places": {
+          "FX": "4th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "FX": 13.8,
+          "PB": 13.4
+        },
+        "places": {
+          "FX": "t-2nd",
+          "PB": "4th"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "FX": 13.8,
+          "PB": 13.2
+        },
+        "places": {
+          "FX": "4th",
+          "PB": "t-12th"
+        }
+      },
+      {
+        "meet": "at NCAA Champs Event Finals",
+        "scores": {
+          "FX": 13.0,
+          "PB": 12.133
+        },
+        "places": {
+          "FX": "28th",
+          "PB": "32nd"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Boone Washburn",
+    "class_year": "Sophomore",
+    "hometown": "Lake Oswego, Ore.",
+    "results": [
+      {
+        "meet": "Springfield",
+        "scores": {
+          "HB": 13.4
+        },
+        "places": {
+          "HB": "1st"
+        }
+      },
+      {
+        "meet": "at West Point Open",
+        "scores": {
+          "HB": 13.1
+        },
+        "places": {
+          "HB": "t-2nd"
+        }
+      },
+      {
+        "meet": "Army - Star Meet",
+        "scores": {
+          "HB": 10.45
+        },
+        "places": {
+          "HB": "8th"
+        }
+      },
+      {
+        "meet": "at All-Academy",
+        "scores": {
+          "HB": 13.25
+        },
+        "places": {
+          "HB": "2nd"
+        }
+      },
+      {
+        "meet": "at Illinois w/Greenville",
+        "scores": {
+          "HB": 13.5
+        },
+        "places": {
+          "HB": "3rd"
+        }
+      },
+      {
+        "meet": "at Springfield",
+        "scores": {
+          "HB": 13.15
+        },
+        "places": {
+          "HB": "2nd"
+        }
+      },
+      {
+        "meet": "at USAG Champs. Team/AA Final",
+        "scores": {
+          "HB": 12.1
+        },
+        "places": {
+          "HB": "25th"
+        }
+      },
+      {
+        "meet": "at ECAC Champs.",
+        "scores": {
+          "HB": 13.15
+        },
+        "places": {
+          "HB": "3rd"
+        }
+      },
+      {
+        "meet": "at NCAA Qual. Meet Session 2",
+        "scores": {
+          "HB": 11.566
+        },
+        "places": {
+          "HB": "24th"
+        }
+      }
+    ]
+  },
+  {
+    "name": "Matthew Zeigler",
+    "class_year": "Sophomore",
+    "hometown": "Elk Grove, Calif.",
+    "results": []
+  },
+  {
+    "name": "Aaron Zorgo",
+    "class_year": "Freshman",
+    "hometown": "Lansdale, Pa.",
+    "results": []
+  }
+]

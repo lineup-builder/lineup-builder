@@ -1,0 +1,77 @@
+import type { EventMetrics } from "@/lib/types/index.ts";
+import type { RoutineWithMeet } from "@/lib/api/routines";
+
+/** Practice and intrasquad scores count, but less than meet scores. */
+export const PRACTICE_WEIGHT = 0.5;
+/** Each older routine counts this much less than the next newer one. */
+export const RECENCY_DECAY = 0.9;
+/** A routine this far below the athlete's average is treated as a miss
+ * (a fall costs 1.0) when the sheet doesn't say whether he fell. */
+export const MISS_THRESHOLD = 1.0;
+
+const PRACTICE_TYPES = new Set(["practice", "intrasquad"]);
+
+export type EventStats = EventMetrics & {
+  routines: number;
+  best: number;
+};
+
+function weightedMean(values: { value: number; weight: number }[]): number | null {
+  const total = values.reduce((s, v) => s + v.weight, 0);
+  if (total === 0) return null;
+  return values.reduce((s, v) => s + v.value * v.weight, 0) / total;
+}
+
+/**
+ * Per-athlete, per-event metrics from routine history.
+ *   avg_score   recency- and meet-type-weighted average final score
+ *   d_score     weighted average D score (0 when no sheet has D recorded)
+ *   consistency % of routines hit (no recorded fall, not a big miss)
+ */
+export function computeAthleteEventStats(
+  routines: RoutineWithMeet[]
+): Map<string, Record<string, EventStats>> {
+  const grouped = new Map<string, RoutineWithMeet[]>();
+  for (const r of routines) {
+    const key = `${r.athlete_id}|${r.event}`;
+    const list = grouped.get(key) ?? [];
+    list.push(r);
+    grouped.set(key, list);
+  }
+
+  const result = new Map<string, Record<string, EventStats>>();
+  for (const [key, list] of grouped) {
+    const [athleteId, event] = key.split("|");
+    const sorted = [...list].sort((a, b) =>
+      b.competitions.date.localeCompare(a.competitions.date)
+    );
+    const weighted = sorted.map((r, i) => ({
+      r,
+      weight:
+        RECENCY_DECAY ** i *
+        (PRACTICE_TYPES.has(r.competitions.meet_type) ? PRACTICE_WEIGHT : 1),
+    }));
+
+    const avg = weightedMean(weighted.map(({ r, weight }) => ({ value: r.final_score, weight })));
+    const avgD = weightedMean(
+      weighted
+        .filter(({ r }) => r.d_score !== null)
+        .map(({ r, weight }) => ({ value: r.d_score as number, weight }))
+    );
+    const plainAvg = list.reduce((s, r) => s + r.final_score, 0) / list.length;
+    const hits = list.filter((r) =>
+      r.fell === null ? r.final_score >= plainAvg - MISS_THRESHOLD : !r.fell
+    ).length;
+
+    const perAthlete = result.get(athleteId) ?? {};
+    perAthlete[event] = {
+      avg_score: Number((avg ?? 0).toFixed(3)),
+      d_score: Number((avgD ?? 0).toFixed(1)),
+      consistency: Math.round((hits / list.length) * 100),
+      routines: list.length,
+      best: Math.max(...list.map((r) => r.final_score)),
+    };
+    result.set(athleteId, perAthlete);
+  }
+  return result;
+}

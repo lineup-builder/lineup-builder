@@ -32,3 +32,6 @@ dist-ssr
 supabase/.temp/
 supabase/.branches/
 supabase/.volumes/
+
+# Python
+__pycache__/
