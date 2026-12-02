@@ -222,11 +222,10 @@ Or use modern CSS color functions:
 
 ### Tailwind Configuration
 
-**`tailwind.config.ts`**
-- Extends theme with color variables
-- Maps CSS variables to Tailwind utilities
-- Makes colors available as `bg-*`, `text-*`, `border-*`, etc.
-- Defines `borderRadius` tokens
+Tailwind CSS 4 reads its configuration from `src/index.css` (there is no Tailwind config
+file). Every `--color-*` variable in the `@theme` block becomes a utility automatically
+(`bg-*`, `text-*`, `border-*`, ...). Dark mode is class-based via
+`@custom-variant dark (&:where(.dark, .dark *));` at the top of `src/index.css`.
 
 ### Component Usage
 
@@ -255,27 +254,7 @@ Or use modern CSS color functions:
 }
 ```
 
-### 2. Expose in Tailwind (tailwind.config.ts)
-
-```typescript
-export default {
-  theme: {
-    extend: {
-      colors: {
-        custom: {
-          400: "var(--color-custom-400)",
-        },
-        special: {
-          DEFAULT: "var(--color-special)",
-          foreground: "var(--color-special-foreground)",
-        },
-      },
-    },
-  },
-} satisfies Config;
-```
-
-### 3. Use in Components
+### 2. Use in Components
 
 ```tsx
 <div className="bg-special text-special-foreground">
@@ -336,13 +315,13 @@ All color combinations meet WCAG 2.1 AA standards:
 
 ### Colors not updating
 1. Check CSS variable is defined in `@theme` block
-2. Verify Tailwind config includes the color
+2. Use the exact name after `--color-` (e.g. `--color-special` -> `bg-special`)
 3. Ensure dark mode override exists if needed
 4. Rebuild with `pnpm dev` or `pnpm build`
 
 ### Dark mode not working
 1. Verify `class="dark"` on root element
-2. Check `darkMode: "class"` in `tailwind.config.ts`
+2. Check the `@custom-variant dark` line at the top of `src/index.css`
 3. Ensure dark mode overrides are in `.dark` selector
 
 ### Inconsistent colors
