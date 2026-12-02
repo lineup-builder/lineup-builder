@@ -114,7 +114,7 @@ export function StaffView() {
             />
             <Select value={inviteRole} onValueChange={(v) => setInviteRole(v as TeamRole)}>
               <SelectTrigger className="w-44" aria-label="Role">
-                <SelectValue />
+                <SelectValue>{ROLE_LABEL[inviteRole]}</SelectValue>
               </SelectTrigger>
               <SelectContent>
                 {invitableRoles.map((r) => (
