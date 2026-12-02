@@ -1,10 +1,95 @@
 {
+  "name": "ECAC Championships '26",
+  "date": "2026-04-04",
+  "location": "Gross Center, West Point, NY",
+  "teams": {
+    "Navy": {
+      "score": 312.2,
+      "place": 2,
+      "home": false
+    },
+    "William & Mary": {
+      "score": 310.45,
+      "place": 4,
+      "home": false
+    },
+    "Simpson": {
+      "score": 300.15,
+      "place": 6,
+      "home": false
+    },
+    "Army": {
+      "score": 312.05,
+      "place": 3,
+      "home": true
+    },
+    "Greenville": {
+      "score": 313.2,
+      "place": 1,
+      "home": false
+    },
+    "Springfield": {
+      "score": 308.1,
+      "place": 5,
+      "home": false
+    }
+  },
+  "event_totals": {
+    "Navy": {
+      "FX": 54.45,
+      "PH": 52.2,
+      "SR": 50.7,
+      "VT": 52.45,
+      "PB": 51.2,
+      "HB": 51.2
+    },
+    "William & Mary": {
+      "PH": 50.4,
+      "SR": 49.9,
+      "VT": 54.0,
+      "PB": 51.85,
+      "HB": 51.0,
+      "FX": 53.3
+    },
+    "Simpson": {
+      "SR": 50.1,
+      "VT": 52.9,
+      "PB": 47.2,
+      "HB": 47.3,
+      "FX": 52.4,
+      "PH": 50.25
+    },
+    "Army": {
+      "VT": 54.05,
+      "PB": 52.25,
+      "HB": 50.9,
+      "FX": 51.6,
+      "PH": 54.2,
+      "SR": 49.05
+    },
+    "Greenville": {
+      "PB": 53.65,
+      "HB": 50.15,
+      "FX": 53.0,
+      "PH": 52.7,
+      "SR": 48.35,
+      "VT": 55.35
+    },
+    "Springfield": {
+      "HB": 47.15,
+      "FX": 53.55,
+      "PH": 51.55,
+      "SR": 51.45,
+      "VT": 54.3,
+      "PB": 50.1
+    }
+  },
   "routines": [
     {
       "team": "Navy",
-      "side": "home",
       "position": 1,
       "athlete": "Daniel Gurevich",
+      "event": "FX",
       "d_score": 4.9,
       "e_score": 8.55,
       "judge_deductions": [
@@ -14,31 +99,13 @@
       "neutral_deductions": 0.1,
       "stick_bonus": 0.0,
       "final_score": 13.35,
-      "event": "FX",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 1,
-      "athlete": "Michael Weiner",
-      "d_score": 4.5,
-      "e_score": 8.35,
-      "judge_deductions": [
-        1.6,
-        1.7
-      ],
-      "neutral_deductions": 0.1,
-      "stick_bonus": 0.0,
-      "final_score": 12.75,
-      "event": "FX",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 2,
       "athlete": "Benjamin Thurlow Lam",
+      "event": "FX",
       "d_score": 4.8,
       "e_score": 8.85,
       "judge_deductions": [
@@ -48,31 +115,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.65,
-      "event": "FX",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 2,
-      "athlete": "Evan Wilkins",
-      "d_score": 4.8,
-      "e_score": 8.35,
-      "judge_deductions": [
-        1.6,
-        1.7
-      ],
-      "neutral_deductions": 0.1,
-      "stick_bonus": 0.0,
-      "final_score": 13.05,
-      "event": "FX",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 3,
       "athlete": "Colby Prince",
+      "event": "FX",
       "d_score": 4.6,
       "e_score": 8.95,
       "judge_deductions": [
@@ -82,31 +131,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.1,
       "final_score": 13.65,
-      "event": "FX",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 3,
-      "athlete": "Niko Greenly",
-      "d_score": 4.6,
-      "e_score": 9.1,
-      "judge_deductions": [
-        1.0,
-        0.8
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 13.7,
-      "event": "FX",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 4,
       "athlete": "Danilo Viciana",
+      "event": "FX",
       "d_score": 4.9,
       "e_score": 8.9,
       "judge_deductions": [
@@ -116,31 +147,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.8,
-      "event": "FX",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 4,
-      "athlete": "Luke Tully",
-      "d_score": 4.7,
-      "e_score": 9.1,
-      "judge_deductions": [
-        0.9,
-        0.9
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 13.8,
-      "event": "FX",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 5,
       "athlete": "Jonah Soltz",
+      "event": "FX",
       "d_score": 4.4,
       "e_score": 8.45,
       "judge_deductions": [
@@ -150,14 +163,29 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 12.85,
-      "event": "FX",
       "status": "aa_extra"
     },
     {
       "team": "Navy",
-      "side": "home",
+      "position": 6,
+      "athlete": "Brian Solomon",
+      "event": "FX",
+      "d_score": 5.1,
+      "e_score": 8.25,
+      "judge_deductions": [
+        1.8,
+        1.7
+      ],
+      "neutral_deductions": 0.3,
+      "stick_bonus": 0.0,
+      "final_score": 13.05,
+      "status": "aa_extra"
+    },
+    {
+      "team": "Navy",
       "position": 1,
       "athlete": "Kody Tokunaga",
+      "event": "PH",
       "d_score": 4.3,
       "e_score": 8.5,
       "judge_deductions": [
@@ -167,31 +195,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 12.8,
-      "event": "PH",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 1,
-      "athlete": "Ricky Pizem",
-      "d_score": 3.9,
-      "e_score": 8.65,
-      "judge_deductions": [
-        1.3,
-        1.4
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.55,
-      "event": "PH",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 2,
       "athlete": "Jonah Soltz",
+      "event": "PH",
       "d_score": 4.5,
       "e_score": 8.45,
       "judge_deductions": [
@@ -201,31 +211,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 12.95,
-      "event": "PH",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 2,
-      "athlete": "Jared Noyman",
-      "d_score": 3.4,
-      "e_score": 8.6,
-      "judge_deductions": [
-        1.4,
-        1.4
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.0,
-      "event": "PH",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 3,
       "athlete": "Daniel Gurevich",
+      "event": "PH",
       "d_score": 4.5,
       "e_score": 8.8,
       "judge_deductions": [
@@ -235,31 +227,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.3,
-      "event": "PH",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 3,
-      "athlete": "Sam Smith",
-      "d_score": 4.1,
-      "e_score": 8.3,
-      "judge_deductions": [
-        1.8,
-        1.6
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.4,
-      "event": "PH",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 4,
       "athlete": "Brian Solomon",
+      "event": "PH",
       "d_score": 4.4,
       "e_score": 8.75,
       "judge_deductions": [
@@ -269,48 +243,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.15,
-      "event": "PH",
       "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 4,
-      "athlete": "Gavin Zborowski",
-      "d_score": 4.5,
-      "e_score": 8.95,
-      "judge_deductions": [
-        1.1,
-        1.0
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 13.45,
-      "event": "PH",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 5,
-      "athlete": "Luke Tully",
-      "d_score": 3.4,
-      "e_score": 8.8,
-      "judge_deductions": [
-        1.3,
-        1.1
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.2,
-      "event": "PH",
-      "status": "aa_extra"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 1,
       "athlete": "Jonah Soltz",
+      "event": "SR",
       "d_score": 3.3,
       "e_score": 9.05,
       "judge_deductions": [
@@ -320,31 +259,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.1,
       "final_score": 12.45,
-      "event": "SR",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 1,
-      "athlete": "Jonathan Irwin",
-      "d_score": 4.2,
-      "e_score": 8.65,
-      "judge_deductions": [
-        1.4,
-        1.3
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.1,
-      "final_score": 12.95,
-      "event": "SR",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 2,
       "athlete": "Aaron Stein",
+      "event": "SR",
       "d_score": 4.4,
       "e_score": 8.45,
       "judge_deductions": [
@@ -354,31 +275,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.1,
       "final_score": 12.95,
-      "event": "SR",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 2,
-      "athlete": "Evan Wilkins",
-      "d_score": 3.5,
-      "e_score": 8.8,
-      "judge_deductions": [
-        1.3,
-        1.1
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.3,
-      "event": "SR",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 3,
       "athlete": "Garrett Lawless",
+      "event": "SR",
       "d_score": 4.1,
       "e_score": 8.5,
       "judge_deductions": [
@@ -388,31 +291,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 12.6,
-      "event": "SR",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 3,
-      "athlete": "Luke Tully",
-      "d_score": 3.2,
-      "e_score": 9.05,
-      "judge_deductions": [
-        1.0,
-        0.9
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.25,
-      "event": "SR",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 4,
       "athlete": "Brian Solomon",
+      "event": "SR",
       "d_score": 4.4,
       "e_score": 8.3,
       "judge_deductions": [
@@ -422,31 +307,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 12.7,
-      "event": "SR",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 4,
-      "athlete": "Gavin Zborowski",
-      "d_score": 3.7,
-      "e_score": 8.7,
-      "judge_deductions": [
-        1.4,
-        1.2
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.4,
-      "event": "SR",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 1,
       "athlete": "Daniel Gurevich",
+      "event": "VT",
       "d_score": 4.4,
       "e_score": 8.95,
       "judge_deductions": [
@@ -456,31 +323,13 @@
       "neutral_deductions": 0.1,
       "stick_bonus": 0.0,
       "final_score": 13.25,
-      "event": "VT",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 1,
-      "athlete": "Evan Sikra",
-      "d_score": 4.0,
-      "e_score": 9.15,
-      "judge_deductions": [
-        0.9,
-        0.8
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 13.15,
-      "event": "VT",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 2,
       "athlete": "Jonah Soltz",
+      "event": "VT",
       "d_score": 4.4,
       "e_score": 8.9,
       "judge_deductions": [
@@ -490,31 +339,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.3,
-      "event": "VT",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 2,
-      "athlete": "Ricky Pizem",
-      "d_score": 4.4,
-      "e_score": 8.95,
-      "judge_deductions": [
-        1.0,
-        1.1
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 13.35,
-      "event": "VT",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 3,
       "athlete": "Brian Solomon",
+      "event": "VT",
       "d_score": 4.4,
       "e_score": 8.95,
       "judge_deductions": [
@@ -524,31 +355,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.35,
-      "event": "VT",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 3,
-      "athlete": "Niko Greenly",
-      "d_score": 4.4,
-      "e_score": 9.25,
-      "judge_deductions": [
-        0.8,
-        0.7
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 13.65,
-      "event": "VT",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 4,
       "athlete": "Matthew Petros",
+      "event": "VT",
       "d_score": 4.8,
       "e_score": 7.75,
       "judge_deductions": [
@@ -558,31 +371,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 12.55,
-      "event": "VT",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 4,
-      "athlete": "Luke Tully",
-      "d_score": 4.4,
-      "e_score": 9.35,
-      "judge_deductions": [
-        0.7,
-        0.6
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.1,
-      "final_score": 13.85,
-      "event": "VT",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 1,
       "athlete": "Jonah Soltz",
+      "event": "PB",
       "d_score": 4.6,
       "e_score": 8.75,
       "judge_deductions": [
@@ -592,31 +387,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.1,
       "final_score": 13.45,
-      "event": "PB",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 1,
-      "athlete": "Nicholas Kosarikov",
-      "d_score": 4.3,
-      "e_score": 8.65,
-      "judge_deductions": [
-        1.3,
-        1.4
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.95,
-      "event": "PB",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 2,
       "athlete": "Danilo Viciana",
+      "event": "PB",
       "d_score": 3.9,
       "e_score": 9.4,
       "judge_deductions": [
@@ -626,31 +403,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.1,
       "final_score": 13.4,
-      "event": "PB",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 2,
-      "athlete": "Evan Wilkins",
-      "d_score": 4.3,
-      "e_score": 8.9,
-      "judge_deductions": [
-        1.1,
-        1.1
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 13.2,
-      "event": "PB",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 3,
       "athlete": "Brian Solomon",
+      "event": "PB",
       "d_score": 4.3,
       "e_score": 8.85,
       "judge_deductions": [
@@ -660,31 +419,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.15,
-      "event": "PB",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 3,
-      "athlete": "Niko Greenly",
-      "d_score": 4.1,
-      "e_score": 9.1,
-      "judge_deductions": [
-        0.9,
-        0.9
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 13.2,
-      "event": "PB",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 4,
       "athlete": "Matthew Petros",
+      "event": "PB",
       "d_score": 4.0,
       "e_score": 7.2,
       "judge_deductions": [
@@ -694,31 +435,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 11.2,
-      "event": "PB",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 4,
-      "athlete": "Luke Tully",
-      "d_score": 3.7,
-      "e_score": 8.8,
-      "judge_deductions": [
-        1.2,
-        1.2
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.5,
-      "event": "PB",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 1,
       "athlete": "Jonah Soltz",
+      "event": "HB",
       "d_score": 3.9,
       "e_score": 8.25,
       "judge_deductions": [
@@ -728,31 +451,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 12.15,
-      "event": "HB",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 1,
-      "athlete": "Evan Sikra",
-      "d_score": 4.0,
-      "e_score": 8.45,
-      "judge_deductions": [
-        1.7,
-        1.4
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.1,
-      "final_score": 12.55,
-      "event": "HB",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 2,
       "athlete": "Sean Armstrong",
+      "event": "HB",
       "d_score": 3.9,
       "e_score": 8.6,
       "judge_deductions": [
@@ -762,31 +467,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 12.5,
-      "event": "HB",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 2,
-      "athlete": "Evan Wilkins",
-      "d_score": 3.8,
-      "e_score": 8.85,
-      "judge_deductions": [
-        1.3,
-        1.0
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.1,
-      "final_score": 12.75,
-      "event": "HB",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 3,
       "athlete": "Matthew Petros",
+      "event": "HB",
       "d_score": 4.7,
       "e_score": 8.7,
       "judge_deductions": [
@@ -796,31 +483,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.4,
-      "event": "HB",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 3,
-      "athlete": "Ricky Pizem",
-      "d_score": 4.5,
-      "e_score": 8.25,
-      "judge_deductions": [
-        1.9,
-        1.6
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.75,
-      "event": "HB",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 4,
       "athlete": "Boone Washburn",
+      "event": "HB",
       "d_score": 4.6,
       "e_score": 8.55,
       "judge_deductions": [
@@ -830,31 +499,13 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.0,
       "final_score": 13.15,
-      "event": "HB",
-      "status": "counted"
-    },
-    {
-      "team": "William & Mary",
-      "side": "visitor",
-      "position": 4,
-      "athlete": "Luke Tully",
-      "d_score": 4.3,
-      "e_score": 8.65,
-      "judge_deductions": [
-        1.4,
-        1.3
-      ],
-      "neutral_deductions": 0.0,
-      "stick_bonus": 0.0,
-      "final_score": 12.95,
-      "event": "HB",
       "status": "counted"
     },
     {
       "team": "Navy",
-      "side": "home",
       "position": 5,
       "athlete": "Brian Solomon",
+      "event": "HB",
       "d_score": 3.9,
       "e_score": 8.7,
       "judge_deductions": [
@@ -864,30 +515,2023 @@
       "neutral_deductions": 0.0,
       "stick_bonus": 0.1,
       "final_score": 12.7,
-      "event": "HB",
       "status": "aa_extra"
-    }
-  ],
-  "event_totals": {
-    "home": {
-      "FX": 54.45,
-      "PH": 52.2,
-      "SR": 50.7,
-      "VT": 52.45,
-      "PB": 51.2,
-      "HB": 51.2
     },
-    "visitor": {
-      "FX": 53.3,
-      "PH": 50.4,
-      "SR": 49.9,
-      "VT": 54.0,
-      "PB": 51.85,
-      "HB": 51.0
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Ricky Pizem",
+      "event": "PH",
+      "d_score": 3.9,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.3,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.55,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Jared Noyman",
+      "event": "PH",
+      "d_score": 3.4,
+      "e_score": 8.6,
+      "judge_deductions": [
+        1.4,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.0,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Sam Smith",
+      "event": "PH",
+      "d_score": 4.1,
+      "e_score": 8.3,
+      "judge_deductions": [
+        1.8,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.4,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Gavin Zborowski",
+      "event": "PH",
+      "d_score": 4.5,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.1,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.45,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 5,
+      "athlete": "Luke Tully",
+      "event": "PH",
+      "d_score": 3.4,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.3,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.2,
+      "status": "aa_extra"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Jonathan Irwin",
+      "event": "SR",
+      "d_score": 4.2,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.4,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.95,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Evan Wilkins",
+      "event": "SR",
+      "d_score": 3.5,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.3,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.3,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Luke Tully",
+      "event": "SR",
+      "d_score": 3.2,
+      "e_score": 9.05,
+      "judge_deductions": [
+        1.0,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.25,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Gavin Zborowski",
+      "event": "SR",
+      "d_score": 3.7,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.4,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.4,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Evan Sikra",
+      "event": "VT",
+      "d_score": 4.0,
+      "e_score": 9.15,
+      "judge_deductions": [
+        0.9,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.15,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Ricky Pizem",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.0,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.35,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Niko Greenly",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.25,
+      "judge_deductions": [
+        0.8,
+        0.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.65,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Luke Tully",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.35,
+      "judge_deductions": [
+        0.7,
+        0.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.85,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Nicholas Kosarikov",
+      "event": "PB",
+      "d_score": 4.3,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.3,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.95,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Evan Wilkins",
+      "event": "PB",
+      "d_score": 4.3,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.1,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.2,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Niko Greenly",
+      "event": "PB",
+      "d_score": 4.1,
+      "e_score": 9.1,
+      "judge_deductions": [
+        0.9,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.2,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Luke Tully",
+      "event": "PB",
+      "d_score": 3.7,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.2,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.5,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Evan Sikra",
+      "event": "HB",
+      "d_score": 4.0,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.7,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.55,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Evan Wilkins",
+      "event": "HB",
+      "d_score": 3.8,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.3,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.75,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Ricky Pizem",
+      "event": "HB",
+      "d_score": 4.5,
+      "e_score": 8.25,
+      "judge_deductions": [
+        1.9,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.75,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Luke Tully",
+      "event": "HB",
+      "d_score": 4.3,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.4,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.95,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Michael Weiner",
+      "event": "FX",
+      "d_score": 4.5,
+      "e_score": 8.35,
+      "judge_deductions": [
+        1.6,
+        1.7
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 12.75,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Evan Wilkins",
+      "event": "FX",
+      "d_score": 4.8,
+      "e_score": 8.35,
+      "judge_deductions": [
+        1.6,
+        1.7
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 13.05,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Niko Greenly",
+      "event": "FX",
+      "d_score": 4.6,
+      "e_score": 9.1,
+      "judge_deductions": [
+        1.0,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.7,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Luke Tully",
+      "event": "FX",
+      "d_score": 4.7,
+      "e_score": 9.1,
+      "judge_deductions": [
+        0.9,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.8,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 1,
+      "athlete": "Noah Doiron",
+      "event": "SR",
+      "d_score": 3.9,
+      "e_score": 7.85,
+      "judge_deductions": [
+        2.0,
+        2.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.75,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 2,
+      "athlete": "Oskar Silverman",
+      "event": "SR",
+      "d_score": 4.0,
+      "e_score": 8.2,
+      "judge_deductions": [
+        1.7,
+        1.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.3,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 3,
+      "athlete": "Alex Campbell",
+      "event": "SR",
+      "d_score": 4.1,
+      "e_score": 8.3,
+      "judge_deductions": [
+        1.8,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.4,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 4,
+      "athlete": "Brian Rollison",
+      "event": "SR",
+      "d_score": 4.9,
+      "e_score": 8.75,
+      "judge_deductions": [
+        1.3,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.65,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 1,
+      "athlete": "Noah Doiron",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 8.6,
+      "judge_deductions": [
+        1.4,
+        1.4
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 12.9,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 2,
+      "athlete": "Milo Staley",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.05,
+      "judge_deductions": [
+        0.9,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.45,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 3,
+      "athlete": "Jake Smith",
+      "event": "VT",
+      "d_score": 4.8,
+      "e_score": 7.75,
+      "judge_deductions": [
+        2.4,
+        2.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.55,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 4,
+      "athlete": "Braxton Jones",
+      "event": "VT",
+      "d_score": 4.8,
+      "e_score": 9.2,
+      "judge_deductions": [
+        0.8,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 14.0,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 1,
+      "athlete": "Alex Campbell",
+      "event": "PB",
+      "d_score": 3.3,
+      "e_score": 7.6,
+      "judge_deductions": [
+        2.5,
+        2.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 10.9,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 2,
+      "athlete": "Paul Tiedemann",
+      "event": "PB",
+      "d_score": 3.7,
+      "e_score": 9.05,
+      "judge_deductions": [
+        1.0,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.75,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 3,
+      "athlete": "Tristan Shorey",
+      "event": "PB",
+      "d_score": 3.7,
+      "e_score": 7.2,
+      "judge_deductions": [
+        2.7,
+        2.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 10.9,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 4,
+      "athlete": "Kenny Rabe",
+      "event": "PB",
+      "d_score": 3.8,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.2,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.65,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 5,
+      "athlete": "Noah Doiron",
+      "event": "PB",
+      "d_score": 3.6,
+      "e_score": 7.5,
+      "judge_deductions": [
+        2.5,
+        2.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.1,
+      "status": "aa_extra"
+    },
+    {
+      "team": "Simpson",
+      "position": 1,
+      "athlete": "Milo Staley",
+      "event": "HB",
+      "d_score": 3.8,
+      "e_score": 7.7,
+      "judge_deductions": [
+        2.5,
+        2.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.5,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 2,
+      "athlete": "Brian Rollison",
+      "event": "HB",
+      "d_score": 4.0,
+      "e_score": 7.6,
+      "judge_deductions": [
+        2.5,
+        2.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.6,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 3,
+      "athlete": "Jake Smith",
+      "event": "HB",
+      "d_score": 4.2,
+      "e_score": 6.75,
+      "judge_deductions": [
+        3.2,
+        3.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 10.95,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 4,
+      "athlete": "Paul Tiedemann",
+      "event": "HB",
+      "d_score": 4.4,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.2,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.25,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 5,
+      "athlete": "Noah Doiron",
+      "event": "HB",
+      "d_score": 3.1,
+      "e_score": 8.2,
+      "judge_deductions": [
+        2.0,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.3,
+      "status": "aa_extra"
+    },
+    {
+      "team": "Simpson",
+      "position": 1,
+      "athlete": "Garrett Alexander",
+      "event": "FX",
+      "d_score": 4.2,
+      "e_score": 9.15,
+      "judge_deductions": [
+        0.8,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.45,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 2,
+      "athlete": "Noah Doiron",
+      "event": "FX",
+      "d_score": 4.4,
+      "e_score": 7.85,
+      "judge_deductions": [
+        2.0,
+        2.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.25,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 3,
+      "athlete": "Jake Smith",
+      "event": "FX",
+      "d_score": 4.8,
+      "e_score": 8.0,
+      "judge_deductions": [
+        2.0,
+        2.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.8,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 4,
+      "athlete": "Braxton Jones",
+      "event": "FX",
+      "d_score": 4.7,
+      "e_score": 9.1,
+      "judge_deductions": [
+        0.8,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.9,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 1,
+      "athlete": "Tristan Shorey",
+      "event": "PH",
+      "d_score": 4.2,
+      "e_score": 8.1,
+      "judge_deductions": [
+        2.0,
+        1.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.3,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 2,
+      "athlete": "Milo Staley",
+      "event": "PH",
+      "d_score": 4.1,
+      "e_score": 8.05,
+      "judge_deductions": [
+        2.1,
+        1.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.15,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 3,
+      "athlete": "William Bacus",
+      "event": "PH",
+      "d_score": 4.7,
+      "e_score": 8.4,
+      "judge_deductions": [
+        1.7,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.1,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 4,
+      "athlete": "Garrett Alexander",
+      "event": "PH",
+      "d_score": 4.2,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.5,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.7,
+      "status": "counted"
+    },
+    {
+      "team": "Simpson",
+      "position": 5,
+      "athlete": "Noah Doiron",
+      "event": "PH",
+      "d_score": 3.4,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.7,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.85,
+      "status": "aa_extra"
+    },
+    {
+      "team": "Army",
+      "position": 1,
+      "athlete": "Jaden Blank",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.15,
+      "judge_deductions": [
+        0.9,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.55,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 2,
+      "athlete": "Felipe Junqueira",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.1,
+        1.2
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 13.15,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 3,
+      "athlete": "Maddox Pabellon",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.05,
+      "judge_deductions": [
+        0.9,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.45,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 4,
+      "athlete": "Nick Lester",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.5,
+      "judge_deductions": [
+        0.5,
+        0.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.9,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 1,
+      "athlete": "Jaden Blank",
+      "event": "PB",
+      "d_score": 3.6,
+      "e_score": 9.3,
+      "judge_deductions": [
+        0.7,
+        0.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.9,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 2,
+      "athlete": "Cash Johnston",
+      "event": "PB",
+      "d_score": 3.9,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.0,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.95,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 3,
+      "athlete": "Noah Duran",
+      "event": "PB",
+      "d_score": 4.4,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.2,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.1,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 4,
+      "athlete": "Nick Lester",
+      "event": "PB",
+      "d_score": 4.5,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.2,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.3,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 1,
+      "athlete": "Jake Prabhakaran",
+      "event": "HB",
+      "d_score": 3.7,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.3,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.5,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 2,
+      "athlete": "Jaden Blank",
+      "event": "HB",
+      "d_score": 4.3,
+      "e_score": 8.35,
+      "judge_deductions": [
+        1.7,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.65,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 3,
+      "athlete": "Cash Johnston",
+      "event": "HB",
+      "d_score": 4.0,
+      "e_score": 9.0,
+      "judge_deductions": [
+        1.1,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.1,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 4,
+      "athlete": "Tyson Phelps",
+      "event": "HB",
+      "d_score": 4.2,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.7,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.65,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 1,
+      "athlete": "Jaden Blank",
+      "event": "FX",
+      "d_score": 4.5,
+      "e_score": 8.75,
+      "judge_deductions": [
+        1.3,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.35,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 2,
+      "athlete": "Max Rubin",
+      "event": "FX",
+      "d_score": 4.5,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.4,
+        1.6
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 12.9,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 3,
+      "athlete": "Nick Lester",
+      "event": "FX",
+      "d_score": 4.4,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.6,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.85,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 4,
+      "athlete": "Thomas Morrow",
+      "event": "FX",
+      "d_score": 4.5,
+      "e_score": 7.9,
+      "judge_deductions": [
+        2.0,
+        2.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.5,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 1,
+      "athlete": "Ben Aguilar",
+      "event": "PH",
+      "d_score": 4.4,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.7,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.85,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 2,
+      "athlete": "Noah Duran",
+      "event": "PH",
+      "d_score": 5.1,
+      "e_score": 8.4,
+      "judge_deductions": [
+        1.6,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.5,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 3,
+      "athlete": "Jake Prabhakaran",
+      "event": "PH",
+      "d_score": 4.7,
+      "e_score": 9.2,
+      "judge_deductions": [
+        0.9,
+        0.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.9,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 4,
+      "athlete": "Maddox Pabellon",
+      "event": "PH",
+      "d_score": 5.3,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.5,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.95,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 5,
+      "athlete": "Jaden Blank",
+      "event": "PH",
+      "d_score": 3.2,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.6,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.7,
+      "status": "aa_extra"
+    },
+    {
+      "team": "Army",
+      "position": 1,
+      "athlete": "Jake Prabhakaran",
+      "event": "SR",
+      "d_score": 3.5,
+      "e_score": 8.55,
+      "judge_deductions": [
+        1.4,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.05,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 2,
+      "athlete": "Cash Johnston",
+      "event": "SR",
+      "d_score": 3.6,
+      "e_score": 9.0,
+      "judge_deductions": [
+        1.0,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.6,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 3,
+      "athlete": "Noah Duran",
+      "event": "SR",
+      "d_score": 3.2,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.1,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.05,
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "position": 4,
+      "athlete": "Jaden Blank",
+      "event": "SR",
+      "d_score": 3.4,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.1,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.35,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 1,
+      "athlete": "Kyler Hinson",
+      "event": "PB",
+      "d_score": 4.4,
+      "e_score": 9.05,
+      "judge_deductions": [
+        0.9,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.45,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 2,
+      "athlete": "Michael Avery",
+      "event": "PB",
+      "d_score": 4.4,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.4,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.2,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 3,
+      "athlete": "Sergey Popov",
+      "event": "PB",
+      "d_score": 4.5,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.3,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.15,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 4,
+      "athlete": "Jaxon Clapper",
+      "event": "PB",
+      "d_score": 4.9,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.1,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.85,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 1,
+      "athlete": "Michael Avery",
+      "event": "HB",
+      "d_score": 3.6,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.4,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.1,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 2,
+      "athlete": "Donovan Diviney",
+      "event": "HB",
+      "d_score": 4.0,
+      "e_score": 8.55,
+      "judge_deductions": [
+        1.6,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.55,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 3,
+      "athlete": "Kyler Hinson",
+      "event": "HB",
+      "d_score": 4.3,
+      "e_score": 8.35,
+      "judge_deductions": [
+        1.6,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.75,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 4,
+      "athlete": "Jacob Foster",
+      "event": "HB",
+      "d_score": 3.8,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.1,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.75,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 1,
+      "athlete": "Andrew Ricard",
+      "event": "FX",
+      "d_score": 4.7,
+      "e_score": 8.3,
+      "judge_deductions": [
+        1.8,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.0,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 2,
+      "athlete": "Kyler Hinson",
+      "event": "FX",
+      "d_score": 4.8,
+      "e_score": 8.55,
+      "judge_deductions": [
+        1.5,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.45,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 3,
+      "athlete": "Ethan Poole",
+      "event": "FX",
+      "d_score": 4.7,
+      "e_score": 8.55,
+      "judge_deductions": [
+        1.3,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.35,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 4,
+      "athlete": "Jaxon Clapper",
+      "event": "FX",
+      "d_score": 4.8,
+      "e_score": 8.4,
+      "judge_deductions": [
+        1.5,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.2,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 1,
+      "athlete": "Jacob Foster",
+      "event": "PH",
+      "d_score": 4.0,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.6,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.45,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 2,
+      "athlete": "Andres Esquivel-Garza",
+      "event": "PH",
+      "d_score": 4.6,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.6,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.05,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 3,
+      "athlete": "Kyler Hinson",
+      "event": "PH",
+      "d_score": 4.4,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.4,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.1,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 4,
+      "athlete": "Matthew Roth",
+      "event": "PH",
+      "d_score": 5.0,
+      "e_score": 9.1,
+      "judge_deductions": [
+        0.9,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 14.1,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 1,
+      "athlete": "Elijah Cruz",
+      "event": "SR",
+      "d_score": 4.0,
+      "e_score": 7.1,
+      "judge_deductions": [
+        2.9,
+        2.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 11.2,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 2,
+      "athlete": "Ricky Mays",
+      "event": "SR",
+      "d_score": 4.3,
+      "e_score": 8.3,
+      "judge_deductions": [
+        1.8,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.7,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 3,
+      "athlete": "Ethan Poole",
+      "event": "SR",
+      "d_score": 4.1,
+      "e_score": 8.2,
+      "judge_deductions": [
+        1.8,
+        1.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.4,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 4,
+      "athlete": "Sergey Popov",
+      "event": "SR",
+      "d_score": 4.7,
+      "e_score": 7.35,
+      "judge_deductions": [
+        2.8,
+        2.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.05,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 5,
+      "athlete": "Kyler Hinson",
+      "event": "SR",
+      "d_score": 3.3,
+      "e_score": 9.0,
+      "judge_deductions": [
+        0.9,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.3,
+      "status": "aa_extra"
+    },
+    {
+      "team": "Greenville",
+      "position": 1,
+      "athlete": "Michael Avery",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.3,
+      "judge_deductions": [
+        0.7,
+        0.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.7,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 2,
+      "athlete": "Kyler Hinson",
+      "event": "VT",
+      "d_score": 4.8,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.1,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.7,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 3,
+      "athlete": "Jaxon Clapper",
+      "event": "VT",
+      "d_score": 4.8,
+      "e_score": 9.3,
+      "judge_deductions": [
+        0.6,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 14.1,
+      "status": "counted"
+    },
+    {
+      "team": "Greenville",
+      "position": 4,
+      "athlete": "Ricky Mays",
+      "event": "VT",
+      "d_score": 4.8,
+      "e_score": 9.05,
+      "judge_deductions": [
+        1.0,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.85,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 1,
+      "athlete": "Carl Jacob Soederqvist",
+      "event": "HB",
+      "d_score": 3.2,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.5,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.7,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 2,
+      "athlete": "Skyler Cook",
+      "event": "HB",
+      "d_score": 3.4,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.4,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.05,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 3,
+      "athlete": "Kaleb Palacio",
+      "event": "HB",
+      "d_score": 3.7,
+      "e_score": 8.35,
+      "judge_deductions": [
+        1.6,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.15,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 4,
+      "athlete": "Owen Carney",
+      "event": "HB",
+      "d_score": 4.2,
+      "e_score": 7.05,
+      "judge_deductions": [
+        2.8,
+        3.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.25,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 1,
+      "athlete": "Carl Jacob Soederqvist",
+      "event": "FX",
+      "d_score": 4.7,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.1,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.65,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 2,
+      "athlete": "Evan Reichert",
+      "event": "FX",
+      "d_score": 4.8,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.2,
+        1.4
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 13.4,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 3,
+      "athlete": "Michael Dalton",
+      "event": "FX",
+      "d_score": 4.7,
+      "e_score": 8.4,
+      "judge_deductions": [
+        1.6,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.1,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 4,
+      "athlete": "Owen Carney",
+      "event": "FX",
+      "d_score": 4.8,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.4,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.4,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 1,
+      "athlete": "Carl Jacob Soederqvist",
+      "event": "PH",
+      "d_score": 4.0,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.1,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.85,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 2,
+      "athlete": "Evan Reichert",
+      "event": "PH",
+      "d_score": 3.9,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.0,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.8,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 3,
+      "athlete": "Devon Felsenstein",
+      "event": "PH",
+      "d_score": 4.8,
+      "e_score": 7.5,
+      "judge_deductions": [
+        2.5,
+        2.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.3,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 4,
+      "athlete": "Peyton Cramer",
+      "event": "PH",
+      "d_score": 5.0,
+      "e_score": 8.6,
+      "judge_deductions": [
+        1.5,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.6,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 1,
+      "athlete": "Will Wilson",
+      "event": "SR",
+      "d_score": 3.9,
+      "e_score": 8.55,
+      "judge_deductions": [
+        1.5,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.45,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 2,
+      "athlete": "Brian Delf",
+      "event": "SR",
+      "d_score": 3.8,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.0,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.8,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 3,
+      "athlete": "Gustavin Suess",
+      "event": "SR",
+      "d_score": 3.9,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.5,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.4,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 4,
+      "athlete": "Blaise Rousseau",
+      "event": "SR",
+      "d_score": 4.8,
+      "e_score": 9.0,
+      "judge_deductions": [
+        0.9,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.8,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 1,
+      "athlete": "Owen Carney",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.0,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.35,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 2,
+      "athlete": "Michael Dalton",
+      "event": "VT",
+      "d_score": 4.8,
+      "e_score": 9.05,
+      "judge_deductions": [
+        0.9,
+        1.0
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 13.75,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 3,
+      "athlete": "Kaleb Palacio",
+      "event": "VT",
+      "d_score": 4.8,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.2,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.7,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 4,
+      "athlete": "Evan Reichert",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.1,
+      "judge_deductions": [
+        0.9,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.5,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 1,
+      "athlete": "Skyler Cook",
+      "event": "PB",
+      "d_score": 4.0,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.5,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.65,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 2,
+      "athlete": "Brian Delf",
+      "event": "PB",
+      "d_score": 3.6,
+      "e_score": 9.25,
+      "judge_deductions": [
+        0.7,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.85,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 3,
+      "athlete": "Blaise Rousseau",
+      "event": "PB",
+      "d_score": 3.9,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.2,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.6,
+      "status": "counted"
+    },
+    {
+      "team": "Springfield",
+      "position": 4,
+      "athlete": "Carl Jacob Soederqvist",
+      "event": "PB",
+      "d_score": 2.9,
+      "e_score": 9.1,
+      "judge_deductions": [
+        0.9,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.0,
+      "status": "counted"
     }
-  },
-  "home": "Navy",
-  "visitor": "William & Mary",
-  "date": "2026-04-04",
-  "location": "Gross Center, West Point, NY"
+  ]
 }

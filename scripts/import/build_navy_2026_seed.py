@@ -3,7 +3,7 @@
 Inputs (all under data/navy/):
   gymstats_2026.json                    season recap (final scores, places)
   gymstats_2026_meets.json              recap meet table (counting routines)
-  virtius_2026-01-10_springfield.json   full scoresheet (D, E, ND, SB)
+  virtius_2026-01-10_springfield.json   full scoresheet (D, E, ND, SB), from the Virtius link
   roster_2027.json                      current roster (active athletes)
 
 Meet dates, types and team results come from the navysports.com 2026
@@ -66,7 +66,7 @@ MEETS: dict[str, dict] = {
     "at Springfield": dict(
         name="at Springfield / Temple", date="2026-03-14", type="tri", home=False,
         opponents=["Springfield", "Temple"], score=314.750, place=1,
-        notes="1st of 3 teams. Recap event totals sum to 314.75; navysports.com schedule lists 314.65",
+        notes="1st of 3 teams. Virtius and recap give 314.75; navysports.com schedule lists 314.65",
     ),
     "at USAG Champs. Team/AA Final": dict(
         name="USAG Collegiate Championships - Team/AA", date="2026-03-20", type="national",
@@ -197,7 +197,7 @@ def main() -> None:
         for ev, p in res["places"].items()
     }
     for r in sheet["routines"]:
-        if r["side"] != "home":
+        if r["team"] != "Navy":
             continue
         name = ALIASES.get(r["athlete"], r["athlete"])
         routines.append(dict(

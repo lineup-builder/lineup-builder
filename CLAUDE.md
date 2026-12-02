@@ -195,5 +195,5 @@ Run `pnpm lint` before committing.
 - Score data: `competitions` -> `routines` (D, E, judge deductions, ND, stick bonus,
   final score, status counted/aa_extra/exhibition/individual). `athlete_projections`
   holds coach-entered projected scores; `lineups` + `lineup_slots` hold saved lineups.
-- Import scripts for Navy score sheets are in `scripts/import/` (`parse.py --format virtius|gymstats|gymstats-meets`);
+- Import scripts for Navy score sheets are in `scripts/import/` (`parse.py --format virtius|virtius-api|gymstats|gymstats-meets`; `virtius-api` reads the JSON behind a Virtius share link);
   parsed data in `data/navy/`. Pro Score is not supported yet (it puts the stick bonus inside D).
