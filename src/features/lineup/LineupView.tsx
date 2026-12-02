@@ -28,15 +28,11 @@ export function LineupView() {
   const lineup = useActiveLineup();
   const { canEdit } = useTeam();
   const data = useLineupData();
-  const [championship, setChampionship] = useState(false);
   const [picking, setPicking] = useState<{ event: EventCode; slot: number } | null>(null);
   const [suggestOpen, setSuggestOpen] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
-  const rules: LineupRules = useMemo(
-    () => ({ ...DEFAULT_RULES, extrasPerEvent: championship ? 2 : 1 }),
-    [championship]
-  );
+  const rules: LineupRules = DEFAULT_RULES;
   const slots = lineup?.slots ?? emptySlots();
   const totals = useMemo(() => projectedTotals(slots, data), [slots, data]);
   const issues = useMemo(() => validateLineup(slots, rules), [slots, rules]);
@@ -81,8 +77,6 @@ export function LineupView() {
       <LineupToolbar
         lineup={lineup}
         canEdit={canEdit}
-        championship={championship}
-        onChampionshipChange={setChampionship}
         onSuggest={() => setSuggestOpen(true)}
       />
 

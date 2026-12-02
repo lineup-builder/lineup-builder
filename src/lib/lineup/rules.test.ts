@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  ALTERNATE_SLOT,
   assign,
   canAssign,
   emptySlots,
@@ -47,8 +48,29 @@ describe("lineup rules", () => {
 
   it("limits extra all-around slots to the allowed number", () => {
     const s = emptySlots();
-    expect(canAssign(s, "VT", 5, "x").ok).toBe(false);
-    expect(canAssign(s, "VT", 5, "x", { maxAthletes: 12, extrasPerEvent: 2 }).ok).toBe(true);
+    expect(canAssign(s, "VT", 5, "x").ok).toBe(true);
+    expect(canAssign(s, "VT", 5, "x", { maxAthletes: 12, extrasPerEvent: 1 }).ok).toBe(false);
+  });
+
+  it("treats the alternate slot as a roster spot, not an extra all-around", () => {
+    const s = fullRoster();
+    // A 13th athlete can't be the alternate; a rostered one can.
+    expect(canAssign(s, "FX", ALTERNATE_SLOT, "new").ok).toBe(false);
+    expect(canAssign(s, "FX", ALTERNATE_SLOT, "a11").ok).toBe(true);
+    // Not limited by extrasPerEvent and not held to the 3-event extra AA rule.
+    const withAlt = assign(s, "FX", ALTERNATE_SLOT, "a11");
+    expect(canAssign(withAlt, "FX", ALTERNATE_SLOT, "a10", { maxAthletes: 12, extrasPerEvent: 0 }).ok).toBe(true);
+    expect(validateLineup(withAlt)).toEqual([]);
+  });
+
+  it("does not allow the alternate to be in the same event's lineup", () => {
+    const s = assign(emptySlots(), "PH", 0, "x");
+    expect(canAssign(s, "PH", ALTERNATE_SLOT, "x").ok).toBe(false);
+  });
+
+  it("round-trips the alternate slot through DB rows", () => {
+    const s = assign(emptySlots(), "HB", ALTERNATE_SLOT, "x");
+    expect(rowsToSlots(slotsToRows(s))).toEqual(s);
   });
 
   it("flags extras for athletes counting on fewer than 3 events", () => {

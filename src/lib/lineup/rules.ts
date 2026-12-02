@@ -1,8 +1,10 @@
 import { EVENTS, type EventCode } from "@/lib/suggest/suggestLineup";
 
-/** Slots 0-3 count toward the team score; 4-5 are extra all-around routines. */
+/** Slots 0-3 count toward the team score; 4-5 are extra all-around routines;
+ * 6 is the event's alternate (a backup from the 12-athlete meet roster, e.g. an injury sub). */
 export const COUNTING_SLOTS = 4;
-export const TOTAL_SLOTS = 6;
+export const ALTERNATE_SLOT = 6;
+export const TOTAL_SLOTS = 7;
 export const MAX_ATHLETES = 12;
 export const MIN_EVENTS_FOR_EXTRA = 3;
 
@@ -10,11 +12,12 @@ export type LineupSlots = Record<EventCode, (string | null)[]>;
 
 export type LineupRules = {
   maxAthletes: number;
-  /** 1 in the regular season, 2 at conference championships / Winter Cup qualifiers. */
+  /** Max extra all-around routines per event. The NCAA allows 1 in the regular season and 2 at
+   * conference championships / Winter Cup qualifiers; the board allows 2 and leaves the call to the coach. */
   extrasPerEvent: number;
 };
 
-export const DEFAULT_RULES: LineupRules = { maxAthletes: MAX_ATHLETES, extrasPerEvent: 1 };
+export const DEFAULT_RULES: LineupRules = { maxAthletes: MAX_ATHLETES, extrasPerEvent: ALTERNATE_SLOT - COUNTING_SLOTS };
 
 export function emptySlots(): LineupSlots {
   return Object.fromEntries(
@@ -26,7 +29,16 @@ export function isCountingSlot(slot: number): boolean {
   return slot < COUNTING_SLOTS;
 }
 
-/** Every athlete anywhere in the lineup (counting or extra) uses a roster spot. */
+export function isExtraSlot(slot: number): boolean {
+  return slot >= COUNTING_SLOTS && slot < ALTERNATE_SLOT;
+}
+
+/** Extra all-around athletes on an event (slots 4-5, empty ones as null). */
+export function extraSlots(slots: LineupSlots, event: EventCode): (string | null)[] {
+  return slots[event].slice(COUNTING_SLOTS, ALTERNATE_SLOT);
+}
+
+/** Every athlete anywhere in the lineup (counting, extra or alternate) uses a roster spot. */
 export function rosterAthletes(slots: LineupSlots): Set<string> {
   const ids = new Set<string>();
   for (const e of EVENTS) for (const id of slots[e]) if (id) ids.add(id);
@@ -52,7 +64,7 @@ export function canAssign(
   if (slots[event].some((id, i) => id === athleteId && i !== slot)) {
     return { ok: false, reason: "Already in this event" };
   }
-  if (!isCountingSlot(slot) && slot - COUNTING_SLOTS >= rules.extrasPerEvent) {
+  if (isExtraSlot(slot) && slot - COUNTING_SLOTS >= rules.extrasPerEvent) {
     return { ok: false, reason: `Only ${rules.extrasPerEvent} extra all-around per event` };
   }
   const roster = rosterAthletes(slots);
@@ -99,7 +111,7 @@ export function validateLineup(slots: LineupSlots, rules: LineupRules = DEFAULT_
     if (counting < COUNTING_SLOTS) {
       issues.push({ event: e, message: `${counting} of ${COUNTING_SLOTS} counting routines filled.` });
     }
-    slots[e].slice(COUNTING_SLOTS).forEach((id, i) => {
+    extraSlots(slots, e).forEach((id, i) => {
       if (!id) return;
       if (i >= rules.extrasPerEvent) {
         issues.push({ event: e, message: `Only ${rules.extrasPerEvent} extra all-around allowed.` });

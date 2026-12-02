@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils/cn";
 import { lastName } from "@/lib/format";
-import { COUNTING_SLOTS, rosterAthletes, type LineupIssue, type LineupRules, type LineupSlots } from "@/lib/lineup/rules";
+import { ALTERNATE_SLOT, COUNTING_SLOTS, rosterAthletes, type LineupIssue, type LineupRules, type LineupSlots } from "@/lib/lineup/rules";
 import { EVENTS, type EventCode } from "@/lib/suggest/suggestLineup";
 import type { LineupData } from "./useLineupData";
 
@@ -20,12 +20,13 @@ export function RosterSummary({ slots, rules, issues, data }: RosterSummaryProps
     .map((id) => {
       const counting: EventCode[] = [];
       const extra: EventCode[] = [];
+      const alternate: EventCode[] = [];
       for (const e of EVENTS) {
         const i = slots[e].indexOf(id);
         if (i === -1) continue;
-        (i < COUNTING_SLOTS ? counting : extra).push(e);
+        (i < COUNTING_SLOTS ? counting : i === ALTERNATE_SLOT ? alternate : extra).push(e);
       }
-      return { id, name: data.athletesById.get(id)?.name ?? "Unknown", counting, extra };
+      return { id, name: data.athletesById.get(id)?.name ?? "Unknown", counting, extra, alternate };
     })
     .sort((a, b) => b.counting.length + b.extra.length - (a.counting.length + a.extra.length) || a.name.localeCompare(b.name));
 
@@ -54,14 +55,16 @@ export function RosterSummary({ slots, rules, issues, data }: RosterSummaryProps
                   {EVENTS.map((e) => (
                     <span
                       key={e}
-                      title={e}
+                      title={r.alternate.includes(e) ? `${e} (alternate)` : e}
                       className={cn(
                         "w-6 rounded text-center text-xs",
                         r.counting.includes(e)
                           ? "bg-primary text-primary-foreground"
                           : r.extra.includes(e)
                             ? "bg-secondary text-secondary-foreground"
-                            : "text-muted-foreground/40"
+                            : r.alternate.includes(e)
+                              ? "border border-dashed border-primary text-foreground"
+                              : "text-muted-foreground/40"
                       )}
                     >
                       {e}
