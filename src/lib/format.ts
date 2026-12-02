@@ -1,3 +1,4 @@
+import type { TeamRole } from "@/lib/api/teams";
 import type { EventCode } from "@/lib/suggest/suggestLineup";
 
 export const EVENT_NAMES: Record<EventCode, string> = {
@@ -39,3 +40,6 @@ export function fmtDate(iso: string): string {
     year: "numeric",
   });
 }
+
+/** DB role "owner" is shown as "Admin": a team can have several, all with full access. */
+export const ROLE_LABEL: Record<TeamRole, string> = { owner: "Admin", coach: "Coach", viewer: "Viewer" };

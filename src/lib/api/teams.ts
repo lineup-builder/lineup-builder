@@ -1,5 +1,5 @@
 import { supabase } from "@/lib/supabase/client";
-import type { Tables, TablesInsert, TablesUpdate, Enums } from "@/lib/supabase/types";
+import type { Tables, TablesUpdate, Enums } from "@/lib/supabase/types";
 
 type Team = Tables<"teams">;
 type TeamMember = Tables<"team_members">;
@@ -47,14 +47,19 @@ export async function getTeam(teamId: string) {
   return data;
 }
 
-/** Platform admins only (enforced by RLS). */
-export async function createTeam(team: TablesInsert<"teams">) {
-  const { data, error } = await supabase
-    .from("teams")
-    .insert(team)
-    .select()
-    .single();
+/** Creates a team; the caller becomes its owner unless they are a platform admin.
+ * Returns the new team id. Rules (one team per coach, confirmed email) live in the RPC. */
+export async function createTeam(name: string, shortName: string | null): Promise<string> {
+  const { data, error } = await supabase.rpc("create_team", { name, short_name: shortName });
+  if (error) throw error;
+  return data;
+}
 
+export type StaffMember = { user_id: string; email: string; role: TeamRole; created_at: string };
+
+/** Team members with emails (owners, or coaches when the team allows invites). */
+export async function getTeamStaff(teamId: string): Promise<StaffMember[]> {
+  const { data, error } = await supabase.rpc("team_staff", { team_id: teamId });
   if (error) throw error;
   return data;
 }

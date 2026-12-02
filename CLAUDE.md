@@ -187,8 +187,11 @@ Run `pnpm lint` before committing.
 ## Supabase
 
 - Project schema lives in `supabase/migrations/` (apply in order). Tenancy: `teams` -> `team_members` (owner/coach/viewer) with
-  RLS helpers in the unexposed `private` schema. Platform admins (`platform_admins`)
-  create teams; owners invite staff via `team_invites` + `accept_invite()` RPC.
+  RLS helpers in the unexposed `private` schema. Teams are identified by id only (names are not
+  unique). Any signed-in user with a confirmed email can `create_team()` (any number: NCAA, club,
+  sandbox) and becomes its owner, shown as "Admin" (a team may have several). Platform admins
+  (`platform_admins`, the superuser) see and edit every team and are not team members. Owners invite staff on the Staff page
+  (`#/staff`) via `team_invites`; invitees accept with `accept_invite()` (matched by confirmed email).
 - Score data: `competitions` -> `routines` (D, E, judge deductions, ND, stick bonus,
   final score, status counted/aa_extra/exhibition/individual). `athlete_projections`
   holds coach-entered projected scores; `lineups` + `lineup_slots` hold saved lineups.

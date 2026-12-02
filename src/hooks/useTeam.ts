@@ -7,10 +7,6 @@ import {
   type TeamRole,
   type TeamWithRole,
 } from "@/lib/api/teams";
-import type { Tables, TablesInsert } from "@/lib/supabase/types";
-
-type Team = Tables<"teams">;
-type TeamInsert = TablesInsert<"teams">;
 
 const CURRENT_TEAM_KEY = "lineup-builder:current-team-id";
 
@@ -31,7 +27,7 @@ type TeamsState = {
   error: Error | null;
   refreshTeams: () => Promise<void>;
   selectTeam: (teamId: string) => void;
-  createNewTeam: (team: TeamInsert) => Promise<Team>;
+  createNewTeam: (name: string, shortName: string | null) => Promise<string>;
 };
 
 /** Shared across the app so the switcher and data loaders agree on the team. */
@@ -64,11 +60,11 @@ const useTeamsStore = create<TeamsState>()((set, get) => ({
     set({ currentTeamId: teamId });
   },
 
-  createNewTeam: async (team) => {
-    const created = await createTeam(team);
+  createNewTeam: async (name, shortName) => {
+    const teamId = await createTeam(name, shortName);
     await get().refreshTeams();
-    get().selectTeam(created.id);
-    return created;
+    get().selectTeam(teamId);
+    return teamId;
   },
 }));
 
@@ -101,6 +97,8 @@ export function useTeam() {
     role,
     isAdmin: state.isAdmin,
     canEdit: role === "owner" || role === "coach",
+    /** Mirrors private.my_inviter_team_ids(): owners, or coaches if the team allows it. */
+    canInvite: role === "owner" || (role === "coach" && (currentTeam?.coaches_can_invite ?? false)),
     loading: state.loading || !loaded,
     error: state.error,
     selectTeam: state.selectTeam,

@@ -1,4 +1,4 @@
-import { Check, ChevronsUpDown, Plus } from "lucide-react";
+import { Check, ChevronsUpDown, Plus, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { useTeam } from "@/hooks/useTeam";
 import { Button } from "@/components/ui/button";
@@ -11,9 +11,11 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { CreateTeamDialog } from "@/components/dialogs/CreateTeamDialog";
+import { hrefFor } from "@/hooks/useHashRoute";
+import { ROLE_LABEL } from "@/lib/format";
 
 export function TeamSwitcher() {
-  const { teams, currentTeam, loading, selectTeam, isAdmin } = useTeam();
+  const { teams, currentTeam, loading, selectTeam, canInvite } = useTeam();
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 
   if (loading) {
@@ -51,7 +53,7 @@ export function TeamSwitcher() {
                 <div className="flex flex-col">
                   <span className="truncate">{team.name}</span>
                   <span className="text-xs text-muted-foreground capitalize">
-                    {team.team_members[0]?.role || "member"}
+                    {team.team_members[0] ? ROLE_LABEL[team.team_members[0].role] : "Superuser"}
                   </span>
                 </div>
                 {currentTeam?.id === team.id && (
@@ -60,15 +62,25 @@ export function TeamSwitcher() {
               </DropdownMenuItem>
             ))
           )}
-          {isAdmin && (
+          {canInvite && currentTeam && (
             <>
               <DropdownMenuSeparator />
-              <DropdownMenuItem onClick={() => setIsCreateDialogOpen(true)}>
-                <Plus className="mr-2 size-4" />
-                Create Team
+              <DropdownMenuItem asChild>
+                <a href={hrefFor({ view: "staff" })}>
+                  <UserPlus className="mr-2 size-4" />
+                  Manage staff
+                </a>
               </DropdownMenuItem>
             </>
           )}
+          {/* Anyone can create teams (NCAA, club, sandbox, ...). */}
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => setIsCreateDialogOpen(true)}>
+              <Plus className="mr-2 size-4" />
+              Create Team
+            </DropdownMenuItem>
+          </>
         </DropdownMenuContent>
       </DropdownMenu>
 

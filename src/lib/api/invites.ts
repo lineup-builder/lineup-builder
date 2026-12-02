@@ -17,13 +17,20 @@ export async function getTeamInvites(teamId: string): Promise<TeamInvite[]> {
   return data;
 }
 
-/** Invites addressed to the signed-in user's confirmed email. */
+/** Invites addressed to the signed-in user's email. RLS also shows inviters the
+ * invites they sent, so filter to the user's own address. */
 export async function getMyPendingInvites(): Promise<
   (TeamInvite & { teams: { name: string } | null })[]
 > {
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user?.email) return [];
+
   const { data, error } = await supabase
     .from("team_invites")
     .select("*, teams(name)")
+    .eq("email", user.email.toLowerCase())
     .is("accepted_at", null)
     .gt("expires_at", new Date().toISOString());
 
