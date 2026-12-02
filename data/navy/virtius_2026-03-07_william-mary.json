@@ -1,0 +1,821 @@
+{
+  "name": "William & Mary vs Navy",
+  "date": "2026-03-07",
+  "location": "Kaplan Arena, Williamsburg, VA",
+  "teams": {
+    "William & Mary": {
+      "score": 310.85,
+      "place": 1,
+      "home": true
+    },
+    "Navy": {
+      "score": 308.6,
+      "place": 2,
+      "home": false
+    }
+  },
+  "event_totals": {
+    "William & Mary": {
+      "FX": 53.15,
+      "PH": 49.6,
+      "SR": 50.35,
+      "VT": 54.15,
+      "PB": 52.05,
+      "HB": 51.55
+    },
+    "Navy": {
+      "PH": 50.75,
+      "FX": 52.95,
+      "VT": 53.05,
+      "SR": 52.35,
+      "HB": 50.0,
+      "PB": 49.5
+    }
+  },
+  "routines": [
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Michael Weiner",
+      "event": "FX",
+      "d_score": 4.5,
+      "e_score": 8.6,
+      "judge_deductions": [
+        1.4,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.1,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Nicholas Kosarikov",
+      "event": "FX",
+      "d_score": 4.5,
+      "e_score": 8.1,
+      "judge_deductions": [
+        1.8,
+        2.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.6,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Niko Greenly",
+      "event": "FX",
+      "d_score": 4.5,
+      "e_score": 9.05,
+      "judge_deductions": [
+        1.0,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.65,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Luke Tully",
+      "event": "FX",
+      "d_score": 4.7,
+      "e_score": 9.0,
+      "judge_deductions": [
+        1.0,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.8,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Ricky Pizem",
+      "event": "PH",
+      "d_score": 3.9,
+      "e_score": 7.8,
+      "judge_deductions": [
+        2.3,
+        2.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.7,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Jared Noyman",
+      "event": "PH",
+      "d_score": 3.8,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.3,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.6,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Sam Smith",
+      "event": "PH",
+      "d_score": 4.5,
+      "e_score": 7.9,
+      "judge_deductions": [
+        2.0,
+        2.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.4,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Gavin Zborowski",
+      "event": "PH",
+      "d_score": 4.5,
+      "e_score": 8.4,
+      "judge_deductions": [
+        1.5,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.9,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Jonathan Irwin",
+      "event": "SR",
+      "d_score": 4.2,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.0,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.05,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Nicholas Kosarikov",
+      "event": "SR",
+      "d_score": 3.1,
+      "e_score": 9.1,
+      "judge_deductions": [
+        0.8,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.2,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Luke Tully",
+      "event": "SR",
+      "d_score": 3.2,
+      "e_score": 9.3,
+      "judge_deductions": [
+        0.6,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.6,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Gavin Zborowski",
+      "event": "SR",
+      "d_score": 3.7,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.2,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.5,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Ricky Pizem",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.1,
+      "judge_deductions": [
+        0.9,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.6,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Trenton Peazant",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.0,
+      "judge_deductions": [
+        0.9,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.5,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Niko Greenly",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.0,
+      "judge_deductions": [
+        1.0,
+        1.0
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 13.3,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Luke Tully",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.35,
+      "judge_deductions": [
+        0.7,
+        0.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.75,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Nicholas Kosarikov",
+      "event": "PB",
+      "d_score": 4.3,
+      "e_score": 9.0,
+      "judge_deductions": [
+        1.0,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.4,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Evan Wilkins",
+      "event": "PB",
+      "d_score": 4.5,
+      "e_score": 8.55,
+      "judge_deductions": [
+        1.3,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.05,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Niko Greenly",
+      "event": "PB",
+      "d_score": 4.1,
+      "e_score": 9.25,
+      "judge_deductions": [
+        0.8,
+        0.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.35,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Mark Fu",
+      "event": "PB",
+      "d_score": 3.8,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.4,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.25,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 1,
+      "athlete": "Evan Wilkins",
+      "event": "HB",
+      "d_score": 4.0,
+      "e_score": 8.1,
+      "judge_deductions": [
+        1.8,
+        2.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.1,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 2,
+      "athlete": "Gavin Zborowski",
+      "event": "HB",
+      "d_score": 4.5,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.3,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.1,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 3,
+      "athlete": "Ricky Pizem",
+      "event": "HB",
+      "d_score": 4.5,
+      "e_score": 8.25,
+      "judge_deductions": [
+        1.8,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.75,
+      "status": "counted"
+    },
+    {
+      "team": "William & Mary",
+      "position": 4,
+      "athlete": "Luke Tully",
+      "event": "HB",
+      "d_score": 4.3,
+      "e_score": 9.2,
+      "judge_deductions": [
+        0.8,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.6,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 1,
+      "athlete": "Saran Alexander",
+      "event": "PH",
+      "d_score": 5.0,
+      "e_score": 7.65,
+      "judge_deductions": [
+        2.2,
+        2.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.65,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 2,
+      "athlete": "Zachary Silao",
+      "event": "PH",
+      "d_score": 4.3,
+      "e_score": 7.1,
+      "judge_deductions": [
+        2.8,
+        3.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.4,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 3,
+      "athlete": "Matthew Petros",
+      "event": "PH",
+      "d_score": 4.5,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.3,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.3,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 4,
+      "athlete": "Jonah Soltz",
+      "event": "PH",
+      "d_score": 4.5,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.2,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.4,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 1,
+      "athlete": "McKinley Michel",
+      "event": "FX",
+      "d_score": 4.8,
+      "e_score": 8.0,
+      "judge_deductions": [
+        1.9,
+        2.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.8,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 2,
+      "athlete": "Benjamin Thurlow Lam",
+      "event": "FX",
+      "d_score": 4.8,
+      "e_score": 9.2,
+      "judge_deductions": [
+        0.8,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 14.1,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 3,
+      "athlete": "Jonah Soltz",
+      "event": "FX",
+      "d_score": 4.4,
+      "e_score": 8.75,
+      "judge_deductions": [
+        1.3,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.25,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 4,
+      "athlete": "Colby Prince",
+      "event": "FX",
+      "d_score": 4.7,
+      "e_score": 8.0,
+      "judge_deductions": [
+        2.1,
+        1.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.8,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 1,
+      "athlete": "Benjamin Thurlow Lam",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.2,
+      "judge_deductions": [
+        0.9,
+        0.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.6,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 2,
+      "athlete": "Aaron Stein",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 8.2,
+      "judge_deductions": [
+        2.0,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.6,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 3,
+      "athlete": "Jonah Soltz",
+      "event": "VT",
+      "d_score": 4.4,
+      "e_score": 9.5,
+      "judge_deductions": [
+        0.5,
+        0.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 14.0,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 4,
+      "athlete": "Matthew Petros",
+      "event": "VT",
+      "d_score": 4.8,
+      "e_score": 8.05,
+      "judge_deductions": [
+        1.8,
+        2.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.85,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 1,
+      "athlete": "Aaron Stein",
+      "event": "SR",
+      "d_score": 4.4,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.2,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.3,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 2,
+      "athlete": "Michael Romo",
+      "event": "SR",
+      "d_score": 3.8,
+      "e_score": 9.0,
+      "judge_deductions": [
+        1.0,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.9,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 3,
+      "athlete": "Zachary Silao",
+      "event": "SR",
+      "d_score": 4.5,
+      "e_score": 8.75,
+      "judge_deductions": [
+        1.2,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.25,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 4,
+      "athlete": "Saran Alexander",
+      "event": "SR",
+      "d_score": 3.9,
+      "e_score": 9.0,
+      "judge_deductions": [
+        1.0,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.9,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 5,
+      "athlete": "Jonah Soltz",
+      "event": "SR",
+      "d_score": 3.3,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.0,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.2,
+      "status": "aa_extra"
+    },
+    {
+      "team": "Navy",
+      "position": 1,
+      "athlete": "Sean Armstrong",
+      "event": "HB",
+      "d_score": 3.9,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.7,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.35,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 2,
+      "athlete": "McKinley Michel",
+      "event": "HB",
+      "d_score": 3.9,
+      "e_score": 8.2,
+      "judge_deductions": [
+        1.8,
+        1.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.1,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 3,
+      "athlete": "Jonah Soltz",
+      "event": "HB",
+      "d_score": 3.9,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.6,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.5,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 4,
+      "athlete": "Michael Romo",
+      "event": "HB",
+      "d_score": 4.2,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.2,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.05,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 1,
+      "athlete": "Cody Phillips",
+      "event": "PB",
+      "d_score": 3.8,
+      "e_score": 9.2,
+      "judge_deductions": [
+        0.8,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.0,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 2,
+      "athlete": "Sean Armstrong",
+      "event": "PB",
+      "d_score": 3.3,
+      "e_score": 8.3,
+      "judge_deductions": [
+        1.7,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.6,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 3,
+      "athlete": "Jonah Soltz",
+      "event": "PB",
+      "d_score": 3.8,
+      "e_score": 7.65,
+      "judge_deductions": [
+        2.2,
+        2.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.45,
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "position": 4,
+      "athlete": "Matthew Petros",
+      "event": "PB",
+      "d_score": 4.5,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.1,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.45,
+      "status": "counted"
+    }
+  ]
+}
