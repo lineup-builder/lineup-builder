@@ -114,7 +114,7 @@ src/
 ## Styling with Tailwind CSS 4
 
 - **Utility-first**: Use Tailwind classes exclusively. No custom CSS unless unavoidable.
-- **Dark mode**: Use `dark:` prefix (strategy: `class`).
+- **Dark mode**: Use `dark:` prefix; it follows the `.dark` class set by the theme toggle (`@custom-variant` in `src/index.css`).
 - **Color system**: Single source of truth in `src/index.css` with CSS variables
   - **USNA colors**: Navy Blue (#13294B) and Gold (#F8B739) as brand colors
   - **Semantic tokens**: Always use `bg-primary`, `text-foreground`, `bg-accent`, etc. instead of hardcoded colors
@@ -122,7 +122,7 @@ src/
   - **See**: `docs/COLOR_SYSTEM.md` for complete color documentation
 - **Responsive**: Mobile-first with `md:`, `lg:` breakpoints.
 - **Class merging**: Use `cn()` utility from `@/lib/utils/cn` for conditional classes.
-- **Never inline arbitrary values**: Add custom values to `tailwind.config.ts`.
+- **Never inline arbitrary values**: Add custom values to the `@theme` block in `src/index.css` (Tailwind 4 has no config file here).
 - **Never hardcode colors**: Always use semantic tokens or CSS variables.
 
 ## Performance Considerations
@@ -186,8 +186,7 @@ Run `pnpm lint` before committing.
 
 ## Supabase
 
-- Project schema lives in `supabase/migrations/` (`supabase/schema.sql` is the old,
-  superseded schema). Tenancy: `teams` -> `team_members` (owner/coach/viewer) with
+- Project schema lives in `supabase/migrations/` (apply in order). Tenancy: `teams` -> `team_members` (owner/coach/viewer) with
   RLS helpers in the unexposed `private` schema. Platform admins (`platform_admins`)
   create teams; owners invite staff via `team_invites` + `accept_invite()` RPC.
 - Score data: `competitions` -> `routines` (D, E, judge deductions, ND, stick bonus,

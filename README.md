@@ -1,69 +1,56 @@
-# React + TypeScript + Vite
+# Lineup Builder
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Lineup planning for NCAA men's gymnastics teams (first team: Navy). Coaches build
+meet lineups together, see each athlete's season stats and meet history, and get
+lineup suggestions that respect the NCAA rules (12-athlete meet roster, 4-up/4-count,
+extra all-around routines).
 
-Currently, two official plugins are available:
+Built with React 19, TypeScript, Zustand, Tailwind CSS 4, shadcn/ui and Supabase
+(auth, Postgres with row-level security, Realtime).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Getting started
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Create `.env.local` in the repo root with the hosted Supabase project's URL and
+**publishable (anon) key** (Supabase dashboard → Project Settings → API). Never put
+the `service_role` key here.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+VITE_SUPABASE_URL=https://<project-ref>.supabase.co
+VITE_SUPABASE_ANON_KEY=<anon key>
 ```
+
+```bash
+pnpm dev
+```
+
+Open http://localhost:5173. For sign-in links to work locally, add
+`http://localhost:5173/**` under Supabase → Authentication → URL Configuration →
+Redirect URLs.
+
+## Commands
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Dev server with hot reload |
+| `pnpm test` | Unit tests (Vitest) |
+| `pnpm lint` | ESLint |
+| `pnpm build` | Type check + production build |
+
+## Database
+
+The schema lives in `supabase/migrations/` and is applied in order (Supabase CLI
+`supabase db push`, or the Supabase MCP tools). After a schema change, regenerate
+`src/lib/supabase/types.ts` (see `docs/SUPABASE_TYPE_GENERATION.md`).
+
+Score history is imported from score-sheet PDFs with the scripts in `scripts/import/`;
+parsed data is kept in `data/`.
+
+## More
+
+- `CLAUDE.md` – architecture, domain rules and conventions
+- `docs/DEPLOYMENT.md` – CI, Netlify and Supabase settings for production
+- `docs/COLOR_SYSTEM.md` – colors and theming

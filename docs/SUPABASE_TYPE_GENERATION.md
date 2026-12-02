@@ -134,7 +134,7 @@ Make sure you have a valid access token:
 
 ### "Failed to generate types"
 
-- Check that you've run the schema.sql in your Supabase project
+- Check that all files in `supabase/migrations/` have been applied to your Supabase project
 - Verify your project ID is correct
 - Make sure your Supabase project is not paused
 
