@@ -72,6 +72,18 @@ const useTeamsStore = create<TeamsState>()((set, get) => ({
   },
 }));
 
+/** Forget the previous user's teams and role (sign-out / user switch). */
+export function resetTeams() {
+  useTeamsStore.setState({
+    teams: [],
+    currentTeamId: readStoredTeam(),
+    isAdmin: false,
+    loading: false,
+    loaded: false,
+    error: null,
+  });
+}
+
 export function useTeam() {
   const state = useTeamsStore();
   const { loaded, loading, refreshTeams } = state;

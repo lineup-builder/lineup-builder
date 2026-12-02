@@ -15,6 +15,8 @@ vi.mock("@/lib/api/lineups", () => ({
   deleteLineup: vi.fn(),
   updateLineup: vi.fn(),
   replaceLineupSlots: vi.fn(),
+  // Same check as the real module (which can't load here: it creates the Supabase client).
+  isLineupConflict: (err: unknown) => (err as { message?: string })?.message === "lineup_conflict",
 }));
 
 import * as lineupsApi from "@/lib/api/lineups";
@@ -23,10 +25,17 @@ import { useTeamStore } from "./useTeamStore";
 
 const api = vi.mocked(lineupsApi);
 
+function serverRow(id: string) {
+  return {
+    id, team_id: "team-1", title: id, updated_at: "v9", season_id: null,
+    competition_id: null, created_by: null, created_at: "t", lineup_slots: [],
+  };
+}
+
 function seed() {
   useTeamStore.setState({
     teamId: "team-1",
-    lineups: [{ id: "L1", title: "Lineup 1", updatedAt: "", slots: emptySlots() }],
+    lineups: [{ id: "L1", title: "Lineup 1", updatedAt: "v1", slots: emptySlots() }],
     activeLineupId: "L1",
     error: null,
   });
@@ -36,7 +45,7 @@ describe("useTeamStore lineup saving", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.clearAllMocks();
-    api.replaceLineupSlots.mockResolvedValue(undefined);
+    api.replaceLineupSlots.mockResolvedValue("v2");
     api.deleteLineup.mockResolvedValue(undefined);
     seed();
   });
@@ -48,7 +57,7 @@ describe("useTeamStore lineup saving", () => {
     setSlots("L1", assign(emptySlots(), "FX", 0, "b"));
     await vi.advanceTimersByTimeAsync(700);
     expect(api.replaceLineupSlots).toHaveBeenCalledTimes(1);
-    expect(api.replaceLineupSlots).toHaveBeenCalledWith("L1", [{ event: "FX", slot: 0, athlete_id: "b" }]);
+    expect(api.replaceLineupSlots).toHaveBeenCalledWith("L1", [{ event: "FX", slot: 0, athlete_id: "b" }], "v1");
     expect(useTeamStore.getState().saveState).toBe("saved");
   });
 
@@ -72,11 +81,56 @@ describe("useTeamStore lineup saving", () => {
     expect(lineups[0].slots.FX[0]).toBe("mine");
   });
 
-  it("reports a failed save instead of hiding it", async () => {
-    api.replaceLineupSlots.mockRejectedValue(new Error("offline"));
+  it("sends the version from the last save, so the next save is not a false conflict", async () => {
     useTeamStore.getState().setSlots("L1", assign(emptySlots(), "FX", 0, "a"));
     await vi.advanceTimersByTimeAsync(700);
+    useTeamStore.getState().setSlots("L1", assign(emptySlots(), "FX", 0, "b"));
+    await vi.advanceTimersByTimeAsync(700);
+    expect(api.replaceLineupSlots).toHaveBeenLastCalledWith("L1", expect.any(Array), "v2");
+  });
+
+  it("on a conflict, shows the other coach's version and explains why", async () => {
+    api.replaceLineupSlots.mockRejectedValue({ message: "lineup_conflict" });
+    api.getTeamLineups.mockResolvedValue([
+      { ...serverRow("L1"), lineup_slots: [{ lineup_id: "L1", team_id: "team-1", event: "FX", slot: 0, athlete_id: "theirs" }] },
+    ]);
+    useTeamStore.getState().setSlots("L1", assign(emptySlots(), "FX", 0, "mine"));
+    await vi.advanceTimersByTimeAsync(700);
+    const state = useTeamStore.getState();
+    expect(state.lineups[0].slots.FX[0]).toBe("theirs");
+    expect(state.error).toMatch(/Another coach changed/);
+    await vi.advanceTimersByTimeAsync(120_000);
+    expect(api.replaceLineupSlots).toHaveBeenCalledTimes(1); // no retry after a conflict
+  });
+
+  it("keeps a failed save through a refresh and retries it", async () => {
+    api.replaceLineupSlots.mockRejectedValueOnce(new Error("offline"));
+    api.getTeamLineups.mockResolvedValue([serverRow("L1")]);
+    useTeamStore.getState().setSlots("L1", assign(emptySlots(), "FX", 0, "mine"));
+    await vi.advanceTimersByTimeAsync(700);
     expect(useTeamStore.getState().saveState).toBe("error");
-    expect(useTeamStore.getState().error).toBe("offline");
+
+    await useTeamStore.getState().refreshLineups(); // another coach saved something
+    expect(useTeamStore.getState().lineups[0].slots.FX[0]).toBe("mine");
+
+    await vi.advanceTimersByTimeAsync(5_000); // retry
+    expect(api.replaceLineupSlots).toHaveBeenCalledTimes(2);
+    expect(useTeamStore.getState().saveState).toBe("saved");
+  });
+
+  it("flushSaves sends a pending edit immediately", async () => {
+    useTeamStore.getState().setSlots("L1", assign(emptySlots(), "FX", 0, "a"));
+    useTeamStore.getState().flushSaves();
+    await vi.advanceTimersByTimeAsync(0);
+    expect(api.replaceLineupSlots).toHaveBeenCalledTimes(1);
+  });
+
+  it("reset clears the previous user's data and cancels pending saves", async () => {
+    useTeamStore.getState().setSlots("L1", assign(emptySlots(), "FX", 0, "a"));
+    useTeamStore.getState().reset();
+    await vi.advanceTimersByTimeAsync(700);
+    expect(api.replaceLineupSlots).not.toHaveBeenCalled();
+    expect(useTeamStore.getState().lineups).toEqual([]);
+    expect(useTeamStore.getState().teamId).toBeNull();
   });
 });
