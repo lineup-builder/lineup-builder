@@ -46,10 +46,15 @@ How Navy uses it:
    - Create the 2027 season (`createSeason` exists, no UI).
 
 ## Stage 1B: before the first regular-season meet
-8. **Upload a Virtius score sheet PDF in the app.** Port or reuse `scripts/import/parse_virtius.py`, either running PDF-to-text in the browser or as a Supabase Edge Function. Show a preview, then save.
-9. **Spreadsheet template + upload**, for meets without a Virtius sheet and bulk practice scores (CSV/XLSX → preview → `upsertRoutines`).
+8. **Import a meet by pasting a Virtius link** (e.g. `https://scores.virti.us/?s=<id>`).
+   - The share page loads its data from `https://scores.virti.us/api/session/<id>` (public, no login).
+   - Per routine, that data has: Virtius gymnast ID, name, team, event, lineup order, D (`start`), E (`e_score`), each judge's deduction, neutral deductions (`neutral`), stick bonus (`bonus`), final score and an exhibition flag. It covers both teams.
+   - Flow: paste the link, fetch it in a Supabase Edge Function (the browser likely blocks calling it directly), match gymnasts to athletes, show a preview, then save with `upsertRoutines`.
+   - Caveats: undocumented, so it can change without notice; fetch only meets a coach links (no crawling); ask Virtius for permission, especially before stage 2.
+   - Fallback: PDF upload reusing `scripts/import/parse_virtius.py`, only if the link import breaks.
+9. **Spreadsheet template + upload**, the backup for meets not on Virtius (or if the link import breaks) and bulk practice scores (CSV/XLSX → preview → `upsertRoutines`).
 10. **Meet management:** create, edit and delete meets and their routines (`createCompetition`, `updateCompetition`, `deleteRoutine` exist, no UI).
-11. **End-to-end tests** of the critical flows: sign in, build a lineup, save, print, enter a practice score, upload a sheet.
+11. **End-to-end tests** of the critical flows: sign in, build a lineup, save, print, enter a practice score, import a Virtius link.
 
 ## Stage 2: other teams sign up (later)
 - Onboarding a new team without help: roster import, first season setup.
@@ -66,7 +71,7 @@ How Navy uses it:
 - Who pays for a Supabase upgrade, if needed later.
 
 ## Verification
-- Every feature: `pnpm test` (unit tests for the stats cutoff rule and the parsers), `pnpm lint`, `pnpm build`, and CI on the PR.
+- Every feature: `pnpm test` (unit tests for the stats cutoff rule and the Virtius import mapping), `pnpm lint`, `pnpm build`, and CI on the PR.
 - UI work: Playwright screenshots at phone, tablet and desktop widths in light and dark mode.
 - Print: print preview to PDF via Playwright, then check it fits on one page.
 - Before handing to the coach: sign in on production with an invited coach account on a real phone, build and print a lineup, enter a practice score, reload, and confirm the data is still there.
