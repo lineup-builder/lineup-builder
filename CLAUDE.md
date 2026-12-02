@@ -8,10 +8,11 @@ Lineup Builder is a gymnastics team lineup management application built with Rea
 - Manage a roster of athletes with event-specific metrics (D-Score, Consistency, Average Score)
 - Build lineups by assigning athletes to 6 gymnastics events (FX, PH, SR, VT, PB, HB)
 - Enforce the NCAA meet roster limit of 12 athletes across all event lineups
-- Save and switch between multiple lineup configurations
-- Use drag-and-drop to assign athletes to event slots
+- Save and switch between multiple lineup configurations, shared with the team via Supabase
+- Get lineup suggestions (expected-score or safest mode) from routine history and coach projections
+- Review athlete stats/history and meet results
 
-**Stack**: React 19 + TypeScript, Zustand (with persist), Tailwind CSS 4, Radix UI + shadcn/ui, Vite
+**Stack**: React 19 + TypeScript, Zustand, Supabase, Tailwind CSS 4, Radix UI + shadcn/ui, Vite, Vitest
 
 **Package Manager**: pnpm (lockfile: `pnpm@10.15.1`)
 
@@ -24,6 +25,7 @@ pnpm dev              # Start dev server on localhost:5173 with HMR
 # Build & Quality
 pnpm build            # TypeScript check (tsc -b) + Vite build
 pnpm lint             # Run ESLint on all files
+pnpm test             # Run unit tests (Vitest)
 pnpm preview          # Preview production build
 ```
 
@@ -31,92 +33,57 @@ pnpm preview          # Preview production build
 
 ## Architecture & State Management
 
-### Zustand Store (`src/store/useAppStore.ts`)
+All team data lives in Supabase (see the Supabase section). The client keeps two Zustand stores:
 
-The application uses a single centralized Zustand store with three layers:
+1. **`useTeam` (`src/hooks/useTeam.ts`)** - teams the user belongs to, the selected team
+   (remembered in localStorage), the user's role and whether they are a platform admin.
+   `canEdit` is true for owners/coaches; viewers get a read-only UI.
+2. **`useTeamStore` (`src/store/useTeamStore.ts`)** - the selected team's athletes, routines
+   (with meet info), competitions, coach projections, per-athlete event stats and lineups.
+   `TeamProvider` calls `loadTeam(teamId)` whenever the selected team changes. Lineup edits go
+   through `setSlots`, which updates state immediately and saves to Supabase after a short
+   debounce (`saveState` drives the "Saving…/Saved" indicator).
 
-1. **Base State** (persisted to localStorage):
-   - `athletes`: Array of all athletes with event-specific metrics
-   - `savedLineups`: Object mapping lineup IDs to `{ title, lineup }`
-   - `activeLineupId`: Currently selected lineup ID
-   - `events`: Event configurations (6 gymnastics events)
-   - `eventMetricState`: Per-event metric display preferences
-   - `activeSummaryMetric`: Team summary metric display preference
+### Domain logic (pure, unit-tested)
 
-2. **Derived State** (computed from base state):
-   - `activeLineup`: The current lineup object (computed via `computeActiveLineup()`)
-   - `uniqueCount`: Number of unique athletes in the active lineup (max 6)
-   - `teamSummary`: Aggregated team metrics based on active metric preference
+- `src/lib/lineup/rules.ts` - lineup shape (`LineupSlots`: per event, slots 0-3 counting, 4-5
+  extra all-around), `canAssign`, `validateLineup`, 12-athlete roster cap, DB row conversion.
+- `src/lib/suggest/suggestLineup.ts` - suggestion engine: chooses <=12 athletes and the best 4
+  per event (greedy build + swap local search, verified against brute force in tests), supports
+  locks, unavailable athletes, expected vs safe mode, extra AA picks.
+- `src/lib/suggest/candidates.ts` - turns athletes + stats + projections into engine candidates.
+- `src/lib/utils/stats.ts` - per athlete/event averages (recency-weighted, practice weighted
+  lower), average D, hit rate, spread.
 
-3. **Operations & UI State**:
-   - Lineup mutations: `handleSpecialistAdd`, `removeFromSlot`, `clearEvent`, `resetAllEvents`, `dropToSlot`
-   - Lineup management: `newLineup`, `deleteActiveLineup`, `renameActiveLineup`
-   - Roster operations: `addAthlete`, `sortRoster`, `setAthletes`
-   - Modal state: `rosterOpen`, `profileOpen`, `confirmState`
-   - Drag & Drop: `onDragStart`, `onDragEnd`, `dropToSlot`
+### Views and routing
 
-**Key Pattern**: All state updates that modify base state must call `computeDerived()` to recalculate derived values. The store enforces immutability via `JSON.parse(JSON.stringify())` for lineup mutations.
-
-**Constraint Enforcement**: The store validates the 6-unique-athlete rule before committing any lineup change. If adding a new athlete would exceed the limit, the operation is silently rejected.
-
-### Data Model
-
-**Lineup Structure**: `Record<string, (string | null)[]>`
-- Keys are event IDs
-- Values are arrays of 6 slots (only first 4 are "counting" routines)
-- Each slot contains an athlete ID or `null`
-
-**Athlete Structure**:
-```typescript
-{
-  id: string,
-  name: string,
-  events: Record<string, EventMetrics> // Key is event abbreviation (e.g., "FX")
-}
-```
-
-**EventMetrics**: `{ d_score: number, consistency: number, avg_score: number }`
-
-### Drag & Drop Implementation
-
-Uses HTML5 Drag & Drop API with module-level state tracking:
-- `dragStartInfo`: Tracks whether drag originated from athlete pool or an event slot
-- Pool → Slot: Adds athlete to slot if not already in that event and uniqueness constraint allows
-- Slot → Slot (same event): Reorders within event
-- Slot → Slot (different event): Swaps athletes between events
-- Already-in-event validation prevents duplicates within an event
-- Uniqueness validation runs on temp lineup before committing
-
-Components using drag & drop should use `onDragStart`, `onDragEnd`, `dropToSlot` from the store.
+Hash routes (`src/hooks/useHashRoute.ts`): `#/lineup`, `#/athletes[/id]`, `#/meets[/id]`.
+`AppShell` renders the top bar (team switcher, tabs on desktop) and a bottom tab bar on phones.
+Lineup slots are filled by tapping a slot (works on touch devices); there is no drag-and-drop.
 
 ## File Structure & Organization
 
 ```
 src/
-├── components/           # Reusable UI components
-│   ├── ui/              # shadcn/ui + Radix primitives (Dialog, Select, etc.)
-│   ├── AthleteCard.tsx  # Draggable athlete card with metrics
-│   ├── EventChip.tsx    # Event badge display
-│   ├── Header.tsx       # App header with lineup selector/actions
-│   └── ThemeProvider.tsx # Dark mode context provider
-├── features/lineup/     # Feature-specific lineup components
-│   ├── AthletePool.tsx      # Left panel with all athletes
-│   ├── EventsSection.tsx    # Right panel with 6 event columns
-│   ├── AthleteProfile.tsx   # Modal for editing athlete metrics
-│   └── RosterManagement.tsx # Modal for roster management
-├── hooks/               # Custom React hooks
-│   ├── useDragAndDrop.ts    # Drag & drop utilities (less used now)
-│   └── usePersistentState.ts
+├── components/
+│   ├── ui/                 # shadcn/ui + Radix primitives
+│   ├── layout/AppShell.tsx # Header, navigation
+│   ├── auth/               # AuthProvider, LoginPage
+│   ├── TeamProvider.tsx    # Loads selected team's data
+│   ├── TeamSwitcher.tsx, PromptDialog.tsx, ThemeProvider.tsx, ThemeToggle.tsx
+├── features/
+│   ├── lineup/             # LineupView, EventCard, SlotPicker, SuggestPanel, RosterSummary, toolbar
+│   ├── athletes/           # AthletesView (stats table), AthleteDetail, ProjectionInput
+│   └── meets/              # MeetsView (list + meet detail)
+├── hooks/                  # useAuth, useTeam, useHashRoute
 ├── lib/
-│   ├── types/           # TypeScript type definitions
-│   ├── constants/       # App constants (DEFAULT_EVENTS, MAX_ATHLETES_IN_LINEUP)
-│   ├── utils/
-│   │   ├── cn.ts        # Tailwind class merging utility
-│   │   ├── lineup.ts    # createEmptyLineup, getUniqueAthletesInEvents
-│   │   └── messages.ts  # User-facing message constants
-│   └── storage/         # localStorage utilities (legacy - now in Zustand persist)
-└── store/
-    └── useAppStore.ts   # Single Zustand store (the heart of the app)
+│   ├── api/                # Supabase queries per table
+│   ├── lineup/rules.ts     # Lineup rules (tested)
+│   ├── suggest/            # Suggestion engine (tested)
+│   ├── supabase/           # client + generated types
+│   ├── utils/              # cn, stats
+│   └── format.ts           # Event names, class labels, number/date formatting
+└── store/useTeamStore.ts
 ```
 
 **Import Path Aliases**:
@@ -129,7 +96,6 @@ src/
 - **Type preference**: Use `type` over `interface` unless extending.
 - **Functional components only**: No class components. Use PascalCase naming.
 - **Component size**: Max ~300 lines. Extract complex logic to hooks/utils.
-- **Setters in Zustand**: Return `Partial<AppContextValue>` from `set()` callbacks.
 - **Naming conventions**:
   - Variables: `camelCase`
   - Constants: `UPPER_SNAKE_CASE`
@@ -170,11 +136,10 @@ src/
 ## Testing & Validation
 
 When making changes:
-- Test uniqueness constraint validation (max 6 unique athletes)
-- Test all drag-and-drop scenarios: pool→slot, slot→slot (same event), slot→slot (different events)
-- Verify persistence: changes should survive page reload
-- Verify derived state recomputes correctly (uniqueCount, teamSummary)
-- Check that duplicate prevention works within events
+- Run `pnpm test`; add tests for rules/engine changes (`*.test.ts` next to the module)
+- Check the 12-athlete roster cap, duplicate prevention within an event, extra-AA limits
+- Verify lineup edits persist (reload the page; data comes back from Supabase)
+- Verify a viewer account sees a read-only board
 
 ## Git Conventions
 
@@ -205,12 +170,11 @@ Run `pnpm lint` before committing.
 
 ## Common Pitfalls
 
-1. **Direct state mutation**: Always return new objects from Zustand `set()` callbacks.
-2. **Forgetting `computeDerived()`**: Derived state won't update if you don't call it after base state changes.
-3. **Missing TypeScript types**: All function parameters should have explicit types.
-4. **Inline event handlers**: Causes unnecessary re-renders. Use `useCallback`.
-5. **Not validating constraints**: Always check uniqueness before mutating lineups.
-6. **Forgetting persistence**: The store uses `persist` middleware - changes are auto-saved to localStorage as `"lineup-builder"`.
+1. **RLS**: every table is team-scoped; new tables need `team_id` + policies using the
+   `private.my_*_team_ids()` helpers, or queries silently return nothing.
+2. **Lineup saves**: change lineups through `useTeamStore.setSlots`, not by mutating state.
+3. **Rules in one place**: use `src/lib/lineup/rules.ts` for constraints instead of ad hoc checks.
+4. **Generated types**: after a migration, update `src/lib/supabase/types.ts`.
 
 ## Supabase
 
@@ -219,5 +183,6 @@ Run `pnpm lint` before committing.
   RLS helpers in the unexposed `private` schema. Platform admins (`platform_admins`)
   create teams; owners invite staff via `team_invites` + `accept_invite()` RPC.
 - Score data: `competitions` -> `routines` (D, E, judge deductions, ND, stick bonus,
-  final score, status counted/aa_extra/exhibition/individual).
+  final score, status counted/aa_extra/exhibition/individual). `athlete_projections`
+  holds coach-entered projected scores; `lineups` + `lineup_slots` hold saved lineups.
 - Import scripts for Navy score sheets are in `scripts/import/`; parsed data in `data/navy/`.
