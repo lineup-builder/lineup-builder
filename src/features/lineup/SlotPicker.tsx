@@ -12,7 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils/cn";
 import { useTeamStore } from "@/store/useTeamStore";
 import { EVENT_NAMES, classLabel, fmtScore } from "@/lib/format";
-import { canAssign, COUNTING_SLOTS, type LineupRules, type LineupSlots } from "@/lib/lineup/rules";
+import { ALTERNATE_SLOT, canAssign, COUNTING_SLOTS, type LineupRules, type LineupSlots } from "@/lib/lineup/rules";
 import type { EventCode } from "@/lib/suggest/suggestLineup";
 import type { LineupData } from "./useLineupData";
 
@@ -59,7 +59,7 @@ export function SlotPicker({ target, slots, rules, data, onSelect, onClose }: Sl
       <DialogContent className="flex max-h-dvh flex-col sm:max-w-lg">
         <DialogHeader>
           <DialogTitle>
-            {EVENT_NAMES[target.event]} · {counting ? `Up ${target.slot + 1}` : "Extra all-around"}
+            {EVENT_NAMES[target.event]} · {counting ? `Up ${target.slot + 1}` : target.slot === ALTERNATE_SLOT ? "Alternate" : "Extra all-around"}
           </DialogTitle>
           <DialogDescription>
             Sorted by projected score. Projections come from weighted meet averages, or coach

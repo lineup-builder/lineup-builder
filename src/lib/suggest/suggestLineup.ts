@@ -1,5 +1,5 @@
 /**
- * Lineup suggestion engine (NCAA 2025-26 men's format).
+ * Lineup suggestion engine (NCAA 2026-27 men's format).
  *
  * Picks up to `maxAthletes` (12) athletes and, for each of the six events,
  * the `perEvent` (4) of them whose routines count, maximizing the team total

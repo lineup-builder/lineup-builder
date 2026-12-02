@@ -46,7 +46,8 @@ export function SuggestPanel({ open, onOpenChange, current, currentTotal, rules,
     return suggestLineup(data.candidates, {
       mode,
       maxAthletes: rules.maxAthletes,
-      extrasPerEvent: rules.extrasPerEvent,
+      // ponytail: suggest the regular-season 1 extra per event; coaches add a 2nd by hand.
+      extrasPerEvent: 1,
       excludedAthletes: [...unavailable],
       lockedSlots,
     });

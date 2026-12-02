@@ -17,12 +17,10 @@ type Dialog = "new" | "rename" | "duplicate" | "delete" | null;
 type LineupToolbarProps = {
   lineup: TeamLineup;
   canEdit: boolean;
-  championship: boolean;
-  onChampionshipChange: (value: boolean) => void;
   onSuggest: () => void;
 };
 
-export function LineupToolbar({ lineup, canEdit, championship, onChampionshipChange, onSuggest }: LineupToolbarProps) {
+export function LineupToolbar({ lineup, canEdit, onSuggest }: LineupToolbarProps) {
   const lineups = useTeamStore((s) => s.lineups);
   const saveState = useTeamStore((s) => s.saveState);
   const { setActiveLineup, createLineup, renameLineup, deleteLineup } = useTeamStore.getState();
@@ -73,15 +71,6 @@ export function LineupToolbar({ lineup, canEdit, championship, onChampionshipCha
         </>
       )}
 
-      <label className="flex items-center gap-2 text-sm text-muted-foreground">
-        <input
-          type="checkbox"
-          className="size-4 accent-primary"
-          checked={championship}
-          onChange={(e) => onChampionshipChange(e.target.checked)}
-        />
-        Conference champs (2 extra AA)
-      </label>
 
       <span className="ml-auto text-xs text-muted-foreground" aria-live="polite">
         {saveState === "saving" ? "Saving…" : saveState === "saved" ? "Saved" : saveState === "error" ? "Save failed" : ""}

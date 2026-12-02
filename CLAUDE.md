@@ -55,7 +55,7 @@ All team data lives in Supabase (see the Supabase section). The client keeps two
 ### Domain logic (pure, unit-tested)
 
 - `src/lib/lineup/rules.ts` - lineup shape (`LineupSlots`: per event, slots 0-3 counting, 4-5
-  extra all-around), `canAssign`, `validateLineup`, 12-athlete roster cap, DB row conversion.
+  extra all-around (1 shown by default, "+" opens the 2nd), 6 alternate from the 12-athlete roster), `canAssign`, `validateLineup`, 12-athlete roster cap, DB row conversion.
 - `src/lib/suggest/suggestLineup.ts` - suggestion engine: chooses <=12 athletes and the best 4
   per event (greedy build + swap local search, verified against brute force in tests), supports
   locks, unavailable athletes, expected vs safe mode, extra AA picks.
@@ -160,7 +160,7 @@ Use conventional commits:
 
 Run `pnpm lint` before committing.
 
-## Domain-Specific Rules (NCAA 2025-26 Rules Modification Document)
+## Domain-Specific Rules (NCAA 2026-27 Rules Modification Document)
 
 - **12-athlete meet roster**: max 12 student-athletes per competition across all events.
 - **4-up, 4-count**: 4 athletes per event, all 4 scores count (slots 0-3).
@@ -192,4 +192,5 @@ Run `pnpm lint` before committing.
 - Score data: `competitions` -> `routines` (D, E, judge deductions, ND, stick bonus,
   final score, status counted/aa_extra/exhibition/individual). `athlete_projections`
   holds coach-entered projected scores; `lineups` + `lineup_slots` hold saved lineups.
-- Import scripts for Navy score sheets are in `scripts/import/`; parsed data in `data/navy/`.
+- Import scripts for Navy score sheets are in `scripts/import/` (`parse.py --format virtius|gymstats|gymstats-meets`);
+  parsed data in `data/navy/`. Pro Score is not supported yet (it puts the stick bonus inside D).
