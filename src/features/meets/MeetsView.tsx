@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ArrowLeft } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -7,6 +7,7 @@ import { useTeamStore } from "@/store/useTeamStore";
 import { EVENT_NAMES, fmtDate, fmtScore, lastName } from "@/lib/format";
 import { cn } from "@/lib/utils/cn";
 import { EVENTS } from "@/lib/suggest/suggestLineup";
+import { getCompetitionRoutines, type DbRoutine } from "@/lib/api/routines";
 
 const TYPE_LABEL: Record<string, string> = {
   dual: "Dual",
@@ -61,11 +62,25 @@ export function MeetsView({ competitionId }: { competitionId?: string }) {
 function MeetDetail({ competitionId }: { competitionId: string }) {
   const meet = useTeamStore((s) => s.competitions.find((c) => c.id === competitionId));
   const allRoutines = useTeamStore((s) => s.routines);
+  const seasonId = useTeamStore((s) => s.seasonId);
   const athletes = useTeamStore((s) => s.athletes);
   const names = useMemo(() => new Map(athletes.map((a) => [a.id, a.name])), [athletes]);
+  // Only the current season is preloaded; older meets are fetched on demand.
+  const inSeason = meet?.season_id === seasonId;
+  const [older, setOlder] = useState<DbRoutine[]>([]);
+  useEffect(() => {
+    if (inSeason) return;
+    let cancelled = false;
+    getCompetitionRoutines(competitionId)
+      .then((rows) => !cancelled && setOlder(rows))
+      .catch((err: Error) => !cancelled && useTeamStore.setState({ error: err.message }));
+    return () => {
+      cancelled = true;
+    };
+  }, [competitionId, inSeason]);
   const routines = useMemo(
-    () => allRoutines.filter((r) => r.competition_id === competitionId),
-    [allRoutines, competitionId]
+    () => (inSeason ? allRoutines.filter((r) => r.competition_id === competitionId) : older),
+    [inSeason, allRoutines, competitionId, older]
   );
 
   if (!meet) return <p className="text-muted-foreground">Meet not found.</p>;

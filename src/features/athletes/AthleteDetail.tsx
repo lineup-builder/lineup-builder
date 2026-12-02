@@ -106,7 +106,7 @@ export function AthleteDetail({ athleteId }: { athleteId: string }) {
 
       <Card className="gap-0 py-0">
         <CardContent className="overflow-x-auto p-0">
-          <h2 className="px-3 pt-3 font-bold">Routine history</h2>
+          <h2 className="px-3 pt-3 font-bold">Routine history (current season)</h2>
           {routines.length === 0 ? (
             <p className="p-3 text-sm text-muted-foreground">No routines recorded.</p>
           ) : (

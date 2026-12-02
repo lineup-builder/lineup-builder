@@ -56,7 +56,7 @@ export function AthletesView({ athleteId }: { athleteId?: string }) {
         </label>
       </div>
       <p className="text-sm text-muted-foreground">
-        Projected score per event (weighted meet average, or coach projection marked *). Tap a
+        Projected score per event (weighted average of this season's meets, or coach projection marked *). Tap a
         column to sort, tap an athlete for history and projections.
       </p>
 

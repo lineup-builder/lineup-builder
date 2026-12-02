@@ -1,7 +1,7 @@
 import type { DbAthlete } from "@/lib/api/athletes";
 import type { DbProjection } from "@/lib/api/projections";
 import type { EventStats } from "@/lib/utils/stats";
-import { EVENTS, scoreCandidate, type Candidate, type EventCode, type ScoredCandidate } from "./suggestLineup";
+import { EVENTS, type Candidate } from "./suggestLineup";
 
 /** Suggestion candidates for active athletes from routine stats + projections. */
 export function buildCandidates(
@@ -28,14 +28,4 @@ export function buildCandidates(
     }
   }
   return candidates;
-}
-
-/** Expected-score view of one athlete on one event (null if no data/projection). */
-export function projectedFor(
-  candidates: Candidate[],
-  athleteId: string,
-  event: EventCode
-): ScoredCandidate | null {
-  const c = candidates.find((x) => x.athleteId === athleteId && x.event === event);
-  return c ? scoreCandidate(c, "expected") : null;
 }

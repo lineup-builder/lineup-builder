@@ -565,6 +565,10 @@ export type Database = {
     }
     Functions: {
       accept_invite: { Args: { invite_id: string }; Returns: string }
+      replace_lineup_slots: {
+        Args: { p_lineup_id: string; p_slots: Json }
+        Returns: undefined
+      }
     }
     Enums: {
       gym_event: "FX" | "PH" | "SR" | "VT" | "PB" | "HB"

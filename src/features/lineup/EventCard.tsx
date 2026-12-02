@@ -117,6 +117,12 @@ export const EventCard = memo(function EventCard({
     );
   };
 
+  // A filled extra slot stays visible even if the limit dropped (e.g. "Conference champs"
+  // unticked), so the coach can still see and remove that athlete.
+  const extraSlots = slots
+    .map((_, i) => i)
+    .filter((i) => i >= COUNTING_SLOTS && (i - COUNTING_SLOTS < extrasPerEvent || slots[i] !== null));
+
   return (
     <Card className="gap-0 py-0">
       <CardContent className="p-3">
@@ -129,10 +135,10 @@ export const EventCard = memo(function EventCard({
         </div>
         <div className="grid gap-1.5">
           {[0, 1, 2, 3].map(renderSlot)}
-          {extrasPerEvent > 0 && (
+          {extraSlots.length > 0 && (
             <>
               <p className="pt-1 text-xs font-medium text-muted-foreground">Extra all-around (not counted)</p>
-              {Array.from({ length: extrasPerEvent }, (_, i) => renderSlot(COUNTING_SLOTS + i))}
+              {extraSlots.map(renderSlot)}
             </>
           )}
         </div>

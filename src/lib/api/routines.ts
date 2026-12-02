@@ -6,13 +6,14 @@ export type RoutineWithMeet = DbRoutine & {
   competitions: Pick<Tables<"competitions">, "date" | "meet_type" | "name" | "season_id">;
 };
 
-/** All routines for a team, newest meet first, with meet info for weighting. */
-export async function getTeamRoutines(teamId: string): Promise<RoutineWithMeet[]> {
+/** One season's routines for a team, with meet info for weighting. */
+export async function getTeamRoutines(teamId: string, seasonId: string): Promise<RoutineWithMeet[]> {
+  // shortcut: one request returns at most 1,000 rows (Supabase max_rows); a season is ~300-400.
   const { data, error } = await supabase
     .from("routines")
     .select("*, competitions!inner(date, meet_type, name, season_id)")
     .eq("team_id", teamId)
-    .order("date", { referencedTable: "competitions", ascending: false });
+    .eq("competitions.season_id", seasonId);
 
   if (error) throw error;
   return data;

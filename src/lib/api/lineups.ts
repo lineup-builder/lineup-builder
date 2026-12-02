@@ -45,24 +45,14 @@ export async function deleteLineup(lineupId: string) {
   if (error) throw error;
 }
 
-/** Replace all slots of a lineup. Empty slots are simply not stored. */
+/** Replace all slots of a lineup atomically (one DB transaction). Empty slots are not stored. */
 export async function replaceLineupSlots(
   lineupId: string,
-  teamId: string,
   slots: { event: GymEvent; slot: number; athlete_id: string }[]
 ) {
-  const { error: deleteError } = await supabase
-    .from("lineup_slots")
-    .delete()
-    .eq("lineup_id", lineupId);
-  if (deleteError) throw deleteError;
-
-  if (slots.length === 0) return [];
-  const { data, error } = await supabase
-    .from("lineup_slots")
-    .insert(slots.map((s) => ({ ...s, lineup_id: lineupId, team_id: teamId })))
-    .select();
-
+  const { error } = await supabase.rpc("replace_lineup_slots", {
+    p_lineup_id: lineupId,
+    p_slots: slots,
+  });
   if (error) throw error;
-  return data;
 }

@@ -38,11 +38,15 @@ All team data lives in Supabase (see the Supabase section). The client keeps two
 1. **`useTeam` (`src/hooks/useTeam.ts`)** - teams the user belongs to, the selected team
    (remembered in localStorage), the user's role and whether they are a platform admin.
    `canEdit` is true for owners/coaches; viewers get a read-only UI.
-2. **`useTeamStore` (`src/store/useTeamStore.ts`)** - the selected team's athletes, routines
-   (with meet info), competitions, coach projections, per-athlete event stats and lineups.
+2. **`useTeamStore` (`src/store/useTeamStore.ts`)** - the selected team's athletes, current-season
+   routines (with meet info), competitions, coach projections, per-athlete event stats and lineups.
+   "Current season" = the season of the newest competition (so before a season's first meet it is
+   still last season); older meets' routines are fetched on demand in the meet detail view.
    `TeamProvider` calls `loadTeam(teamId)` whenever the selected team changes. Lineup edits go
    through `setSlots`, which updates state immediately and saves to Supabase after a short
-   debounce (`saveState` drives the "Saving…/Saved" indicator).
+   debounce via the `replace_lineup_slots` RPC (one transaction; `saveState` drives the
+   "Saving…/Saved" indicator). `TeamProvider` subscribes to Supabase Realtime on `lineups` and
+   calls `refreshLineups()` when another coach saves; lineups with unsaved local edits are kept.
 
 ### Domain logic (pure, unit-tested)
 

@@ -33,7 +33,9 @@ type TeamState = {
   loading: boolean;
   error: string | null;
   athletes: DbAthlete[];
+  /** Routines of the current season only (the latest season with meets). */
   routines: RoutineWithMeet[];
+  seasonId: string | null;
   competitions: Competition[];
   projections: DbProjection[];
   stats: Map<string, Record<string, EventStats>>;
@@ -42,6 +44,8 @@ type TeamState = {
   saveState: SaveState;
 
   loadTeam: (teamId: string) => Promise<void>;
+  /** Re-fetch lineups (live updates); lineups with unsaved local edits are kept. */
+  refreshLineups: () => Promise<void>;
   setActiveLineup: (id: string) => void;
   createLineup: (title: string, slots?: LineupSlots) => Promise<void>;
   renameLineup: (id: string, title: string) => Promise<void>;
@@ -82,6 +86,7 @@ export const useTeamStore = create<TeamState>()((set, get) => ({
   error: null,
   athletes: [],
   routines: [],
+  seasonId: null,
   competitions: [],
   projections: [],
   stats: new Map(),
@@ -92,10 +97,13 @@ export const useTeamStore = create<TeamState>()((set, get) => ({
   loadTeam: async (teamId) => {
     set({ teamId, loading: true, error: null });
     try {
-      const [athletes, routines, competitions, projections, lineups] = await Promise.all([
+      // Competitions come newest first; the newest meet's season is "current"
+      // (before a season's first meet, that is still last season).
+      const competitions = await getTeamCompetitions(teamId);
+      const seasonId = competitions[0]?.season_id ?? null;
+      const [athletes, routines, projections, lineups] = await Promise.all([
         getTeamAthletes(teamId),
-        getTeamRoutines(teamId),
-        getTeamCompetitions(teamId),
+        seasonId ? getTeamRoutines(teamId, seasonId) : Promise.resolve([]),
         getTeamProjections(teamId),
         getTeamLineups(teamId),
       ]);
@@ -110,6 +118,7 @@ export const useTeamStore = create<TeamState>()((set, get) => ({
       set({
         athletes,
         routines,
+        seasonId,
         competitions,
         projections,
         stats: computeAthleteEventStats(routines),
@@ -119,6 +128,25 @@ export const useTeamStore = create<TeamState>()((set, get) => ({
       });
     } catch (err) {
       set({ loading: false, error: message(err) });
+    }
+  },
+
+  refreshLineups: async () => {
+    const teamId = get().teamId;
+    if (!teamId) return;
+    try {
+      const rows = await getTeamLineups(teamId);
+      if (get().teamId !== teamId) return;
+      const local = new Map(get().lineups.map((l) => [l.id, l]));
+      const lineups = rows.map((l) =>
+        saveTimers.has(l.id) && local.has(l.id)
+          ? local.get(l.id)!
+          : { id: l.id, title: l.title, updatedAt: l.updated_at, slots: rowsToSlots(l.lineup_slots) }
+      );
+      const active = get().activeLineupId;
+      set({ lineups, activeLineupId: lineups.some((l) => l.id === active) ? active : (lineups[0]?.id ?? null) });
+    } catch (err) {
+      set({ error: message(err) });
     }
   },
 
@@ -132,7 +160,7 @@ export const useTeamStore = create<TeamState>()((set, get) => ({
     if (!teamId) return;
     try {
       const row = await apiCreateLineup({ team_id: teamId, title });
-      await replaceLineupSlots(row.id, teamId, slotsToRows(slots));
+      await replaceLineupSlots(row.id, slotsToRows(slots));
       const lineup: TeamLineup = { id: row.id, title: row.title, updatedAt: row.updated_at, slots };
       rememberActive(row.id);
       set({ lineups: [lineup, ...get().lineups], activeLineupId: row.id });
@@ -151,6 +179,9 @@ export const useTeamStore = create<TeamState>()((set, get) => ({
   },
 
   deleteLineup: async (id) => {
+    // A pending save would otherwise fire against the deleted lineup.
+    clearTimeout(saveTimers.get(id));
+    saveTimers.delete(id);
     try {
       await apiDeleteLineup(id);
       const lineups = get().lineups.filter((l) => l.id !== id);
@@ -171,21 +202,19 @@ export const useTeamStore = create<TeamState>()((set, get) => ({
       saveState: "saving",
     });
     // Debounce saves so rapid edits produce one write.
+    // The timer entry stays until the write finishes, so refreshLineups keeps local edits.
     clearTimeout(saveTimers.get(id));
-    saveTimers.set(
-      id,
-      setTimeout(async () => {
-        try {
-          await replaceLineupSlots(id, teamId, slotsToRows(slots));
-          // Re-save the title to bump updated_at (the trigger sets it).
-          const title = get().lineups.find((l) => l.id === id)?.title;
-          if (title) await updateLineup(id, { title });
-          set({ saveState: "saved" });
-        } catch (err) {
-          set({ saveState: "error", error: message(err) });
-        }
-      }, SAVE_DELAY_MS)
-    );
+    const timer = setTimeout(async () => {
+      try {
+        await replaceLineupSlots(id, slotsToRows(slots));
+        set({ saveState: "saved" });
+      } catch (err) {
+        set({ saveState: "error", error: message(err) });
+      } finally {
+        if (saveTimers.get(id) === timer) saveTimers.delete(id);
+      }
+    }, SAVE_DELAY_MS);
+    saveTimers.set(id, timer);
   },
 
   setProjection: async (athleteId, event, score) => {
