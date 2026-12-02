@@ -68,7 +68,7 @@ export function SuggestPanel({ open, onOpenChange, current, currentTotal, rules,
       <DialogContent className="flex max-h-dvh flex-col sm:max-w-3xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <Sparkles className="size-5 text-accent" /> Suggested lineup
+            <Sparkles className="size-5" /> Suggested lineup
           </DialogTitle>
           <DialogDescription>
             Picks up to {rules.maxAthletes} athletes and the best 4 per event from weighted meet
@@ -121,7 +121,7 @@ export function SuggestPanel({ open, onOpenChange, current, currentTotal, rules,
                 <p className="text-3xl font-bold tabular-nums">{fmtScore(suggestion.projectedTotal, 2)}</p>
                 <p className="text-sm text-muted-foreground">
                   {suggestion.athletes.length} athletes ·{" "}
-                  <span className={cn(delta >= 0 ? "text-primary dark:text-accent" : "text-destructive")}>
+                  <span className={cn(delta >= 0 ? "text-brand" : "text-destructive")}>
                     {delta >= 0 ? "+" : ""}
                     {fmtScore(delta, 2)}
                   </span>{" "}

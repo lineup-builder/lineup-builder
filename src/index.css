@@ -4,115 +4,88 @@
 /* dark: utilities follow the app theme toggle (.dark on <html>), not the OS setting. */
 @custom-variant dark (&:where(.dark, .dark *));
 
+/*
+  Neutral theme. Components use only the semantic tokens below, never raw palette colors.
+  Every `X` / `X-foreground` pair (and text tokens on background/card) is contrast-checked
+  in light and dark by src/theme.test.ts, so a dark-on-dark pairing fails the tests.
+  `accent` is a subtle hover/selected surface (shadcn convention), not a highlight color.
+  Per-team colors later: override --color-primary / --color-primary-foreground on a wrapper.
+*/
 @theme {
-  /* ============================================
-     US Naval Academy Color Palette
-     Navy Blue: #13294B (hsl(213 59% 19%))
-     Gold: #F8B739 (hsl(41 93% 60%))
-     ============================================ */
-
-  /* Base USNA Brand Colors */
-  --color-navy-50: hsl(213 59% 96%);
-  --color-navy-100: hsl(213 59% 90%);
-  --color-navy-200: hsl(213 59% 80%);
-  --color-navy-300: hsl(213 59% 65%);
-  --color-navy-400: hsl(213 59% 45%);
-  --color-navy-500: hsl(213 59% 35%);
-  --color-navy-600: hsl(213 59% 19%); /* USNA Navy Blue #13294B */
-  --color-navy-700: hsl(213 59% 15%);
-  --color-navy-800: hsl(213 59% 11%);
-  --color-navy-900: hsl(213 59% 7%);
-  --color-navy-950: hsl(213 59% 4%);
-
-  --color-gold-50: hsl(41 93% 96%);
-  --color-gold-100: hsl(41 93% 90%);
-  --color-gold-200: hsl(41 93% 80%);
-  --color-gold-300: hsl(41 93% 70%);
-  --color-gold-400: hsl(41 93% 60%); /* USNA Gold #F8B739 */
-  --color-gold-500: hsl(41 93% 50%);
-  --color-gold-600: hsl(41 93% 40%);
-  --color-gold-700: hsl(41 93% 30%);
-  --color-gold-800: hsl(41 93% 20%);
-  --color-gold-900: hsl(41 93% 10%);
-
-  /* Neutral palette for UI elements */
-  --color-neutral-50: hsl(210 20% 98%);
-  --color-neutral-100: hsl(210 20% 95%);
-  --color-neutral-200: hsl(210 20% 90%);
-  --color-neutral-300: hsl(210 20% 80%);
-  --color-neutral-400: hsl(210 20% 60%);
-  --color-neutral-500: hsl(210 20% 45%);
-  --color-neutral-600: hsl(210 20% 30%);
-  --color-neutral-700: hsl(210 20% 20%);
-  --color-neutral-800: hsl(210 20% 12%);
-  --color-neutral-900: hsl(210 20% 6%);
-
-  /* Semantic color tokens - Light Mode */
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: var(--color-navy-900);
-
-  --color-primary: var(--color-navy-600);
-  --color-primary-foreground: hsl(0 0% 100%);
-
-  --color-secondary: var(--color-neutral-100);
-  --color-secondary-foreground: var(--color-navy-900);
-
-  --color-accent: var(--color-gold-400);
-  --color-accent-foreground: var(--color-navy-900);
-
-  --color-muted: var(--color-neutral-100);
-  --color-muted-foreground: var(--color-neutral-600);
-
-  --color-destructive: hsl(0 84% 60%);
-  --color-destructive-foreground: hsl(0 0% 100%);
-
-  --color-border: var(--color-neutral-200);
-  --color-input: var(--color-neutral-200);
-  --color-ring: var(--color-navy-500);
+  --color-background: hsl(240 20% 98%);
+  --color-foreground: hsl(0 0% 7%);
 
   --color-card: hsl(0 0% 100%);
-  --color-card-foreground: var(--color-navy-900);
+  --color-card-foreground: hsl(0 0% 7%);
 
   --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: var(--color-navy-900);
+  --color-popover-foreground: hsl(0 0% 7%);
 
-  /* Additional semantic tokens */
-  --color-usage-badge: var(--color-navy-600);
-  --color-usage-badge-foreground: hsl(0 0% 100%);
+  /* Main actions: near-black, no hue. */
+  --color-primary: hsl(0 0% 7%);
+  --color-primary-foreground: hsl(0 0% 100%);
+
+  /* The one accent color, used sparingly (logo, event labels, counting stripe, focus ring).
+     Per-team colors later: override --color-brand / --color-brand-foreground. */
+  --color-brand: hsl(241 100% 63%);
+  --color-brand-foreground: hsl(0 0% 100%);
+
+  --color-secondary: hsl(240 12% 95%);
+  --color-secondary-foreground: hsl(0 0% 7%);
+
+  --color-muted: hsl(240 12% 96%);
+  --color-muted-foreground: hsl(235 8% 40%);
+
+  --color-accent: hsl(240 12% 93%);
+  --color-accent-foreground: hsl(0 0% 7%);
+
+  --color-destructive: hsl(0 68% 46%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+
+  --color-border: hsl(240 10% 90%);
+  --color-input: hsl(240 8% 84%);
+  --color-ring: hsl(241 100% 70%);
 
   --radius: 0.5rem;
 }
 
-/* Dark mode color overrides */
 .dark {
-  --color-background: var(--color-navy-950);
-  --color-foreground: var(--color-neutral-50);
+  --color-background: hsl(230 10% 11%);
+  --color-foreground: hsl(240 10% 92%);
 
-  --color-primary: var(--color-navy-400);
-  --color-primary-foreground: var(--color-navy-950);
+  --color-card: hsl(230 9% 15%);
+  --color-card-foreground: hsl(240 10% 92%);
 
-  --color-secondary: var(--color-navy-800);
-  --color-secondary-foreground: var(--color-neutral-50);
+  --color-popover: hsl(230 9% 17%);
+  --color-popover-foreground: hsl(240 10% 92%);
 
-  --color-accent: var(--color-gold-400);
-  --color-accent-foreground: var(--color-navy-950);
+  --color-primary: hsl(240 10% 94%);
+  --color-primary-foreground: hsl(230 10% 10%);
 
-  --color-muted: var(--color-navy-800);
-  --color-muted-foreground: var(--color-neutral-400);
+  --color-brand: hsl(241 100% 76%);
+  --color-brand-foreground: hsl(241 50% 12%);
 
-  --color-destructive: hsl(0 63% 40%);
-  --color-destructive-foreground: var(--color-neutral-50);
+  --color-secondary: hsl(230 8% 21%);
+  --color-secondary-foreground: hsl(240 10% 92%);
 
-  --color-border: var(--color-navy-700);
-  --color-input: var(--color-navy-700);
-  --color-ring: var(--color-navy-400);
+  --color-muted: hsl(230 8% 19%);
+  --color-muted-foreground: hsl(235 8% 66%);
 
-  --color-card: var(--color-navy-900);
-  --color-card-foreground: var(--color-neutral-50);
+  --color-accent: hsl(230 8% 24%);
+  --color-accent-foreground: hsl(240 10% 94%);
 
-  --color-popover: var(--color-navy-900);
-  --color-popover-foreground: var(--color-neutral-50);
+  --color-destructive: hsl(0 85% 74%);
+  --color-destructive-foreground: hsl(0 50% 10%);
 
-  --color-usage-badge: var(--color-navy-400);
-  --color-usage-badge-foreground: var(--color-navy-950);
+  --color-border: hsl(230 8% 24%);
+  --color-input: hsl(230 8% 30%);
+  --color-ring: hsl(241 80% 70%);
+}
+
+@layer base {
+  /* Tailwind 4 defaults borders to currentColor; use the theme's border color instead. */
+  *, ::before, ::after { border-color: var(--color-border); }
+  /* Dialogs, menus and selects render in portals on <body>, outside the app wrapper:
+     without this their unstyled text falls back to the browser's black. */
+  body { background-color: var(--color-background); color: var(--color-foreground); }
 }

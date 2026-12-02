@@ -21,7 +21,7 @@ export function AppShell({ route, children }: { route: Route; children: ReactNod
     <div className="min-h-screen bg-background text-foreground">
       <header className="sticky top-0 z-30 border-b print:hidden border-border bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4">
-          <span className="hidden font-bold text-primary sm:inline">Lineup Builder</span>
+          <span className="hidden font-bold text-brand sm:inline">Lineup Builder</span>
           <TeamSwitcher />
           <nav className="ml-2 hidden gap-1 md:flex" aria-label="Main">
             {NAV.map(({ view, label, icon: Icon }) => (
