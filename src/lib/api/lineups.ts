@@ -45,14 +45,25 @@ export async function deleteLineup(lineupId: string) {
   if (error) throw error;
 }
 
-/** Replace all slots of a lineup atomically (one DB transaction). Empty slots are not stored. */
+/**
+ * Replace all slots of a lineup atomically (one DB transaction). Empty slots are not stored.
+ * `expectedUpdatedAt` is the version the client last saw; if another coach saved since,
+ * the server refuses with the message "lineup_conflict". Returns the new version.
+ */
 export async function replaceLineupSlots(
   lineupId: string,
-  slots: { event: GymEvent; slot: number; athlete_id: string }[]
-) {
-  const { error } = await supabase.rpc("replace_lineup_slots", {
+  slots: { event: GymEvent; slot: number; athlete_id: string }[],
+  expectedUpdatedAt?: string
+): Promise<string> {
+  const { data, error } = await supabase.rpc("replace_lineup_slots", {
     p_lineup_id: lineupId,
     p_slots: slots,
+    p_expected_updated_at: expectedUpdatedAt,
   });
   if (error) throw error;
+  return data;
+}
+
+export function isLineupConflict(err: unknown): boolean {
+  return err instanceof Object && "message" in err && err.message === "lineup_conflict";
 }

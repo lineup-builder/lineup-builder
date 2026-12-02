@@ -47,6 +47,10 @@ All team data lives in Supabase (see the Supabase section). The client keeps two
    debounce via the `replace_lineup_slots` RPC (one transaction; `saveState` drives the
    "Saving…/Saved" indicator). `TeamProvider` subscribes to Supabase Realtime on `lineups` and
    calls `refreshLineups()` when another coach saves; lineups with unsaved local edits are kept.
+   Saves send the lineup's last-seen `updated_at`; if another coach saved since, the RPC refuses
+   (`lineup_conflict`) and the client shows their version with a message. Failed saves stay
+   "dirty" and retry with backoff; pending saves flush on tab hide/close. `App` resets both
+   stores when the signed-in user changes.
 
 ### Domain logic (pure, unit-tested)
 

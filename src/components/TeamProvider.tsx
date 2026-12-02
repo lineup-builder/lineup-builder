@@ -30,5 +30,17 @@ export function TeamProvider({ children }: { children: ReactNode }) {
     };
   }, [teamId]);
 
+  // Send pending lineup saves before the tab is hidden or closed.
+  useEffect(() => {
+    const flush = () => useTeamStore.getState().flushSaves();
+    const onVisibility = () => document.visibilityState === "hidden" && flush();
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", flush);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", flush);
+    };
+  }, []);
+
   return <>{children}</>;
 }

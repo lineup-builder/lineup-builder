@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { useAuthContext } from "./components/auth/AuthProvider.tsx";
 import { LoginPage } from "./components/auth/LoginPage.tsx";
 import { TeamProvider } from "./components/TeamProvider.tsx";
@@ -5,7 +6,7 @@ import { ThemeProvider } from "./components/ThemeProvider.tsx";
 import { TooltipProvider } from "./components/ui/tooltip.tsx";
 import { AppShell } from "./components/layout/AppShell.tsx";
 import { useHashRoute } from "./hooks/useHashRoute.ts";
-import { useTeam } from "./hooks/useTeam.ts";
+import { resetTeams, useTeam } from "./hooks/useTeam.ts";
 import { useTeamStore } from "./store/useTeamStore.ts";
 import { LineupView } from "./features/lineup/LineupView.tsx";
 import { AthletesView } from "./features/athletes/AthletesView.tsx";
@@ -56,6 +57,17 @@ function TeamContent() {
 
 function App() {
   const { user, loading } = useAuthContext();
+
+  // A different user (or sign-out) must not see the previous user's teams, role or data.
+  const userId = user?.id ?? null;
+  const previousUserId = useRef(userId);
+  useEffect(() => {
+    if (previousUserId.current && previousUserId.current !== userId) {
+      useTeamStore.getState().reset();
+      resetTeams();
+    }
+    previousUserId.current = userId;
+  }, [userId]);
 
   return (
     <ThemeProvider defaultTheme="system" storageKey="lineup-theme">
