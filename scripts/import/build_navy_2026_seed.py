@@ -21,7 +21,8 @@ import re
 from pathlib import Path
 
 DATA = Path(__file__).resolve().parents[2] / "data" / "navy"
-TEAM = "Navy"
+# Navy's team id in Supabase (teams are identified by id; names are not unique).
+TEAM_ID = "af426dc3-30e6-4b82-b102-2eba3c65b2b6"
 SEASON_YEAR = 2026
 
 # Names that differ between sources -> canonical roster name
@@ -216,7 +217,7 @@ def main() -> None:
 
     # --- SQL --------------------------------------------------------------
     out: list[str] = ["begin;"]
-    team = f"(select id from public.teams where name = {q(TEAM)})"
+    team = q(TEAM_ID)
     season = (
         f"(select id from public.seasons where team_id = {team} and year = {SEASON_YEAR})"
     )

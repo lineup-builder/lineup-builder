@@ -3,12 +3,14 @@ import { useEffect, useState } from "react";
 export type Route =
   | { view: "lineup" }
   | { view: "athletes"; athleteId?: string }
-  | { view: "meets"; competitionId?: string };
+  | { view: "meets"; competitionId?: string }
+  | { view: "staff" };
 
 export function parseHash(hash: string): Route {
   const [view, id] = hash.replace(/^#\/?/, "").split("/");
   if (view === "athletes") return { view: "athletes", athleteId: id || undefined };
   if (view === "meets") return { view: "meets", competitionId: id || undefined };
+  if (view === "staff") return { view: "staff" };
   return { view: "lineup" };
 }
 
@@ -18,6 +20,8 @@ export function hrefFor(route: Route): string {
       return route.athleteId ? `#/athletes/${route.athleteId}` : "#/athletes";
     case "meets":
       return route.competitionId ? `#/meets/${route.competitionId}` : "#/meets";
+    case "staff":
+      return "#/staff";
     default:
       return "#/lineup";
   }

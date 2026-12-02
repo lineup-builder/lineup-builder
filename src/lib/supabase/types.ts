@@ -565,6 +565,16 @@ export type Database = {
     }
     Functions: {
       accept_invite: { Args: { invite_id: string }; Returns: string }
+      create_team: { Args: { name: string; short_name?: string | null }; Returns: string }
+      team_staff: {
+        Args: { team_id: string }
+        Returns: {
+          user_id: string
+          email: string
+          role: Database["public"]["Enums"]["team_role"]
+          created_at: string
+        }[]
+      }
       replace_lineup_slots: {
         Args: { p_lineup_id: string; p_slots: Json; p_expected_updated_at?: string }
         Returns: string

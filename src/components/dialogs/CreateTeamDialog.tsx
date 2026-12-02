@@ -35,10 +35,7 @@ export function CreateTeamDialog({ open, onOpenChange }: CreateTeamDialogProps) 
 
     try {
       setIsSubmitting(true);
-      await createNewTeam({
-        name: name.trim(),
-        short_name: shortName.trim() || null,
-      });
+      await createNewTeam(name.trim(), shortName.trim() || null);
 
       // Reset form and close dialog
       setName("");
@@ -70,8 +67,7 @@ export function CreateTeamDialog({ open, onOpenChange }: CreateTeamDialogProps) 
           <DialogHeader>
             <DialogTitle>Create New Team</DialogTitle>
             <DialogDescription>
-              Only site admins can create teams. After creating a team,
-              invite its head coach as the owner.
+              You'll be an admin of the new team and can invite your staff. Use separate teams for club, sandbox or test lineups.
             </DialogDescription>
           </DialogHeader>
 
@@ -122,5 +118,16 @@ export function CreateTeamDialog({ open, onOpenChange }: CreateTeamDialogProps) 
         </form>
       </DialogContent>
     </Dialog>
+  );
+}
+
+/** "Create your team" button + dialog, for signed-in users who aren't on a team. */
+export function CreateTeamButton() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button onClick={() => setOpen(true)}>Create your team</Button>
+      <CreateTeamDialog open={open} onOpenChange={setOpen} />
+    </>
   );
 }

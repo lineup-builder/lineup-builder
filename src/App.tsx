@@ -11,6 +11,9 @@ import { useTeamStore } from "./store/useTeamStore.ts";
 import { LineupView } from "./features/lineup/LineupView.tsx";
 import { AthletesView } from "./features/athletes/AthletesView.tsx";
 import { MeetsView } from "./features/meets/MeetsView.tsx";
+import { StaffView } from "./features/staff/StaffView.tsx";
+import { PendingInvites } from "./features/staff/PendingInvites.tsx";
+import { CreateTeamButton } from "./components/dialogs/CreateTeamDialog.tsx";
 
 function Spinner({ label }: { label: string }) {
   return (
@@ -33,20 +36,24 @@ function TeamContent() {
   else if (teamsError) content = <p className="text-destructive">Could not load teams: {teamsError.message}</p>;
   else if (!currentTeam)
     content = (
-      <div className="mx-auto max-w-md space-y-2 py-16 text-center">
+      <div className="mx-auto max-w-md space-y-4 py-16 text-center">
         <h1 className="text-xl font-bold">You're not on a team yet</h1>
         <p className="text-muted-foreground">
-          Ask your head coach to invite you, then sign in with the email the invite was sent to.
+          Create a team and invite your staff, or ask a team admin to invite this email and accept the
+          invite above.
         </p>
+        <CreateTeamButton />
       </div>
     );
   else if (loading || loadedTeam !== currentTeam.id) content = <Spinner label={`Loading ${currentTeam.name}…`} />;
   else if (route.view === "athletes") content = <AthletesView athleteId={route.athleteId} />;
   else if (route.view === "meets") content = <MeetsView competitionId={route.competitionId} />;
+  else if (route.view === "staff") content = <StaffView />;
   else content = <LineupView />;
 
   return (
     <AppShell route={route}>
+      <PendingInvites />
       {error && !loading && (
         <p className="mb-4 rounded-md bg-destructive/10 p-3 text-sm text-destructive">{error}</p>
       )}
