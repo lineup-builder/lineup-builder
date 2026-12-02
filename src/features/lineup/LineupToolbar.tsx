@@ -43,7 +43,7 @@ export function LineupToolbar({ lineup, canEdit, onSuggest }: LineupToolbarProps
 
       {canEdit && (
         <>
-          <Button onClick={onSuggest} className="bg-accent text-accent-foreground hover:bg-accent/90">
+          <Button onClick={onSuggest}>
             <Sparkles /> Suggest
           </Button>
           <DropdownMenu>

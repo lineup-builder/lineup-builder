@@ -115,15 +115,15 @@ src/
 
 - **Utility-first**: Use Tailwind classes exclusively. No custom CSS unless unavoidable.
 - **Dark mode**: Use `dark:` prefix; it follows the `.dark` class set by the theme toggle (`@custom-variant` in `src/index.css`).
-- **Color system**: Single source of truth in `src/index.css` with CSS variables
-  - **USNA colors**: Navy Blue (#13294B) and Gold (#F8B739) as brand colors
-  - **Semantic tokens**: Always use `bg-primary`, `text-foreground`, `bg-accent`, etc. instead of hardcoded colors
-  - **Brand scales**: `navy-{50-950}`, `gold-{50-900}`, `neutral-{50-900}` available
-  - **See**: `docs/COLOR_SYSTEM.md` for complete color documentation
+- **Color system**: Single source of truth in `src/index.css` (neutrals + one sparing `brand` accent, light in `@theme`, dark in `.dark`)
+  - **Semantic tokens only**: `bg-primary text-primary-foreground`, `bg-card`, `text-muted-foreground`, etc.; no raw palette colors, no `dark:` color overrides
+  - **`accent` is a hover/selected surface**, not a highlight or text color
+  - `src/theme.test.ts` checks every text/surface token pair for WCAG AA contrast in both modes
+  - **See**: `docs/COLOR_SYSTEM.md`
 - **Responsive**: Mobile-first with `md:`, `lg:` breakpoints.
 - **Class merging**: Use `cn()` utility from `@/lib/utils/cn` for conditional classes.
 - **Never inline arbitrary values**: Add custom values to the `@theme` block in `src/index.css` (Tailwind 4 has no config file here).
-- **Never hardcode colors**: Always use semantic tokens or CSS variables.
+- **Never hardcode colors**: Always use semantic tokens.
 
 ## Performance Considerations
 

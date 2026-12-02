@@ -61,7 +61,7 @@ export const EventCard = memo(function EventCard({
         key={slot}
         className={cn(
           "flex h-11 items-center gap-2 rounded-md px-2 text-sm",
-          counting ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground"
+          counting ? "border-l-4 border-brand bg-secondary text-secondary-foreground" : "bg-muted text-foreground"
         )}
       >
         <span className="w-6 text-xs opacity-70">{label}</span>
@@ -85,7 +85,7 @@ export const EventCard = memo(function EventCard({
             <Button
               variant="ghost"
               size="icon"
-              className="size-7 text-current hover:bg-primary-foreground/15 hover:text-current"
+              className="size-7 text-current hover:bg-foreground/10 hover:text-current"
               disabled={slot === 0}
               onClick={() => onMove(event, slot, slot - 1)}
               aria-label="Move up"
@@ -95,7 +95,7 @@ export const EventCard = memo(function EventCard({
             <Button
               variant="ghost"
               size="icon"
-              className="size-7 text-current hover:bg-primary-foreground/15 hover:text-current"
+              className="size-7 text-current hover:bg-foreground/10 hover:text-current"
               disabled={slot === COUNTING_SLOTS - 1}
               onClick={() => onMove(event, slot, slot + 1)}
               aria-label="Move down"
@@ -108,7 +108,7 @@ export const EventCard = memo(function EventCard({
           <Button
             variant="ghost"
             size="icon"
-            className="size-7 text-current hover:bg-primary-foreground/15 hover:text-current"
+            className="size-7 text-current hover:bg-foreground/10 hover:text-current"
             onClick={() => onRemove(event, slot)}
             aria-label={`Remove ${athlete?.name ?? "athlete"}`}
           >
@@ -133,7 +133,7 @@ export const EventCard = memo(function EventCard({
       <CardContent className="p-3">
         <div className="mb-2 flex items-baseline justify-between">
           <h3 className="font-bold">
-            <span className="text-primary dark:text-accent">{event}</span>{" "}
+            <span className="text-brand">{event}</span>{" "}
             <span className="text-sm font-medium text-muted-foreground">{EVENT_NAMES[event]}</span>
           </h3>
           <span className="tabular-nums text-lg font-bold">{fmtScore(total, 2)}</span>

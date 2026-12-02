@@ -50,7 +50,7 @@ export function RosterSummary({ slots, rules, issues, data }: RosterSummaryProps
                 <span className="min-w-0 flex-1 truncate" title={r.name}>
                   {lastName(r.name)}
                 </span>
-                {r.counting.length + r.extra.length === 6 && <Badge className="bg-accent text-accent-foreground">AA</Badge>}
+                {r.counting.length + r.extra.length === 6 && <Badge>AA</Badge>}
                 <span className="flex gap-0.5">
                   {EVENTS.map((e) => (
                     <span
@@ -59,7 +59,7 @@ export function RosterSummary({ slots, rules, issues, data }: RosterSummaryProps
                       className={cn(
                         "w-6 rounded text-center text-xs",
                         r.counting.includes(e)
-                          ? "bg-primary text-primary-foreground"
+                          ? "bg-brand text-brand-foreground"
                           : r.extra.includes(e)
                             ? "bg-secondary text-secondary-foreground"
                             : r.alternate.includes(e)
