@@ -1,0 +1,842 @@
+{
+  "routines": [
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 1,
+      "athlete": "Daniel Gurevich",
+      "d_score": 4.9,
+      "e_score": 8.65,
+      "judge_deductions": [
+        1.3,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.55,
+      "event": "FX",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 1,
+      "athlete": "Jaden Blank",
+      "d_score": 4.5,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.6,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.0,
+      "event": "FX",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 2,
+      "athlete": "Benjamin Thurlow Lam",
+      "d_score": 4.8,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.0,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.75,
+      "event": "FX",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 2,
+      "athlete": "Jacob Brenner",
+      "d_score": 3.3,
+      "e_score": 8.1,
+      "judge_deductions": [
+        2.1,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.4,
+      "event": "FX",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 3,
+      "athlete": "Danilo Viciana",
+      "d_score": 4.8,
+      "e_score": 8.55,
+      "judge_deductions": [
+        1.3,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.35,
+      "event": "FX",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 3,
+      "athlete": "Max Rubin",
+      "d_score": 4.6,
+      "e_score": 8.2,
+      "judge_deductions": [
+        1.7,
+        1.9
+      ],
+      "neutral_deductions": 0.3,
+      "stick_bonus": 0.0,
+      "final_score": 12.5,
+      "event": "FX",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 4,
+      "athlete": "Colby Prince",
+      "d_score": 4.8,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.1,
+        1.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.6,
+      "event": "FX",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 4,
+      "athlete": "Thomas Morrow",
+      "d_score": 4.5,
+      "e_score": 7.65,
+      "judge_deductions": [
+        2.4,
+        2.3
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.15,
+      "event": "FX",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 1,
+      "athlete": "Kody Tokunaga",
+      "d_score": 4.4,
+      "e_score": 8.95,
+      "judge_deductions": [
+        1.2,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.35,
+      "event": "PH",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 1,
+      "athlete": "Felipe Junqueira",
+      "d_score": 4.4,
+      "e_score": 8.45,
+      "judge_deductions": [
+        1.4,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.85,
+      "event": "PH",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 2,
+      "athlete": "Daniel Gurevich",
+      "d_score": 4.3,
+      "e_score": 8.75,
+      "judge_deductions": [
+        1.3,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.05,
+      "event": "PH",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 2,
+      "athlete": "Noah Duran",
+      "d_score": 5.2,
+      "e_score": 8.3,
+      "judge_deductions": [
+        1.6,
+        1.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.5,
+      "event": "PH",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 3,
+      "athlete": "Jonah Soltz",
+      "d_score": 4.4,
+      "e_score": 7.9,
+      "judge_deductions": [
+        2.0,
+        2.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.3,
+      "event": "PH",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 3,
+      "athlete": "Jake Prabhakaran",
+      "d_score": 4.7,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.2,
+        1.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.4,
+      "event": "PH",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 4,
+      "athlete": "Brian Solomon",
+      "d_score": 4.7,
+      "e_score": 8.3,
+      "judge_deductions": [
+        1.7,
+        1.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.0,
+      "event": "PH",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 4,
+      "athlete": "Maddox Pabellon",
+      "d_score": 5.3,
+      "e_score": 7.9,
+      "judge_deductions": [
+        2.1,
+        2.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.2,
+      "event": "PH",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 1,
+      "athlete": "Julian Galvez",
+      "d_score": 3.8,
+      "e_score": 9.0,
+      "judge_deductions": [
+        0.9,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.8,
+      "event": "SR",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 1,
+      "athlete": "Cash Johnston",
+      "d_score": 3.2,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.3,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.1,
+      "event": "SR",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 2,
+      "athlete": "Garrett Lawless",
+      "d_score": 4.1,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.5,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.7,
+      "event": "SR",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 2,
+      "athlete": "Noah Duran",
+      "d_score": 3.2,
+      "e_score": 9.15,
+      "judge_deductions": [
+        0.7,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.35,
+      "event": "SR",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 3,
+      "athlete": "Aaron Stein",
+      "d_score": 4.0,
+      "e_score": 8.3,
+      "judge_deductions": [
+        1.6,
+        1.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.3,
+      "event": "SR",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 3,
+      "athlete": "Jaden Blank",
+      "d_score": 3.4,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.2,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.4,
+      "event": "SR",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 4,
+      "athlete": "Brian Solomon",
+      "d_score": 4.4,
+      "e_score": 8.2,
+      "judge_deductions": [
+        1.8,
+        1.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.6,
+      "event": "SR",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 4,
+      "athlete": "Carter Beck",
+      "d_score": 3.4,
+      "e_score": 9.2,
+      "judge_deductions": [
+        0.7,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.7,
+      "event": "SR",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 1,
+      "athlete": "Daniel Gurevich",
+      "d_score": 4.4,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.2,
+        1.0
+      ],
+      "neutral_deductions": 0.1,
+      "stick_bonus": 0.0,
+      "final_score": 13.2,
+      "event": "VT",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 1,
+      "athlete": "Jacob Brenner",
+      "d_score": 2.4,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.3,
+        1.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.2,
+      "event": "VT",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 2,
+      "athlete": "Jonah Soltz",
+      "d_score": 4.4,
+      "e_score": 9.35,
+      "judge_deductions": [
+        0.6,
+        0.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.75,
+      "event": "VT",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 2,
+      "athlete": "Felipe Junqueira",
+      "d_score": 4.4,
+      "e_score": 9.25,
+      "judge_deductions": [
+        0.7,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.65,
+      "event": "VT",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 3,
+      "athlete": "Brian Solomon",
+      "d_score": 4.4,
+      "e_score": 9.0,
+      "judge_deductions": [
+        1.0,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.4,
+      "event": "VT",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 3,
+      "athlete": "Jaden Blank",
+      "d_score": 4.4,
+      "e_score": 9.35,
+      "judge_deductions": [
+        0.7,
+        0.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 13.85,
+      "event": "VT",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 4,
+      "athlete": "Matthew Petros",
+      "d_score": 4.8,
+      "e_score": 8.7,
+      "judge_deductions": [
+        1.4,
+        1.2
+      ],
+      "neutral_deductions": 0.3,
+      "stick_bonus": 0.0,
+      "final_score": 13.2,
+      "event": "VT",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 4,
+      "athlete": "Nick Lester",
+      "d_score": 4.4,
+      "e_score": 9.05,
+      "judge_deductions": [
+        1.0,
+        0.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.45,
+      "event": "VT",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 1,
+      "athlete": "Colby Prince",
+      "d_score": 3.4,
+      "e_score": 7.75,
+      "judge_deductions": [
+        2.1,
+        2.4
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.15,
+      "event": "PB",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 1,
+      "athlete": "Jaden Blank",
+      "d_score": 3.6,
+      "e_score": 9.25,
+      "judge_deductions": [
+        0.7,
+        0.8
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.95,
+      "event": "PB",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 2,
+      "athlete": "Danilo Viciana",
+      "d_score": 3.9,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.1,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.85,
+      "event": "PB",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 2,
+      "athlete": "Noah Duran",
+      "d_score": 4.4,
+      "e_score": 8.15,
+      "judge_deductions": [
+        1.8,
+        1.9
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.55,
+      "event": "PB",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 3,
+      "athlete": "Brian Solomon",
+      "d_score": 4.3,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.4,
+        1.6
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.8,
+      "event": "PB",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 3,
+      "athlete": "Cash Johnston",
+      "d_score": 3.9,
+      "e_score": 8.5,
+      "judge_deductions": [
+        1.5,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.4,
+      "event": "PB",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 4,
+      "athlete": "Matthew Petros",
+      "d_score": 4.2,
+      "e_score": 8.0,
+      "judge_deductions": [
+        1.9,
+        2.1
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.2,
+      "event": "PB",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 4,
+      "athlete": "Nick Lester",
+      "d_score": 4.5,
+      "e_score": 7.45,
+      "judge_deductions": [
+        2.4,
+        2.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.95,
+      "event": "PB",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 1,
+      "athlete": "Daniel Gurevich",
+      "d_score": 3.4,
+      "e_score": 8.9,
+      "judge_deductions": [
+        1.2,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.4,
+      "event": "HB",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 1,
+      "athlete": "Jake Prabhakaran",
+      "d_score": 3.6,
+      "e_score": 8.55,
+      "judge_deductions": [
+        1.4,
+        1.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.15,
+      "event": "HB",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 2,
+      "athlete": "Jonah Soltz",
+      "d_score": 4.0,
+      "e_score": 8.8,
+      "judge_deductions": [
+        1.2,
+        1.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.1,
+      "final_score": 12.9,
+      "event": "HB",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 2,
+      "athlete": "Tyson Phelps",
+      "d_score": 4.2,
+      "e_score": 8.05,
+      "judge_deductions": [
+        1.7,
+        2.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 12.25,
+      "event": "HB",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 3,
+      "athlete": "Matthew Petros",
+      "d_score": 4.7,
+      "e_score": 8.85,
+      "judge_deductions": [
+        1.3,
+        1.0
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.55,
+      "event": "HB",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 3,
+      "athlete": "Jaden Blank",
+      "d_score": 4.3,
+      "e_score": 7.6,
+      "judge_deductions": [
+        2.6,
+        2.2
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 11.9,
+      "event": "HB",
+      "status": "counted"
+    },
+    {
+      "team": "Navy",
+      "side": "home",
+      "position": 4,
+      "athlete": "Boone Washburn",
+      "d_score": 4.1,
+      "e_score": 6.35,
+      "judge_deductions": [
+        3.8,
+        3.5
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 10.45,
+      "event": "HB",
+      "status": "counted"
+    },
+    {
+      "team": "Army",
+      "side": "visitor",
+      "position": 4,
+      "athlete": "Cash Johnston",
+      "d_score": 4.0,
+      "e_score": 9.15,
+      "judge_deductions": [
+        1.0,
+        0.7
+      ],
+      "neutral_deductions": 0.0,
+      "stick_bonus": 0.0,
+      "final_score": 13.15,
+      "event": "HB",
+      "status": "counted"
+    }
+  ],
+  "event_totals": {
+    "home": {
+      "FX": 54.25,
+      "PH": 51.7,
+      "SR": 50.4,
+      "VT": 53.55,
+      "PB": 49.0,
+      "HB": 49.3
+    },
+    "visitor": {
+      "FX": 49.05,
+      "PH": 52.95,
+      "SR": 49.55,
+      "VT": 52.15,
+      "PB": 49.85,
+      "HB": 49.45
+    }
+  },
+  "home": "Navy",
+  "visitor": "Army",
+  "date": "2026-02-07",
+  "location": "Halsey Field House, Annapolis, MD"
+}

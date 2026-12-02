@@ -1,0 +1,160 @@
+import { useEffect, useMemo, useState } from "react";
+import { ArrowLeft } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { hrefFor } from "@/hooks/useHashRoute";
+import { useTeamStore } from "@/store/useTeamStore";
+import { EVENT_NAMES, fmtDate, fmtScore, lastName } from "@/lib/format";
+import { cn } from "@/lib/utils/cn";
+import { EVENTS } from "@/lib/suggest/suggestLineup";
+import { getCompetitionRoutines, type DbRoutine } from "@/lib/api/routines";
+
+const TYPE_LABEL: Record<string, string> = {
+  dual: "Dual",
+  tri: "Tri-meet",
+  quad: "Quad",
+  invitational: "Invitational",
+  conference: "Conference",
+  national: "National",
+  individual: "Individual",
+  intrasquad: "Intrasquad",
+  practice: "Practice",
+  other: "Other",
+};
+
+export function MeetsView({ competitionId }: { competitionId?: string }) {
+  const competitions = useTeamStore((s) => s.competitions);
+  if (competitionId) return <MeetDetail competitionId={competitionId} />;
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold">Meets</h1>
+      {competitions.length === 0 ? (
+        <p className="text-muted-foreground">No meets recorded yet.</p>
+      ) : (
+        <Card className="gap-0 py-0">
+          <CardContent className="p-0">
+            <ul>
+              {competitions.map((c) => (
+                <li key={c.id} className="border-b border-border last:border-0">
+                  <a
+                    href={hrefFor({ view: "meets", competitionId: c.id })}
+                    className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-3 hover:bg-secondary"
+                  >
+                    <span className="w-28 text-sm text-muted-foreground">{fmtDate(c.date)}</span>
+                    <span className="min-w-0 flex-1 font-medium">{c.name}</span>
+                    <Badge variant="secondary">{TYPE_LABEL[c.meet_type]}</Badge>
+                    <span className="w-20 text-right font-bold tabular-nums">
+                      {c.team_score ? fmtScore(c.team_score, 2) : ""}
+                    </span>
+                    <span className="w-24 text-sm text-muted-foreground">{c.notes?.split(".")[0] ?? ""}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
+
+function MeetDetail({ competitionId }: { competitionId: string }) {
+  const meet = useTeamStore((s) => s.competitions.find((c) => c.id === competitionId));
+  const allRoutines = useTeamStore((s) => s.routines);
+  const seasonId = useTeamStore((s) => s.seasonId);
+  const athletes = useTeamStore((s) => s.athletes);
+  const names = useMemo(() => new Map(athletes.map((a) => [a.id, a.name])), [athletes]);
+  // Only the current season is preloaded; older meets are fetched on demand.
+  const inSeason = meet?.season_id === seasonId;
+  const [older, setOlder] = useState<DbRoutine[]>([]);
+  useEffect(() => {
+    if (inSeason) return;
+    let cancelled = false;
+    getCompetitionRoutines(competitionId)
+      .then((rows) => !cancelled && setOlder(rows))
+      .catch((err: Error) => !cancelled && useTeamStore.setState({ error: err.message }));
+    return () => {
+      cancelled = true;
+    };
+  }, [competitionId, inSeason]);
+  const routines = useMemo(
+    () => (inSeason ? allRoutines.filter((r) => r.competition_id === competitionId) : older),
+    [inSeason, allRoutines, competitionId, older]
+  );
+
+  if (!meet) return <p className="text-muted-foreground">Meet not found.</p>;
+
+  return (
+    <div className="space-y-4">
+      <a href={hrefFor({ view: "meets" })} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
+        <ArrowLeft className="size-4" /> All meets
+      </a>
+      <div className="flex flex-wrap items-baseline gap-3">
+        <h1 className="text-2xl font-bold">{meet.name}</h1>
+        <span className="text-muted-foreground">{fmtDate(meet.date)}</span>
+        <Badge variant="secondary">{TYPE_LABEL[meet.meet_type]}</Badge>
+        {meet.team_score && (
+          <span className="ml-auto text-3xl font-bold tabular-nums">{fmtScore(meet.team_score, 3)}</span>
+        )}
+      </div>
+      {meet.notes && <p className="text-sm text-muted-foreground">{meet.notes}</p>}
+
+      <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {EVENTS.map((e) => {
+          const list = routines
+            .filter((r) => r.event === e)
+            .sort((a, b) => (a.lineup_position ?? 99) - (b.lineup_position ?? 99) || b.final_score - a.final_score);
+          const counted = list.filter((r) => r.status === "counted");
+          return (
+            <Card key={e} className="gap-0 py-0">
+              <CardContent className="p-3">
+                <div className="mb-2 flex items-baseline justify-between">
+                  <h3 className="font-bold">
+                    {e} <span className="text-sm font-normal text-muted-foreground">{EVENT_NAMES[e]}</span>
+                  </h3>
+                  {counted.length > 0 && (
+                    <span className="font-bold tabular-nums">
+                      {fmtScore(counted.reduce((s, r) => s + r.final_score, 0), 3)}
+                    </span>
+                  )}
+                </div>
+                {list.length === 0 ? (
+                  <p className="text-sm text-muted-foreground">No routines.</p>
+                ) : (
+                  <table className="w-full text-sm tabular-nums">
+                    <thead className="text-left text-xs text-muted-foreground">
+                      <tr>
+                        <th className="font-medium">Athlete</th>
+                        <th className="text-right font-medium">D</th>
+                        <th className="text-right font-medium">E</th>
+                        <th className="text-right font-medium">Score</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {list.map((r) => (
+                        <tr key={r.id} className={cn(r.status !== "counted" && "text-muted-foreground")}>
+                          <td className="truncate py-0.5">
+                            <a href={hrefFor({ view: "athletes", athleteId: r.athlete_id })} className="hover:underline">
+                              {lastName(names.get(r.athlete_id) ?? "?")}
+                            </a>
+                            {r.status === "aa_extra" && <span className="text-xs"> (AA)</span>}
+                            {r.stick_bonus > 0 && <span className="text-xs"> +stick</span>}
+                            {r.neutral_deductions > 0 && <span className="text-xs"> −{r.neutral_deductions} ND</span>}
+                          </td>
+                          <td className="text-right">{fmtScore(r.d_score, 1)}</td>
+                          <td className="text-right">{fmtScore(r.e_score)}</td>
+                          <td className="text-right font-semibold">{fmtScore(r.final_score)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+              </CardContent>
+            </Card>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
