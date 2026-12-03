@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { cn } from "@/lib/utils/cn";
 import { ArrowLeft } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -113,8 +114,8 @@ export function AthleteDetail({ athleteId }: { athleteId: string }) {
             <table className="w-full text-sm">
               <thead className="border-b border-border text-left text-muted-foreground">
                 <tr>
-                  {["Date", "Meet", "Event", "D", "E", "ND", "SB", "Score", ""].map((h) => (
-                    <th key={h} className="px-3 py-2 font-medium">
+                  {["Date", "Meet", "Event", "D", "E", "ND", "SB", "Score", ""].map((h, i) => (
+                    <th key={h} className={cn("px-3 py-2 font-medium", i >= 3 && i <= 7 && "text-right")}>
                       {h}
                     </th>
                   ))}
@@ -130,11 +131,11 @@ export function AthleteDetail({ athleteId }: { athleteId: string }) {
                       </a>
                     </td>
                     <td className="px-3 py-1.5">{r.event}</td>
-                    <td className="px-3 py-1.5">{fmtScore(r.d_score, 1)}</td>
-                    <td className="px-3 py-1.5">{fmtScore(r.e_score)}</td>
-                    <td className="px-3 py-1.5">{r.neutral_deductions ? fmtScore(r.neutral_deductions, 1) : ""}</td>
-                    <td className="px-3 py-1.5">{r.stick_bonus ? fmtScore(r.stick_bonus, 1) : ""}</td>
-                    <td className="px-3 py-1.5 font-semibold">{fmtScore(r.final_score)}</td>
+                    <td className="px-3 py-1.5 text-right">{fmtScore(r.d_score, 1)}</td>
+                    <td className="px-3 py-1.5 text-right">{fmtScore(r.e_score)}</td>
+                    <td className="px-3 py-1.5 text-right">{r.neutral_deductions ? fmtScore(r.neutral_deductions, 1) : ""}</td>
+                    <td className="px-3 py-1.5 text-right">{r.stick_bonus ? fmtScore(r.stick_bonus, 1) : ""}</td>
+                    <td className="px-3 py-1.5 text-right font-semibold">{fmtScore(r.final_score)}</td>
                     <td className="px-3 py-1.5 text-xs text-muted-foreground">
                       {r.status ? STATUS_LABEL[r.status] : ""}
                     </td>

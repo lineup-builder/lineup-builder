@@ -35,3 +35,6 @@ supabase/.volumes/
 
 # Python
 __pycache__/
+
+# graphify knowledge graph output
+graphify-out/

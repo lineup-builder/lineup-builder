@@ -26,8 +26,8 @@
   --color-primary-foreground: hsl(0 0% 100%);
 
   /* The one accent color, used sparingly (logo, event labels, counting stripe, focus ring).
-     Per-team colors later: override --color-brand / --color-brand-foreground. */
-  --color-brand: hsl(241 100% 63%);
+     Navy's blue for now; per-team themes later (see docs/DESIGN.md). */
+  --color-brand: hsl(219 100% 18%); /* Navy blue #00205B */
   --color-brand-foreground: hsl(0 0% 100%);
 
   --color-secondary: hsl(240 12% 95%);
@@ -44,7 +44,7 @@
 
   --color-border: hsl(240 10% 90%);
   --color-input: hsl(240 8% 84%);
-  --color-ring: hsl(241 100% 70%);
+  --color-ring: hsl(219 80% 40%);
 
   --radius: 0.5rem;
 }
@@ -62,8 +62,8 @@
   --color-primary: hsl(240 10% 94%);
   --color-primary-foreground: hsl(230 10% 10%);
 
-  --color-brand: hsl(241 100% 76%);
-  --color-brand-foreground: hsl(241 50% 12%);
+  --color-brand: hsl(215 65% 72%); /* Navy blue, lifted for dark surfaces */
+  --color-brand-foreground: hsl(219 100% 12%);
 
   --color-secondary: hsl(230 8% 21%);
   --color-secondary-foreground: hsl(240 10% 92%);
@@ -79,7 +79,7 @@
 
   --color-border: hsl(230 8% 24%);
   --color-input: hsl(230 8% 30%);
-  --color-ring: hsl(241 80% 70%);
+  --color-ring: hsl(215 65% 65%);
 }
 
 @layer base {

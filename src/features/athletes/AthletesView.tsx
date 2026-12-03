@@ -67,7 +67,7 @@ export function AthletesView({ athleteId }: { athleteId?: string }) {
             <thead className="border-b border-border text-left text-muted-foreground">
               <tr>
                 {(["name", ...EVENTS] as SortKey[]).map((k) => (
-                  <th key={k} className={cn("px-3 py-2 font-medium", k !== "name" && "text-right")}>
+                  <th key={k} className={cn("px-3 py-2 font-medium", k === "name" ? "sticky left-0 bg-card" : "text-right")}>
                     <button
                       type="button"
                       onClick={() => setSort(k)}
@@ -81,8 +81,8 @@ export function AthletesView({ athleteId }: { athleteId?: string }) {
             </thead>
             <tbody>
               {rows.map((a) => (
-                <tr key={a.id} className={cn("border-b border-border last:border-0", !a.is_active && "opacity-60")}>
-                  <td className="px-3 py-2">
+                <tr key={a.id} className={cn("border-b border-border last:border-0", !a.is_active && "text-muted-foreground")}>
+                  <td className="sticky left-0 whitespace-nowrap bg-card px-3 py-2">
                     <a href={hrefFor({ view: "athletes", athleteId: a.id })} className="font-medium hover:underline">
                       {a.name}
                     </a>{" "}
