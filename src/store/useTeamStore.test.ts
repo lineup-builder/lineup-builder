@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 // Mock every API module the store imports, so no Supabase client is created.
 vi.mock("@/lib/api/athletes", () => ({ getTeamAthletes: vi.fn(), createAthlete: vi.fn(), updateAthlete: vi.fn() }));
 vi.mock("@/lib/api/routines", () => ({ getTeamRoutines: vi.fn() }));
-vi.mock("@/lib/api/seasons", () => ({ getTeamCompetitions: vi.fn() }));
+vi.mock("@/lib/api/seasons", () => ({ getTeamCompetitions: vi.fn(), getTeamSeasons: vi.fn(), createSeason: vi.fn() }));
 vi.mock("@/lib/api/projections", () => ({
   getTeamProjections: vi.fn(),
   upsertProjection: vi.fn(),
@@ -20,6 +20,10 @@ vi.mock("@/lib/api/lineups", () => ({
 }));
 
 import * as lineupsApi from "@/lib/api/lineups";
+import * as athletesApi from "@/lib/api/athletes";
+import * as routinesApi from "@/lib/api/routines";
+import * as seasonsApi from "@/lib/api/seasons";
+import * as projectionsApi from "@/lib/api/projections";
 import { assign, emptySlots } from "@/lib/lineup/rules";
 import { useTeamStore } from "./useTeamStore";
 
@@ -132,5 +136,42 @@ describe("useTeamStore lineup saving", () => {
     expect(api.replaceLineupSlots).not.toHaveBeenCalled();
     expect(useTeamStore.getState().lineups).toEqual([]);
     expect(useTeamStore.getState().teamId).toBeNull();
+  });
+});
+
+describe("useTeamStore season loading", () => {
+  const season = (id: string, year: number) => ({ id, year, name: `${year} Season` }) as seasonsApi.Season;
+  const meet = (seasonId: string, type: string) => ({ season_id: seasonId, meet_type: type }) as seasonsApi.Competition;
+  const routine = (seasonId: string, athlete: string) =>
+    ({
+      id: `${seasonId}-${athlete}`, athlete_id: athlete, event: "FX", final_score: 13, fell: null, d_score: null,
+      competitions: { date: "2026-02-01", meet_type: "dual", name: "m", season_id: seasonId },
+    }) as unknown as routinesApi.RoutineWithMeet;
+
+  beforeEach(() => {
+    vi.clearAllMocks();
+    useTeamStore.getState().reset();
+    vi.mocked(seasonsApi.getTeamSeasons).mockResolvedValue([season("s27", 2027), season("s26", 2026)]);
+    vi.mocked(athletesApi.getTeamAthletes).mockResolvedValue([]);
+    vi.mocked(projectionsApi.getTeamProjections).mockResolvedValue([]);
+    api.getTeamLineups.mockResolvedValue([]);
+    vi.mocked(routinesApi.getTeamRoutines).mockImplementation(async (_team, seasonId) =>
+      seasonId === "s27" ? [routine("s27", "a")] : [routine("s26", "a"), routine("s26", "b")]
+    );
+  });
+
+  it("treats the newest season as current and carries last season over before its first meet", async () => {
+    vi.mocked(seasonsApi.getTeamCompetitions).mockResolvedValue([meet("s27", "intrasquad")]);
+    await useTeamStore.getState().loadTeam("team-1");
+    const { seasonId, routines } = useTeamStore.getState();
+    expect(seasonId).toBe("s27");
+    expect(routines.map((r) => r.id)).toEqual(["s27-a", "s26-b"]);
+  });
+
+  it("drops last season once the current season has a regular meet", async () => {
+    vi.mocked(seasonsApi.getTeamCompetitions).mockResolvedValue([meet("s27", "dual")]);
+    await useTeamStore.getState().loadTeam("team-1");
+    expect(useTeamStore.getState().routines.map((r) => r.id)).toEqual(["s27-a"]);
+    expect(routinesApi.getTeamRoutines).toHaveBeenCalledTimes(1);
   });
 });
