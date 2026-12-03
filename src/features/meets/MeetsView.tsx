@@ -92,15 +92,22 @@ function MeetList({ seasonYear }: { seasonYear?: number }) {
                 <li key={c.id} className="border-b border-border last:border-0">
                   <a
                     href={hrefFor({ view: "meets", competitionId: c.id })}
-                    className="flex flex-wrap items-center gap-x-3 gap-y-1 px-3 py-3 hover:bg-secondary"
+                    className="flex min-h-11 items-center gap-3 px-3 py-3 hover:bg-secondary"
                   >
-                    <span className="w-28 text-sm text-muted-foreground">{fmtDate(c.date)}</span>
-                    <span className="min-w-0 flex-1 font-medium">{c.name}</span>
-                    <Badge variant="secondary">{TYPE_LABEL[c.meet_type]}</Badge>
-                    <span className="w-20 text-right font-bold tabular-nums">
+                    <span className="hidden w-28 shrink-0 text-sm text-muted-foreground md:block">{fmtDate(c.date)}</span>
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium">{c.name}</span>
+                      <span className="block text-xs text-muted-foreground md:hidden">
+                        {[fmtDate(c.date), TYPE_LABEL[c.meet_type], c.notes?.split(".")[0]].filter(Boolean).join(" · ")}
+                      </span>
+                    </span>
+                    <Badge variant="secondary" className="hidden md:inline-flex">
+                      {TYPE_LABEL[c.meet_type]}
+                    </Badge>
+                    <span className="hidden w-24 text-sm text-muted-foreground md:block">{c.notes?.split(".")[0] ?? ""}</span>
+                    <span className="w-20 shrink-0 text-right font-bold tabular-nums">
                       {c.team_score ? fmtScore(c.team_score, 2) : ""}
                     </span>
-                    <span className="w-24 text-sm text-muted-foreground">{c.notes?.split(".")[0] ?? ""}</span>
                   </a>
                 </li>
               ))}
@@ -168,7 +175,8 @@ function MeetDetail({ competitionId }: { competitionId: string }) {
               <CardContent className="p-3">
                 <div className="mb-2 flex items-baseline justify-between">
                   <h3 className="font-bold">
-                    {e} <span className="text-sm font-normal text-muted-foreground">{EVENT_NAMES[e]}</span>
+                    <span className="text-brand">{e}</span>{" "}
+                    <span className="text-sm font-medium text-muted-foreground">{EVENT_NAMES[e]}</span>
                   </h3>
                   {counted.length > 0 && (
                     <span className="font-bold tabular-nums">

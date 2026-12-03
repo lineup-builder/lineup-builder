@@ -119,7 +119,7 @@ src/
   - **Semantic tokens only**: `bg-primary text-primary-foreground`, `bg-card`, `text-muted-foreground`, etc.; no raw palette colors, no `dark:` color overrides
   - **`accent` is a hover/selected surface**, not a highlight or text color
   - `src/theme.test.ts` checks every text/surface token pair for WCAG AA contrast in both modes
-  - **See**: `docs/COLOR_SYSTEM.md`
+  - **See**: `docs/COLOR_SYSTEM.md`; typography, spacing, layout and component states: `docs/DESIGN.md`
 - **Responsive**: Mobile-first with `md:`, `lg:` breakpoints.
 - **Class merging**: Use `cn()` utility from `@/lib/utils/cn` for conditional classes.
 - **Never inline arbitrary values**: Add custom values to the `@theme` block in `src/index.css` (Tailwind 4 has no config file here).

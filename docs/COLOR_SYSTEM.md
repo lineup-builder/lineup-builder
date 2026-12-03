@@ -2,8 +2,8 @@
 
 All colors live in `src/index.css`: light values in `@theme`, dark overrides in `.dark`.
 The palette is mostly neutral (near-black / off-white / grays, soft charcoal in dark mode) with
-one accent color, `brand` (indigo), used sparingly. Team colors later: override `--color-brand` /
-`--color-brand-foreground` on a wrapper element.
+one accent color, `brand` (Navy blue `#00205B`, lifted in dark mode), used sparingly. Selectable
+per-team themes come later: see `docs/DESIGN.md`.
 
 ## Tokens
 

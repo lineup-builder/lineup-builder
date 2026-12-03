@@ -60,7 +60,10 @@ How Navy uses it:
 ## Stage 2: other teams sign up (later)
 - Onboarding a new team without help: roster import, first season setup.
 - All teams' scores: ask Road to Nationals for permission or a feed (no public API; `robots.txt` asks for a 30s crawl delay). Then opponent scouting and rankings.
-- Per-team brand color (`--color-brand` override, already structured for this).
+- **Team themes:** each team picks a preset accent (navy, maroon, green, …) with light and dark values,
+  stored on `teams` and applied by overriding `--color-brand`, `--color-brand-foreground` and `--color-ring`
+  on the app wrapper. Presets only, so `src/theme.test.ts` can contrast-check every theme. Navy's blue is the
+  default accent today. See `docs/DESIGN.md`.
 - Supabase paid plan (no pausing, backups), and possibly billing.
 - Pro Score parser (needs a sample sheet).
 - Maybe read-only athlete access.
@@ -77,4 +80,4 @@ How Navy uses it:
 - Print: print preview to PDF via Playwright, then check it fits on one page.
 - Before handing to the coach: sign in on production with an invited coach account on a real phone, build and print a lineup, enter a practice score, reload, and confirm the data is still there.
 
-_Last updated 2026-12-02. Update this file as decisions change or items ship._
+_Last updated 2026-12-03. Update this file as decisions change or items ship._
