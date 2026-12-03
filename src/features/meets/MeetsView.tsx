@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useState } from "react";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Plus } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { PromptDialog } from "@/components/PromptDialog";
+import { useTeam } from "@/hooks/useTeam";
 import { hrefFor } from "@/hooks/useHashRoute";
 import { useTeamStore } from "@/store/useTeamStore";
-import { EVENT_NAMES, fmtDate, fmtScore, lastName } from "@/lib/format";
+import { EVENT_NAMES, currentSeasonYear, fmtDate, fmtScore, lastName } from "@/lib/format";
 import { cn } from "@/lib/utils/cn";
 import { EVENTS } from "@/lib/suggest/suggestLineup";
 import { getCompetitionRoutines, type DbRoutine } from "@/lib/api/routines";
@@ -22,15 +25,65 @@ const TYPE_LABEL: Record<string, string> = {
   other: "Other",
 };
 
-export function MeetsView({ competitionId }: { competitionId?: string }) {
-  const competitions = useTeamStore((s) => s.competitions);
+type MeetsViewProps = { competitionId?: string; season?: number };
+
+export function MeetsView({ competitionId, season }: MeetsViewProps) {
   if (competitionId) return <MeetDetail competitionId={competitionId} />;
+  return <MeetList seasonYear={season} />;
+}
+
+function MeetList({ seasonYear }: { seasonYear?: number }) {
+  const seasons = useTeamStore((s) => s.seasons);
+  const allCompetitions = useTeamStore((s) => s.competitions);
+  const { canEdit } = useTeam();
+  const [confirmNew, setConfirmNew] = useState(false);
+  // Default to the current (newest) season.
+  const selected = seasons.find((s) => s.year === seasonYear) ?? seasons[0];
+  const competitions = allCompetitions.filter((c) => c.season_id === selected?.id);
+  const nextYear = seasons[0] ? seasons[0].year + 1 : currentSeasonYear();
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold">Meets</h1>
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="text-2xl font-bold">Meets</h1>
+        {seasons.length > 0 && (
+          <select
+            className="h-9 rounded-md border border-input bg-background px-2 text-sm"
+            value={selected?.year}
+            onChange={(e) => (window.location.hash = hrefFor({ view: "meets", season: Number(e.target.value) }))}
+            aria-label="Season"
+          >
+            {seasons.map((s, i) => (
+              <option key={s.id} value={s.year}>
+                {s.name}
+                {i === 0 ? " (current)" : ""}
+              </option>
+            ))}
+          </select>
+        )}
+        {canEdit && (
+          <Button variant="outline" size="sm" className="ml-auto" onClick={() => setConfirmNew(true)}>
+            <Plus /> New season
+          </Button>
+        )}
+      </div>
+      <PromptDialog
+        open={confirmNew}
+        onOpenChange={setConfirmNew}
+        title={`Start the ${nextYear} season?`}
+        description={`New meets go in the ${nextYear} season. Until its first meet that isn't practice or intrasquad, athletes' stats use their ${nextYear} scores where they have them, otherwise their ${nextYear - 1} meet scores.`}
+        confirmLabel={`Start ${nextYear} season`}
+        onConfirm={() =>
+          void useTeamStore
+            .getState()
+            .startNewSeason()
+            .then(() => (window.location.hash = hrefFor({ view: "meets" })))
+        }
+      />
       {competitions.length === 0 ? (
-        <p className="text-muted-foreground">No meets recorded yet.</p>
+        <p className="text-muted-foreground">
+          {selected ? `No meets in the ${selected.name} yet.` : "No seasons yet. Start one to record meets."}
+        </p>
       ) : (
         <Card className="gap-0 py-0">
           <CardContent className="p-0">
@@ -61,6 +114,7 @@ export function MeetsView({ competitionId }: { competitionId?: string }) {
 
 function MeetDetail({ competitionId }: { competitionId: string }) {
   const meet = useTeamStore((s) => s.competitions.find((c) => c.id === competitionId));
+  const meetSeason = useTeamStore((s) => s.seasons.find((x) => x.id === meet?.season_id));
   const allRoutines = useTeamStore((s) => s.routines);
   const seasonId = useTeamStore((s) => s.seasonId);
   const athletes = useTeamStore((s) => s.athletes);
@@ -87,8 +141,11 @@ function MeetDetail({ competitionId }: { competitionId: string }) {
 
   return (
     <div className="space-y-4">
-      <a href={hrefFor({ view: "meets" })} className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" /> All meets
+      <a
+        href={hrefFor({ view: "meets", season: meetSeason?.year })}
+        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft className="size-4" /> {meetSeason ? `${meetSeason.name} meets` : "All meets"}
       </a>
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-2xl font-bold">{meet.name}</h1>

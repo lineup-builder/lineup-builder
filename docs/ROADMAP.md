@@ -34,16 +34,17 @@ How Navy uses it:
 3. **Practice score entry.** Quickly log a routine (athlete, event, D, E, ND, stick bonus, judged by coach/official) under a practice or intrasquad meet.
    - Reuse `upsertRoutines` and `createCompetition` in `src/lib/api/`, the `meet_type` enum (`practice`, `intrasquad` exist), and `PRACTICE_TYPES` in `src/lib/utils/stats.ts`.
    - Needs a migration: `judged_by` on `routines` (team-scoped RLS already applies). Update `src/lib/supabase/types.ts`.
-4. **Season carry-over (fixed cutoff).**
-   - `useTeamStore` currently loads only the newest meet's season (`getTeamRoutines(teamId, seasonId)`), so last season disappears once pre-squad is entered.
-   - Change: before the first regular-season meet, also load last season's routines.
-   - Apply the replace-per-athlete/event rule in `src/lib/utils/stats.ts` / `src/lib/suggest/candidates.ts`, with unit tests.
+4. **Season carry-over (fixed cutoff).** *(in progress)*
+   - The current season is the newest one a coach created (**New season** on the Meets tab), not the season of the newest meet.
+   - Before the current season's first meet that isn't practice or intrasquad, an athlete/event with no score this season uses last season's meet scores (`routinesForStats` in `src/lib/utils/stats.ts`).
+   - The Meets tab has a season selector.
 5. **Print layout.** One page: team, meet name and date, 6 events with ordered athletes and planned D/start value. Built with Tailwind `print:` styles plus a Print button in the lineup toolbar.
    - Migration: `meet_name` and `meet_date` on `lineups`.
    - Planned D: a `planned_d` column on `athlete_projections`, edited next to the existing projection input (`src/features/athletes/ProjectionInput.tsx`).
 6. **Phone, tablet and computer pass.** Check every view at all three sizes with Playwright screenshots, and fix layout issues.
-7. **Roster management in the app.** Add a freshman, edit, retire or delete an athlete (`createAthlete`, `updateAthlete`, `deleteAthlete` exist; delete has no UI).
-   - Create the 2027 season (`createSeason` exists, no UI).
+7. **Roster management in the app.**
+   - Already there: add an athlete with a class (Athletes tab), mark as former / active (athlete page).
+   - To add: **remove an athlete** (`deleteAthlete` exists, no UI; confirm first: it also deletes their routines, projections and lineup spots; "Mark as former" keeps history), and edit name, class and hometown (`updateAthlete`).
 
 ## Stage 1B: before the first regular-season meet
 8. **Import a meet by pasting a Virtius link** (e.g. `https://scores.virti.us/?s=<id>`).

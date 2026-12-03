@@ -1,7 +1,13 @@
 import { create } from "zustand";
 import { getTeamAthletes, createAthlete, updateAthlete, type DbAthlete } from "@/lib/api/athletes";
 import { getTeamRoutines, type RoutineWithMeet } from "@/lib/api/routines";
-import { getTeamCompetitions, type Competition } from "@/lib/api/seasons";
+import {
+  createSeason,
+  getTeamCompetitions,
+  getTeamSeasons,
+  type Competition,
+  type Season,
+} from "@/lib/api/seasons";
 import {
   createLineup as apiCreateLineup,
   deleteLineup as apiDeleteLineup,
@@ -16,7 +22,13 @@ import {
   upsertProjection,
   type DbProjection,
 } from "@/lib/api/projections";
-import { computeAthleteEventStats, type EventStats } from "@/lib/utils/stats";
+import {
+  computeAthleteEventStats,
+  hasRegularSeasonStarted,
+  routinesForStats,
+  type EventStats,
+} from "@/lib/utils/stats";
+import { currentSeasonYear } from "@/lib/format";
 import { emptySlots, rowsToSlots, slotsToRows, type LineupSlots } from "@/lib/lineup/rules";
 import type { EventCode } from "@/lib/suggest/suggestLineup";
 
@@ -34,8 +46,11 @@ type TeamState = {
   loading: boolean;
   error: string | null;
   athletes: DbAthlete[];
-  /** Routines of the current season only (the latest season with meets). */
+  /** Routines the stats use: the current season's, plus last season's meet
+   * routines carried over until the first regular-season meet (routinesForStats). */
   routines: RoutineWithMeet[];
+  /** Newest first; the first is the current season. Seasons are created by a coach. */
+  seasons: Season[];
   seasonId: string | null;
   competitions: Competition[];
   projections: DbProjection[];
@@ -58,6 +73,8 @@ type TeamState = {
   reset: () => void;
   setProjection: (athleteId: string, event: EventCode, score: number | null) => Promise<void>;
   addAthlete: (name: string, gradYear: number | null) => Promise<void>;
+  /** Start the season after the current one (or this year's, if there is none). */
+  startNewSeason: () => Promise<void>;
   setAthleteActive: (athleteId: string, active: boolean) => Promise<void>;
 };
 
@@ -105,6 +122,7 @@ function initialData() {
     error: null,
     athletes: [],
     routines: [],
+    seasons: [] as Season[],
     seasonId: null,
     competitions: [],
     projections: [],
@@ -154,16 +172,18 @@ export const useTeamStore = create<TeamState>()((set, get) => {
   loadTeam: async (teamId) => {
     set({ teamId, loading: true, error: null });
     try {
-      // Competitions come newest first; the newest meet's season is "current"
-      // (before a season's first meet, that is still last season).
-      const competitions = await getTeamCompetitions(teamId);
-      const seasonId = competitions[0]?.season_id ?? null;
-      const [athletes, routines, projections, lineups] = await Promise.all([
+      const [seasons, competitions] = await Promise.all([getTeamSeasons(teamId), getTeamCompetitions(teamId)]);
+      const [current, last] = seasons;
+      const started = hasRegularSeasonStarted(competitions.filter((c) => c.season_id === current?.id));
+      const [athletes, currentRoutines, lastRoutines, projections, lineups] = await Promise.all([
         getTeamAthletes(teamId),
-        seasonId ? getTeamRoutines(teamId, seasonId) : Promise.resolve([]),
+        current ? getTeamRoutines(teamId, current.id) : Promise.resolve([]),
+        last && !started ? getTeamRoutines(teamId, last.id) : Promise.resolve([]),
         getTeamProjections(teamId),
         getTeamLineups(teamId),
       ]);
+      const routines = routinesForStats(currentRoutines, lastRoutines, started);
+      const seasonId = current?.id ?? null;
       if (get().teamId !== teamId) return; // team switched while loading
       const mapped: TeamLineup[] = lineups.map((l) => ({
         id: l.id,
@@ -175,6 +195,7 @@ export const useTeamStore = create<TeamState>()((set, get) => {
       set({
         athletes,
         routines,
+        seasons,
         seasonId,
         competitions,
         projections,
@@ -301,6 +322,19 @@ export const useTeamStore = create<TeamState>()((set, get) => {
     try {
       const row = await createAthlete({ team_id: teamId, name: name.trim(), grad_year: gradYear });
       set({ athletes: [...get().athletes, row].sort((a, b) => a.name.localeCompare(b.name)) });
+    } catch (err) {
+      set({ error: message(err) });
+    }
+  },
+
+  startNewSeason: async () => {
+    const teamId = get().teamId;
+    if (!teamId) return;
+    const latest = get().seasons[0]?.year;
+    const year = latest ? latest + 1 : currentSeasonYear();
+    try {
+      await createSeason({ team_id: teamId, year, name: `${year} Season` });
+      await get().loadTeam(teamId);
     } catch (err) {
       set({ error: message(err) });
     }

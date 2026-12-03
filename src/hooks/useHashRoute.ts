@@ -3,13 +3,17 @@ import { useEffect, useState } from "react";
 export type Route =
   | { view: "lineup" }
   | { view: "athletes"; athleteId?: string }
-  | { view: "meets"; competitionId?: string }
+  | { view: "meets"; competitionId?: string; season?: number }
   | { view: "staff" };
 
 export function parseHash(hash: string): Route {
-  const [view, id] = hash.replace(/^#\/?/, "").split("/");
+  const [path, query = ""] = hash.replace(/^#\/?/, "").split("?");
+  const [view, id] = path.split("/");
   if (view === "athletes") return { view: "athletes", athleteId: id || undefined };
-  if (view === "meets") return { view: "meets", competitionId: id || undefined };
+  if (view === "meets") {
+    const season = Number(new URLSearchParams(query).get("season")) || undefined;
+    return { view: "meets", competitionId: id || undefined, season };
+  }
   if (view === "staff") return { view: "staff" };
   return { view: "lineup" };
 }
@@ -19,7 +23,8 @@ export function hrefFor(route: Route): string {
     case "athletes":
       return route.athleteId ? `#/athletes/${route.athleteId}` : "#/athletes";
     case "meets":
-      return route.competitionId ? `#/meets/${route.competitionId}` : "#/meets";
+      if (route.competitionId) return `#/meets/${route.competitionId}`;
+      return route.season ? `#/meets?season=${route.season}` : "#/meets";
     case "staff":
       return "#/staff";
     default:

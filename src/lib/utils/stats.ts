@@ -11,6 +11,31 @@ export const MISS_THRESHOLD = 1.0;
 
 const PRACTICE_TYPES = new Set(["practice", "intrasquad"]);
 
+/** True once the season has a meet that isn't practice or intrasquad. */
+export function hasRegularSeasonStarted(competitions: { meet_type: string }[]): boolean {
+  return competitions.some((c) => !PRACTICE_TYPES.has(c.meet_type));
+}
+
+/**
+ * The routines stats are built from (fixed cutoff, see docs/ROADMAP.md).
+ * Before the first regular-season meet, an athlete/event with no score this
+ * season falls back to last season's meet scores; any score this season
+ * (practice included) replaces them. After that meet, only this season counts.
+ */
+export function routinesForStats(
+  current: RoutineWithMeet[],
+  lastSeason: RoutineWithMeet[],
+  regularSeasonStarted: boolean
+): RoutineWithMeet[] {
+  if (regularSeasonStarted) return current;
+  const key = (r: RoutineWithMeet) => `${r.athlete_id}|${r.event}`;
+  const covered = new Set(current.map(key));
+  return [
+    ...current,
+    ...lastSeason.filter((r) => !PRACTICE_TYPES.has(r.competitions.meet_type) && !covered.has(key(r))),
+  ];
+}
+
 export type EventStats = EventMetrics & {
   routines: number;
   best: number;

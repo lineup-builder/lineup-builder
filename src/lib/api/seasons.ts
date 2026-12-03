@@ -1,7 +1,7 @@
 import { supabase } from "@/lib/supabase/client";
 import type { Database } from "@/lib/supabase/types";
 
-type Season = Database["public"]["Tables"]["seasons"]["Row"];
+export type Season = Database["public"]["Tables"]["seasons"]["Row"];
 type SeasonInsert = Database["public"]["Tables"]["seasons"]["Insert"];
 type SeasonUpdate = Database["public"]["Tables"]["seasons"]["Update"];
 export type Competition = Database["public"]["Tables"]["competitions"]["Row"];

@@ -47,7 +47,7 @@ function TeamContent() {
     );
   else if (loading || loadedTeam !== currentTeam.id) content = <Spinner label={`Loading ${currentTeam.name}…`} />;
   else if (route.view === "athletes") content = <AthletesView athleteId={route.athleteId} />;
-  else if (route.view === "meets") content = <MeetsView competitionId={route.competitionId} />;
+  else if (route.view === "meets") content = <MeetsView competitionId={route.competitionId} season={route.season} />;
   else if (route.view === "staff") content = <StaffView />;
   else content = <LineupView />;
 
